@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Options of a video: the three plain dots of a menu. Under the finger a
+  green heart, the capsule of the home screen's section titles, grows out of the middle one; it
+  fades away on release (a reversible transition could stop half way and leave it green). Two colours: never tint it.
+-->
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:exitFadeDuration="160">
+    <item
+        android:id="@+id/options_pressed"
+        android:state_pressed="true">
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="20dp"
+                android:height="20dp"
+                android:viewportWidth="24"
+                android:viewportHeight="24">
+                <path
+                    android:fillColor="?attr/colorOnSurfaceVariant"
+                    android:pathData="M9.8,5a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0zM9.8,12a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0zM9.8,19a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0z" />
+                <group
+                    android:name="heart"
+                    android:pivotX="12"
+                    android:pivotY="12"
+                    android:scaleX="1"
+                    android:scaleY="1">
+                    <path
+                        android:fillColor="?attr/colorPrimary"
+                        android:pathData="M12,8a2.7,2.7 0,0 1,2.7 2.7v2.6a2.7,2.7 0,0 1,-5.4 0v-2.6a2.7,2.7 0,0 1,2.7 -2.7z" />
+                </group>
+            </vector>
+        </aapt:attr>
+    </item>
+    <item android:id="@+id/options_rest">
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="20dp"
+                android:height="20dp"
+                android:viewportWidth="24"
+                android:viewportHeight="24">
+                <path
+                    android:fillColor="?attr/colorOnSurfaceVariant"
+                    android:pathData="M9.8,5a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0zM9.8,12a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0zM9.8,19a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0z" />
+                <group
+                    android:name="heart"
+                    android:pivotX="12"
+                    android:pivotY="12"
+                    android:scaleX="0"
+                    android:scaleY="0">
+                    <path
+                        android:fillColor="?attr/colorPrimary"
+                        android:pathData="M12,8a2.7,2.7 0,0 1,2.7 2.7v2.6a2.7,2.7 0,0 1,-5.4 0v-2.6a2.7,2.7 0,0 1,2.7 -2.7z" />
+                </group>
+            </vector>
+        </aapt:attr>
+    </item>
+    <transition
+        android:fromId="@id/options_rest"
+        android:toId="@id/options_pressed">
+        <animated-vector>
+            <aapt:attr name="android:drawable">
+                <vector
+                    android:width="20dp"
+                    android:height="20dp"
+                    android:viewportWidth="24"
+                    android:viewportHeight="24">
+                    <path
+                        android:fillColor="?attr/colorOnSurfaceVariant"
+                        android:pathData="M9.8,5a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0zM9.8,12a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0zM9.8,19a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0z" />
+                    <group
+                        android:name="heart"
+                        android:pivotX="12"
+                        android:pivotY="12"
+                        android:scaleX="0"
+                        android:scaleY="0">
+                        <path
+                            android:fillColor="?attr/colorPrimary"
+                            android:pathData="M12,8a2.7,2.7 0,0 1,2.7 2.7v2.6a2.7,2.7 0,0 1,-5.4 0v-2.6a2.7,2.7 0,0 1,2.7 -2.7z" />
+                    </group>
+                </vector>
+            </aapt:attr>
+            <target android:name="heart">
+                <aapt:attr name="android:animation">
+                    <set>
+                        <objectAnimator
+                            android:duration="140"
+                            android:interpolator="@android:interpolator/fast_out_slow_in"
+                            android:propertyName="scaleX"
+                            android:valueFrom="0"
+                            android:valueTo="1"
+                            android:valueType="floatType" />
+                        <objectAnimator
+                            android:duration="140"
+                            android:interpolator="@android:interpolator/fast_out_slow_in"
+                            android:propertyName="scaleY"
+                            android:valueFrom="0"
+                            android:valueTo="1"
+                            android:valueType="floatType" />
+                    </set>
+                </aapt:attr>
+            </target>
+        </animated-vector>
+    </transition>
+</animated-selector>

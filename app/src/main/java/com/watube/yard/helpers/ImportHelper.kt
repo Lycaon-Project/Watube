@@ -13,6 +13,7 @@ import com.watube.yard.db.DatabaseHelper
 import com.watube.yard.db.obj.WatchHistoryItem
 import com.watube.yard.enums.ImportFormat
 import com.watube.yard.extensions.TAG
+import com.watube.yard.extensions.failAfter
 import com.watube.yard.extensions.toID
 import com.watube.yard.extensions.toastFromMainDispatcher
 import com.watube.yard.obj.FreeTubeImportPlaylist
@@ -25,19 +26,25 @@ import com.watube.yard.obj.PipedImportPlaylist
 import com.watube.yard.obj.PipedPlaylistFile
 import com.watube.yard.obj.YouTubeWatchHistoryFileItem
 import com.watube.yard.ui.dialogs.ShareDialog.Companion.YOUTUBE_FRONTEND_URL
+import com.watube.yard.util.MediaIds
 import com.watube.yard.util.TextUtils
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
 import kotlinx.coroutines.CancellationException
+import java.io.InputStream
 import java.util.stream.Collectors
 
 // region Backup & Restore
 object ImportHelper {
     private const val IMPORT_THUMBNAIL_QUALITY = "mqdefault"
     private const val VIDEO_ID_LENGTH = 11
-    private const val YOUTUBE_IMG_URL = "https://img.youtube.com"
+    private const val CHANNEL_ID_LENGTH = 24
+    private const val YOUTUBE_IMG_URL = "https://i.ytimg.com"
+
+    /** Larger than any real export: a bigger file is not read into memory. */
+    private const val MAX_IMPORT_BYTES = 128L * 1024 * 1024
 
     // format: playlistName-videos.csv, where "videos" could also be i18ned to a different language
     private val csvPlaylistNameRegex = Regex("""(.*)-(\w+)\.csv""")
@@ -46,9 +53,21 @@ object ImportHelper {
      * Import subscriptions by a file uri
      */
     suspend fun importSubscriptions(context: Context, uri: Uri, importFormat: ImportFormat) {
-        try {
-            SubscriptionHelper.importSubscriptions(getChannelsFromUri(context, uri, importFormat))
+        reportErrors(context, uri) {
+            val channels = getChannelsFromUri(context, uri, importFormat)
+                .filter { MediaIds.channelId(it) != null }
+            SubscriptionHelper.importSubscriptions(channels)
             context.toastFromMainDispatcher(R.string.importsuccess)
+        }
+    }
+
+    private fun openFile(context: Context, uri: Uri): InputStream? =
+        context.contentResolver.openInputStream(uri)?.failAfter(MAX_IMPORT_BYTES)
+
+    /** Runs an import: a file that cannot be read ends in a message, never in a crash. */
+    private suspend fun reportErrors(context: Context, uri: Uri, import: suspend () -> Unit) {
+        try {
+            import()
         } catch (e: IllegalArgumentException) {
             Log.e(TAG(), e.toString())
             val type = context.contentResolver.getType(uri)
@@ -73,7 +92,7 @@ object ImportHelper {
     ): List<String> {
         return when (importFormat) {
             ImportFormat.NEWPIPE -> {
-                val subscriptions = context.contentResolver.openInputStream(uri)?.use {
+                val subscriptions = openFile(context, uri)?.use {
                     JsonHelper.json.decodeFromStream<NewPipeSubscriptions>(it)
                 }
                 subscriptions?.subscriptions.orEmpty().map {
@@ -82,7 +101,7 @@ object ImportHelper {
             }
 
             ImportFormat.FREETUBE -> {
-                val subscriptions = context.contentResolver.openInputStream(uri)?.use {
+                val subscriptions = openFile(context, uri)?.use {
                     JsonHelper.json.decodeFromStream<FreetubeSubscriptions>(it)
                 }
                 subscriptions?.subscriptions.orEmpty().map {
@@ -92,7 +111,7 @@ object ImportHelper {
 
             ImportFormat.YOUTUBECSV -> {
                 // import subscriptions from Google/YouTube Takeout
-                context.contentResolver.openInputStream(uri)?.use {
+                openFile(context, uri)?.use {
                     it.bufferedReader().use { reader ->
                         reader.lines().map { line -> line.substringBefore(",") }
                             .filter { channelId -> channelId.length == 24 }
@@ -147,12 +166,16 @@ object ImportHelper {
      * Import Playlists
      */
     @OptIn(ExperimentalSerializationApi::class)
-    suspend fun importPlaylists(context: Context, uri: Uri, importFormat: ImportFormat) {
+    suspend fun importPlaylists(context: Context, uri: Uri, importFormat: ImportFormat) =
+        reportErrors(context, uri) { readAndImportPlaylists(context, uri, importFormat) }
+
+    @OptIn(ExperimentalSerializationApi::class)
+    private suspend fun readAndImportPlaylists(context: Context, uri: Uri, importFormat: ImportFormat) {
         val importPlaylists = mutableListOf<PipedImportPlaylist>()
 
         when (importFormat) {
             ImportFormat.PIPED -> {
-                val playlistFile = context.contentResolver.openInputStream(uri)?.use {
+                val playlistFile = openFile(context, uri)?.use {
                     JsonHelper.json.decodeFromStream<PipedPlaylistFile>(it)
                 }
                 importPlaylists.addAll(playlistFile?.playlists.orEmpty())
@@ -165,7 +188,7 @@ object ImportHelper {
 
             ImportFormat.FREETUBE -> {
                 val playlistFile =
-                    context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                    openFile(context, uri)?.use { inputStream ->
                         val text = inputStream.bufferedReader().readText()
                         runCatching {
                             text.lines().filter { it.isNotEmpty() }.map { line ->
@@ -191,7 +214,7 @@ object ImportHelper {
 
             ImportFormat.YOUTUBECSV -> {
                 val playlist = PipedImportPlaylist()
-                context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                openFile(context, uri)?.use { inputStream ->
                     val lines = inputStream.bufferedReader().readLines()
                     // invalid playlist file, hence returning
                     if (lines.size < 2) return
@@ -227,7 +250,7 @@ object ImportHelper {
             }
 
             ImportFormat.URLSORIDS -> {
-                context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                openFile(context, uri)?.use { inputStream ->
                     val playlist = PipedImportPlaylist(name = TextUtils.getFileSafeTimeStampNow())
 
                     playlist.videos = inputStream.bufferedReader().readLines()
@@ -254,15 +277,11 @@ object ImportHelper {
             return
         }
 
-        try {
-            PlaylistsHelper.importPlaylists(importPlaylists)
-            context.toastFromMainDispatcher(R.string.success)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.e(TAG(), e.toString())
-            context.toastFromMainDispatcher(ErrorMessages.of(e))
+        importPlaylists.forEach { playlist ->
+            playlist.videos = playlist.videos.filter { MediaIds.videoId(it) != null }
         }
+        PlaylistsHelper.importPlaylists(importPlaylists)
+        context.toastFromMainDispatcher(R.string.success)
     }
 
     /**
@@ -330,24 +349,29 @@ object ImportHelper {
     }
 
     @OptIn(ExperimentalSerializationApi::class)
-    suspend fun importWatchHistory(context: Context, uri: Uri, importFormat: ImportFormat) {
+    suspend fun importWatchHistory(context: Context, uri: Uri, importFormat: ImportFormat) =
+        reportErrors(context, uri) { readAndImportWatchHistory(context, uri, importFormat) }
+
+    @OptIn(ExperimentalSerializationApi::class)
+    private suspend fun readAndImportWatchHistory(context: Context, uri: Uri, importFormat: ImportFormat) {
         val videos = when (importFormat) {
             ImportFormat.YOUTUBEJSON -> {
-                context.contentResolver.openInputStream(uri)?.use {
+                openFile(context, uri)?.use {
                     JsonHelper.json.decodeFromStream<List<YouTubeWatchHistoryFileItem>>(it)
                 }
                     .orEmpty()
                     .filter { it.activityControls.isNotEmpty() && it.subtitles.isNotEmpty() && it.titleUrl.isNotEmpty() }
                     .reversed()
-                    .map {
-                        val videoId = it.titleUrl.takeLast(VIDEO_ID_LENGTH)
+                    .mapNotNull {
+                        val videoId = MediaIds.videoId(it.titleUrl.takeLast(VIDEO_ID_LENGTH))
+                            ?: return@mapNotNull null
 
                         WatchHistoryItem(
                             videoId = videoId,
                             title = it.title.replaceFirst("Watched ", ""),
                             uploader = it.subtitles.firstOrNull()?.name,
                             uploaderUrl = it.subtitles.firstOrNull()?.url?.let { url ->
-                                url.substring(url.length - 24)
+                                MediaIds.channelId(url.takeLast(CHANNEL_ID_LENGTH))
                             },
                             thumbnailUrl = "${YOUTUBE_IMG_URL}/vi/${videoId}/${IMPORT_THUMBNAIL_QUALITY}.jpg"
                         )

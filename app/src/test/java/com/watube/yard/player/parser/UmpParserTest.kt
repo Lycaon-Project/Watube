@@ -1,5 +1,6 @@
 package com.watube.yard.player.parser
 
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.Assert.*
 
@@ -76,6 +77,14 @@ class ParserTest {
                 result!!
             )
         }
+    }
+
+    /** A size written by the server, above what was received or above 2 GiB, reads nothing. */
+    @Test
+    fun sizeBeyondTheBufferIsRefused() {
+        assertNull(UmpParser(byteArrayOf(20, 5, 42)).readPart())
+        val negative = byteArrayOf(20, 0xF8.toByte(), -1, -1, -1, -1, 42)
+        assertNull(UmpParser(negative).readPart())
     }
 
     @Test

@@ -2,7 +2,6 @@ package com.watube.yard.ui.views
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.text.util.Linkify
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.LinearLayout
@@ -24,6 +23,7 @@ import com.watube.yard.ui.extensions.nameLongPress
 import com.watube.yard.util.HtmlParser
 import com.watube.yard.util.LinkHandler
 import com.watube.yard.util.TextUtils
+import com.watube.yard.util.linkify
 import java.util.Locale
 
 // region Video Details
@@ -128,15 +128,14 @@ class DescriptionLayout(
      */
     private fun setupDescription(description: String) {
         val descTextView = binding.playerDescription
+        descTextView.movementMethod = LinkMovementMethodCompat.getInstance()
         // detect whether the description is html formatted
         if (isHtml(description)) {
-            descTextView.movementMethod = LinkMovementMethodCompat.getInstance()
             descTextView.text = description.replace("</a>", "</a> ")
                 .parseAsHtml(tagHandler = HtmlParser(LinkHandler(handleLink)))
         } else {
             // Links can be present as plain text
-            descTextView.autoLinkMask = Linkify.WEB_URLS
-            descTextView.text = description
+            descTextView.text = linkify(description, handleLink)
         }
     }
 

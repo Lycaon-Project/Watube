@@ -6,7 +6,7 @@ import kotlinx.coroutines.launch
 
 // region Common Utilities
 fun runCatchingIO(block: suspend () -> Unit) = CoroutineScope(Dispatchers.IO).launch {
-    runCatching {
+    ignoreErrors {
         block.invoke()
     }
 }

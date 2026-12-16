@@ -1,6 +1,8 @@
 package com.watube.yard.util
 
+import com.watube.yard.BuildConfig
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -44,6 +46,20 @@ class ReleaseVersionTest {
     }
 
     @Test
+    fun `the thirteenth release of a year is a version too`() {
+        // refused as "month 13": the update button of 26.13 only answered with an error
+        assertEquals(261300, ReleaseVersion.code("26.13"))
+        assertEquals(261300, ReleaseVersion.code("Watube2613"))
+        assertTrue(ReleaseVersion.code("26.13")!! > ReleaseVersion.code("26.12.4")!!)
+        assertTrue(ReleaseVersion.code("27.01")!! > ReleaseVersion.code("26.13")!!)
+    }
+
+    @Test
+    fun `the version this app is built with can be read`() {
+        assertNotNull(ReleaseVersion.code(BuildConfig.VERSION_NAME))
+    }
+
+    @Test
     fun `a newer month is a newer version`() {
         val installed = ReleaseVersion.code("26.12")!!
         assertTrue(ReleaseVersion.code("Watube2611")!! < installed)
@@ -54,7 +70,7 @@ class ReleaseVersionTest {
     fun `no version, no number`() {
         assertNull(ReleaseVersion.code("android", "Your update is ready"))
         assertNull(ReleaseVersion.code(null, ""))
-        // not a month, nor a year inside a longer number
-        assertNull(ReleaseVersion.code("Watube 2613", "build 202611"))
+        // a lone number, a year inside a longer number, a release number that does not exist
+        assertNull(ReleaseVersion.code("Watube 2613", "build 202611", "26.00"))
     }
 }

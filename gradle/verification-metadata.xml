@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<verification-metadata xmlns="https://schema.gradle.org/dependency-verification" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.4.xsd">
+   <configuration>
+      <verify-metadata>true</verify-metadata>
+      <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust file=".*-(sources|javadoc)[.]jar" regex="true"/>
+         <trust group="^(?!com[.]github[.]Lycaon-Project($|[.])).*" regex="true"/>
+      </trusted-artifacts>
+   </configuration>
+   <components>
+      <component group="com.github.Lycaon-Project" name="WatubeExtrato" version="0a284550ae61d528ea7576684738cb31c93fe923">
+         <artifact name="WatubeExtrato-0a284550ae61d528ea7576684738cb31c93fe923.jar">
+            <sha256 value="55d279a6f0f8610230203b18a42317652f4bfceee9616bc121605d2758f23aaf" origin="Computed by ExtratoUbdater"/>
+         </artifact>
+         <artifact name="WatubeExtrato-0a284550ae61d528ea7576684738cb31c93fe923.module">
+            <sha256 value="60192542529a02e5a311426eaf1532fb9b846c6460a2243a9dd12a0acb2b037b" origin="Computed by ExtratoUbdater"/>
+         </artifact>
+      </component>
+   </components>
+</verification-metadata>

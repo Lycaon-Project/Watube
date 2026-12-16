@@ -10,6 +10,8 @@ import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
 import androidx.core.content.getSystemService
 import com.watube.yard.constants.PreferenceKeys
 import com.watube.yard.ui.activities.AppLockActivity
+import java.util.Collections
+import java.util.WeakHashMap
 import java.util.concurrent.TimeUnit
 
 // region Privacy
@@ -22,8 +24,11 @@ import java.util.concurrent.TimeUnit
 object AppLock {
     const val AUTHENTICATORS = BIOMETRIC_STRONG or DEVICE_CREDENTIAL
 
-    /** visible screens of the app, the lock screen included */
-    private var startedActivities = 0
+    /**
+     * Visible screens of the app, the lock screen included. One shown in picture-in-picture
+     * does not count: the user left the app, whose other screens are asked for again.
+     */
+    private val visibleScreens = Collections.newSetFromMap(WeakHashMap<Activity, Boolean>())
     private var wentBackgroundAt = 0L
     private var unlockedOnce = false
     private var skipNextCheck = false
@@ -62,7 +67,9 @@ object AppLock {
 
     /** Called by every screen of the app when it becomes visible. */
     fun onStart(activity: Activity) {
-        val firstVisible = startedActivities++ == 0
+        if (activity.isInPictureInPictureMode) return
+        val firstVisible = visibleScreens.isEmpty()
+        visibleScreens += activity
         when {
             // a rotation stops and restarts the screen: the app never left the foreground
             skipNextCheck -> skipNextCheck = false
@@ -85,17 +92,25 @@ object AppLock {
     }
 
     fun onStop(activity: Activity) {
-        startedActivities--
+        if (!visibleScreens.remove(activity)) return
         if (activity.isChangingConfigurations) {
             skipNextCheck = true
-        } else if (startedActivities == 0) {
+        } else if (visibleScreens.isEmpty()) {
             wentBackgroundAt = SystemClock.elapsedRealtime()
         }
     }
 
+    /** [isStarted]: whether the screen is shown again, rather than closed, on leaving the mode. */
+    fun onPictureInPictureChanged(activity: Activity, isInPictureInPicture: Boolean, isStarted: Boolean) {
+        when {
+            isInPictureInPicture -> onStop(activity)
+            isStarted -> onStart(activity)
+        }
+    }
+
     /** The lock screen counts as a visible screen, without checking the lock itself. */
-    fun onLockScreenStarted() {
-        startedActivities++
+    fun onLockScreenStarted(activity: Activity) {
+        visibleScreens += activity
     }
 
     fun onLockScreenStopped(activity: Activity) = onStop(activity)

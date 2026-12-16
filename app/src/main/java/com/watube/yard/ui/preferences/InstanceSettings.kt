@@ -63,12 +63,6 @@ abstract class InstanceSettings : BasePreferenceFragment() {
             }
         }
 
-        authInstance.setOnPreferenceChangeListener { _, _ ->
-            RetrofitInstance.apiLazyMgr.reset()
-            logoutAndUpdateUI()
-            true
-        }
-
         authInstanceToggle.setOnPreferenceChangeListener { _, _ ->
             RetrofitInstance.apiLazyMgr.reset()
             logoutAndUpdateUI()
@@ -200,28 +194,33 @@ abstract class InstanceSettings : BasePreferenceFragment() {
                 // the dialog with the very same instance must not log the user out
                 if (selectedInstance != preference.value) {
                     preference.value = selectedInstance
-                    resetForNewInstance()
+                    resetForNewInstance(preference.key)
                 }
             }
             .show()
     }
 
     private fun logoutAndUpdateUI() {
-        PreferenceHelper.setToken("")
+        PreferenceHelper.clearSession()
         Toast.makeText(context, getString(R.string.loggedout), Toast.LENGTH_SHORT).show()
         findPreference<Preference>(PreferenceKeys.LOGIN_REGISTER)?.isVisible = true
         findPreference<Preference>(PreferenceKeys.LOGOUT)?.isVisible = false
         findPreference<Preference>(PreferenceKeys.DELETE_ACCOUNT)?.isEnabled = false
     }
 
-    private fun resetForNewInstance() {
+    /** [changedKey]: the preference of the instance that changed. */
+    private fun resetForNewInstance(changedKey: String) {
         val authInstanceToggle = findPreference<SwitchPreferenceCompat>(
             PreferenceKeys.AUTH_INSTANCE_TOGGLE
         )!!
 
-        if (!authInstanceToggle.isChecked) {
-            logoutAndUpdateUI()
+        // the session belongs to the instance it was opened on, the separate one when enabled
+        val sessionKey = if (authInstanceToggle.isChecked) {
+            PreferenceKeys.AUTH_INSTANCE
+        } else {
+            PreferenceKeys.FETCH_INSTANCE
         }
+        if (changedKey == sessionKey) logoutAndUpdateUI()
         // the proxy of the former instance is never used for this one: fetch its own now
         ProxyHelper.refreshProxyUrl(force = true)
         RetrofitInstance.apiLazyMgr.reset()

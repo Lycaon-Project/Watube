@@ -41,6 +41,7 @@ import com.watube.yard.enums.FileType
 import com.watube.yard.enums.NotificationId
 import com.watube.yard.extensions.TAG
 import com.watube.yard.extensions.formatAsFileSize
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.parcelableExtra
 import com.watube.yard.extensions.toLocalDate
 import com.watube.yard.extensions.toastFromMainDispatcher
@@ -50,6 +51,7 @@ import com.watube.yard.helpers.DownloadHelper
 import com.watube.yard.helpers.DownloadHelper.getNotificationId
 import com.watube.yard.helpers.ErrorMessages
 import com.watube.yard.helpers.ImageHelper
+import com.watube.yard.helpers.ProxyHelper
 import com.watube.yard.helpers.ScreenPrivacy
 import com.watube.yard.helpers.NetworkHelper
 import com.watube.yard.helpers.PlayerHelper
@@ -64,6 +66,7 @@ import com.watube.yard.repo.DownloadProvider
 import com.watube.yard.repo.RawByteStreamDownloadProvider
 import com.watube.yard.repo.SabrDownloadProvider
 import com.watube.yard.ui.activities.MainActivity
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -297,19 +300,34 @@ class DownloadService : LifecycleService() {
     @SuppressLint("UnsafeOptInUsageError")
     private suspend fun selectFormatAndDownloadFile(item: DownloadItem) {
         val streams = loadStreamsInfo(item.videoId) ?: return
-        if (item.type == FileType.SUBTITLE) {
-            // subtitles are always plain files and don't use SABR
-            val subtitle = streams.subtitles.firstOrNull { it.code == item.language } ?: return
-            downloadFile(item, RawByteStreamDownloadProvider(subtitle.url!!.toHttpUrl()))
-        } else {
-            val selectedStream = selectMatchingStream(streams, item) ?: return
-            if (selectedStream.url?.startsWith("http") == true) {
-                downloadFile(item, RawByteStreamDownloadProvider(selectedStream.url!!.toHttpUrl()))
-            } else {
-                val sabrDownloader = SabrDownloadProvider(item, streams, selectedStream)
-                downloadFile(item, sabrDownloader)
-            }
+        val provider = try {
+            downloadProviderFor(item, streams) ?: return
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // an address missing, malformed or refused (a Piped instance supplies them)
+            Log.e(TAG(), "no usable stream to download: $e")
+            toastFromMainThread("${getString(R.string.download)}: ${getString(R.string.unknown_error)}")
+            downloadQueue[item.id] = false
+            stopServiceIfDone()
+            return
         }
+        downloadFile(item, provider)
+    }
+
+    private fun downloadProviderFor(item: DownloadItem, streams: Streams): DownloadProvider? {
+        val url = if (item.type == FileType.SUBTITLE) {
+            // subtitles are always plain files and don't use SABR
+            val subtitle = streams.subtitles.firstOrNull { it.code == item.language } ?: return null
+            subtitle.url.orEmpty()
+        } else {
+            val selectedStream = selectMatchingStream(streams, item) ?: return null
+            selectedStream.url?.takeIf { it.startsWith("http") }
+                ?: return SabrDownloadProvider(item, streams, selectedStream)
+        }
+        // the same way as the player: through the proxy of the instance in the pure Piped mode
+        val target = ProxyHelper.streamUrl(url) ?: throw IOException("YouTube media held back: no instance proxy")
+        return RawByteStreamDownloadProvider(target.toHttpUrl())
     }
 
     /**
@@ -794,7 +812,7 @@ class DownloadService : LifecycleService() {
     }
 
     override fun onDestroy() {
-        runCatching {
+        ignoreErrors {
             getSystemService<ConnectivityManager>()
                 ?.unregisterNetworkCallback(networkChangedCallback)
         }

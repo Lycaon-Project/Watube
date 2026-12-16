@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="watube_nav_active">#35E08C</color>
+    <color name="watube_glass_fill">#09FFFFFF</color>
+    <color name="watube_glass_sheen">#0AFFFFFF</color>
+    <color name="watube_glass_sheen_low">#03FFFFFF</color>
+    <color name="watube_glass_edge">#17FFFFFF</color>
     <color name="watube_chip_fill">#242932</color>
     <color name="watube_link">#35E08C</color>
     <!-- Privacy dashboard chart, dark steps of the same hues (graphite and OLED black) -->

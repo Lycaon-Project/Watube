@@ -19,6 +19,8 @@ class SabrStreamUrlTest {
             "https://attacker.example/videoplayback",
             "https://googlevideo.com.attacker.example/videoplayback",
             "http://rr3---sn-abc.googlevideo.com/videoplayback",
+            "https://rr3---sn-abc.googlevideo.com:8443/videoplayback",
+            "https://i.ytimg.com/videoplayback",
             "http://127.0.0.1:8080/",
             "https://192.168.1.1/",
             "not a url",

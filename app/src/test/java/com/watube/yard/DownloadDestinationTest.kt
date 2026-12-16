@@ -3,7 +3,7 @@ package com.watube.yard
 import com.watube.yard.constants.PreferenceKeys
 import com.watube.yard.db.obj.DownloadItem
 import com.watube.yard.enums.FileType
-import com.watube.yard.helpers.BackupHelper
+import com.watube.yard.helpers.BackupPreferences
 import com.watube.yard.helpers.DownloadDestination
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -82,7 +82,7 @@ class DownloadDestinationTest {
 
     @Test
     fun `a backup never moves the downloads folder nor drops their encryption`() {
-        assertFalse(BackupHelper.isImportable(PreferenceKeys.DOWNLOAD_FOLDER))
-        assertFalse(BackupHelper.isImportable(PreferenceKeys.DOWNLOAD_READABLE))
+        assertFalse(BackupPreferences.isImportable(PreferenceKeys.DOWNLOAD_FOLDER))
+        assertFalse(BackupPreferences.isImportable(PreferenceKeys.DOWNLOAD_READABLE))
     }
 }

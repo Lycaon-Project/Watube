@@ -94,7 +94,10 @@ class NavBarOptionsAdapter(
                 super.onInitializeAccessibilityNodeInfo(host, info)
                 info.className = CheckBox::class.java.name
                 info.isCheckable = true
-                info.isChecked = checkbox.isChecked
+                info.setChecked(
+                    if (checkbox.isChecked) AccessibilityNodeInfoCompat.CHECKED_STATE_TRUE
+                    else AccessibilityNodeInfoCompat.CHECKED_STATE_FALSE
+                )
                 info.isEnabled = checkbox.isEnabled
                 info.contentDescription = if (isStartTab) {
                     "${title.text}, ${context.getString(R.string.a11y_start_tab)}"

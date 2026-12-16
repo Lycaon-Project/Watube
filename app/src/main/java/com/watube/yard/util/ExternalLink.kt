@@ -60,11 +60,11 @@ data class ExternalLink(
         private fun parseEmail(link: String, uri: URI): ExternalLink? {
             val address = uri.schemeSpecificPart?.substringBefore('?')?.takeIf { '@' in it }
                 ?: return null
-            val domain = address.substringAfterLast('@').lowercase(Locale.ROOT)
+            val (domain, unicode) = asciiHost(address.substringAfterLast('@')) ?: return null
             return ExternalLink(
                 url = link,
                 host = domain,
-                unicodeHost = null,
+                unicodeHost = unicode,
                 registrableDomain = domain,
                 encrypted = false,
                 removedParameters = emptyList(),
@@ -77,6 +77,28 @@ data class ExternalLink(
             val rawHost = uri.host
                 ?: uri.rawAuthority?.substringAfterLast('@')?.substringBefore(':')
                 ?: return null
+            val (host, unicode) = asciiHost(rawHost) ?: return null
+
+            // the sheet shows the host of [link]: the cleaned link must open that very host, or
+            // the link is opened as it is
+            val cleaned = (UrlPrivacy.removeTrackingParameters(link) ?: link)
+                .takeIf { sameAuthority(it, uri) } ?: link
+            val removed = parameterNames(link) - parameterNames(cleaned).toSet()
+            return ExternalLink(
+                url = cleaned,
+                host = host,
+                unicodeHost = unicode,
+                registrableDomain = registrableDomain(host),
+                encrypted = uri.scheme.equals("https", ignoreCase = true),
+                removedParameters = removed.distinct()
+            )
+        }
+
+        /**
+         * [rawHost] in plain ASCII, with the way it looks written out when that differs. Null for
+         * a name that would not be read the same way everywhere.
+         */
+        private fun asciiHost(rawHost: String): Pair<String, String?>? {
             val name = rawHost.trimEnd('.')
             val host = runCatching { IDN.toASCII(name, IDN.ALLOW_UNASSIGNED) }
                 .getOrNull()?.lowercase(Locale.ROOT)?.takeIf { it.isNotEmpty() } ?: return null
@@ -89,20 +111,7 @@ data class ExternalLink(
             if (unicode != name.lowercase(Locale.ROOT) && name.any { it.code > ASCII_MAX }) {
                 return null
             }
-
-            // the sheet shows the host of [link]: the cleaned link must open that very host, or
-            // the link is opened as it is
-            val cleaned = (UrlPrivacy.removeTrackingParameters(link) ?: link)
-                .takeIf { sameAuthority(it, uri) } ?: link
-            val removed = parameterNames(link) - parameterNames(cleaned).toSet()
-            return ExternalLink(
-                url = cleaned,
-                host = host,
-                unicodeHost = unicode.takeIf { it != host },
-                registrableDomain = registrableDomain(host),
-                encrypted = uri.scheme.equals("https", ignoreCase = true),
-                removedParameters = removed.distinct()
-            )
+            return host to unicode.takeIf { it != host }
         }
 
         private fun sameAuthority(cleaned: String, original: URI): Boolean = runCatching {

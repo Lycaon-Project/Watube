@@ -31,7 +31,7 @@ class SheetGloss(
     override fun onBoundsChange(bounds: Rect) {
         val top = bounds.top.toFloat()
         val bottom = top + minOf(glossHeight, bounds.height())
-        paint.shader = LinearGradient(0f, top, 0f, bottom, COLORS, STOPS, Shader.TileMode.CLAMP)
+        paint.shader = light(top, bottom)
     }
 
     override fun draw(canvas: Canvas) {
@@ -67,13 +67,17 @@ class SheetGloss(
     @Deprecated("Deprecated in Java")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 
-    private companion object {
+    companion object {
+        /** The mini-player's light reflection, from [top] down to [bottom]. */
+        fun light(top: Float, bottom: Float) =
+            LinearGradient(0f, top, 0f, bottom, COLORS, STOPS, Shader.TileMode.CLAMP)
+
         // top left, top right, bottom right, bottom left: x and y of each
-        const val CORNER_VALUES = 8
+        private const val CORNER_VALUES = 8
 
         // the mini-player's gloss: white 16 %, 4 % at 45 %, then nothing
-        val COLORS = intArrayOf(0x29FFFFFF, 0x0AFFFFFF, 0x00FFFFFF)
-        val STOPS = floatArrayOf(0f, 0.45f, 1f)
+        private val COLORS = intArrayOf(0x29FFFFFF, 0x0AFFFFFF, 0x00FFFFFF)
+        private val STOPS = floatArrayOf(0f, 0.45f, 1f)
     }
 }
 // endregion

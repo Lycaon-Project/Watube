@@ -7,6 +7,7 @@ import android.webkit.WebStorage
 import android.webkit.WebView
 import androidx.core.content.edit
 import com.watube.yard.constants.PreferenceKeys
+import com.watube.yard.extensions.ignoreErrors
 import java.security.SecureRandom
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -227,13 +228,13 @@ object PrivacyHelper {
     fun applyWebViewAntiFingerprinting(webView: WebView) {
         if (!isHardeningEnabled()) return
 
-        runCatching {
+        ignoreErrors {
             webView.settings.cacheMode = WebSettings.LOAD_NO_CACHE
             webView.settings.javaScriptCanOpenWindowsAutomatically = false
             webView.settings.domStorageEnabled = false
         }
 
-        runCatching {
+        ignoreErrors {
             CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false)
         }
     }
@@ -254,8 +255,8 @@ object PrivacyHelper {
      * storage). Called from the manual cache cleanup.
      */
     fun clearWebViewData() {
-        runCatching { CookieManager.getInstance().removeAllCookies(null) }
-        runCatching { WebStorage.getInstance().deleteAllData() }
+        ignoreErrors { CookieManager.getInstance().removeAllCookies(null) }
+        ignoreErrors { WebStorage.getInstance().deleteAllData() }
     }
 }
 // endregion

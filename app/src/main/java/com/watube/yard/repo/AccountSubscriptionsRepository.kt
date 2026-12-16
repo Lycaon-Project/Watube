@@ -3,6 +3,7 @@ package com.watube.yard.repo
 import com.watube.yard.api.RetrofitInstance
 import com.watube.yard.api.obj.Subscribe
 import com.watube.yard.api.obj.Subscription
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.toID
 import com.watube.yard.helpers.PreferenceHelper
 
@@ -13,13 +14,13 @@ class AccountSubscriptionsRepository : SubscriptionsRepository {
     override suspend fun subscribe(
         channelId: String, name: String, uploaderAvatar: String?, verified: Boolean
     ) {
-        runCatching {
+        ignoreErrors {
             RetrofitInstance.authApi.subscribe(token, Subscribe(channelId))
         }
     }
 
     override suspend fun unsubscribe(channelId: String) {
-        runCatching {
+        ignoreErrors {
             RetrofitInstance.authApi.unsubscribe(token, Subscribe(channelId))
         }
     }

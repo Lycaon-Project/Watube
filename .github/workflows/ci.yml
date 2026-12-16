@@ -23,113 +23,179 @@ jobs:
   debug-builds:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.x' # Version range or exact version of a Python version to use, using SemVer's version range syntax
           architecture: 'x64' # optional x64 or x86. Defaults to x64 if not specified
 
       - name: Set up JDK 25
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 25
           distribution: "temurin"
           cache: "gradle"
 
-      - name: Compile
-        run: |
-          ./gradlew assembleDebug
+      - name: Compile and run the unit tests
+        run: ./gradlew assembleDebug testDebugUnitTest
 
       # The debug build is debuggable and trusts user installed CAs: it keeps the debug key the
       # build gives it and is never signed with the release key (a public artifact signed by
       # that key would carry the release identity).
       - name: Upload APK
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-  release-nightly:
-    if: github.ref_name == 'main'
-    permissions:
-      contents: write
+  # The nightly is split in three so that no job holds both the code of the build (Gradle, its
+  # plugins, the dependencies) and something worth stealing:
+  #   nightly-build    runs the build, without the signing key and with a read-only token
+  #   nightly-sign     holds the signing key, runs nothing from the repository
+  #   nightly-publish  holds the write token, never sees the key
+  nightly-build:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     # The signing key may stay off GitHub (the maintainer signs releases on their own machine):
     # without it, nothing is built, signed or published, and the job ends with a warning.
+    # Only this yes / no reaches the job, never the key.
     env:
       HAS_SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY != '' }}
+    outputs:
+      built: ${{ steps.built.outputs.built }}
     steps:
       - name: Signing key missing
         if: env.HAS_SIGNING_KEY != 'true'
         run: echo "::warning::ANDROID_SIGNING_KEY is not set, the nightly build is neither signed nor published."
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.HAS_SIGNING_KEY == 'true'
-      - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: env.HAS_SIGNING_KEY == 'true'
       - name: Set up JDK 25
         if: env.HAS_SIGNING_KEY == 'true'
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 25
           distribution: "temurin"
-          cache: "gradle"
+          # no shared Gradle cache for a build that gets signed: a cache written by another
+          # workflow run could inject build logic into the APK
 
       # WATUBE FIX (audit HIGH): nightlies used to publish the minify-disabled debug APK.
       # They are now built from the release variant (R8 + resource shrinking), so users of
       # the "nightly" tag install the same code quality as an official release.
       - name: Compile release
         if: env.HAS_SIGNING_KEY == 'true'
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease --no-daemon
 
-      - name: Sign Apk
+      - name: Upload the unsigned APK
         if: env.HAS_SIGNING_KEY == 'true'
-        id: sign_apk
-        uses: ilharp/sign-android-release@13dd52242698526f951aa8bb8696204f6fea702a # v2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          releaseDir: app/build/outputs/apk/release
-          signingKey: ${{ secrets.ANDROID_SIGNING_KEY }}
-          keyAlias: ${{ secrets.ANDROID_KEY_ALIAS }}
-          keyStorePassword: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          keyPassword: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          buildToolsVersion: 35.0.0
+          name: nightly-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
 
-      - name: Verify signed release APK
+      - name: Report the build
+        id: built
         if: env.HAS_SIGNING_KEY == 'true'
-        id: apk
+        run: echo "built=true" >> "$GITHUB_OUTPUT"
+
+  nightly-sign:
+    needs: nightly-build
+    if: needs.nightly-build.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Download the unsigned APK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nightly-unsigned
+
+      # apksigner from the Android SDK of the runner: no third-party action sees the key
+      - name: Sign and verify the APK
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          signed=$(ls app/build/outputs/apk/release/*-signed.apk 2>/dev/null | head -n1)
-          if [ -z "$signed" ]; then
-            echo "::error::No signed release APK was produced"
-            exit 1
-          fi
-          cp "$signed" app-release.apk
-          echo "APK: $signed -> app-release.apk"
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
+          keystore="$RUNNER_TEMP/release.keystore"
+          trap 'rm -f "$keystore"' EXIT
+          (umask 077 && printf '%s' "$SIGNING_KEY" | base64 -di > "$keystore")
+          # a key without a password of its own uses the one of the keystore
+          export KEY_PASSWORD="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+
+          "${build_tools}zipalign" -P 16 -f 4 app-release-unsigned.apk app-release.apk
+          "${build_tools}apksigner" sign \
+            --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --v4-signing-enabled false \
+            app-release.apk
+          "${build_tools}apksigner" verify --print-certs app-release.apk
+          sha256sum app-release.apk > app-release.apk.sha256
+
+      - name: Upload the signed APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-signed
+          path: |
+            app-release.apk
+            app-release.apk.sha256
+          if-no-files-found: error
+          retention-days: 1
+
+  nightly-publish:
+    needs: nightly-sign
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the signed APK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nightly-signed
+
+      - name: Check the APK
+        run: sha256sum --check app-release.apk.sha256
 
       - name: Get Date and Time
-        if: env.HAS_SIGNING_KEY == 'true'
         run: |
-          echo "TIME=$(date -u +'%T')" >> $GITHUB_ENV
-          echo "DATE=$(date -u +'%d-%m-%Y')" >> $GITHUB_ENV
+          echo "TIME=$(date -u +'%T')" >> "$GITHUB_ENV"
+          echo "DATE=$(date -u +'%d-%m-%Y')" >> "$GITHUB_ENV"
 
-      - name: Create Nightly Tag
-        if: env.HAS_SIGNING_KEY == 'true'
-        run: git tag -f nightly && git push -f origin nightly
+      # through the API: no checkout, so no token written to .git/config
+      - name: Move the nightly tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/nightly" --silent; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/nightly" \
+              -f sha="$GITHUB_SHA" -F force=true --silent
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref=refs/tags/nightly -f sha="$GITHUB_SHA" --silent
+          fi
 
       - name: Create Nightly Release
-        if: env.HAS_SIGNING_KEY == 'true' && github.ref == 'refs/heads/main'
-        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
           token: ${{ github.token }}
-          tag:  nightly
-          makeLatest: true
+          tag: nightly
+          # a prerelease is never the latest release, the one the update check of the app reads
+          makeLatest: false
           prerelease: true
           allowUpdates: true
           updateOnlyUnreleased: true
-          artifacts: app-release.apk
+          artifacts: app-release.apk,app-release.apk.sha256
           name: Watube Nightly ${{ env.DATE }}
           body: |
             Watube Nightly build from ${{ env.DATE }} ${{ env.TIME }}

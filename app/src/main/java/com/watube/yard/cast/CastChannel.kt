@@ -2,6 +2,7 @@ package com.watube.yard.cast
 
 import android.annotation.SuppressLint
 import com.watube.yard.cast.proto.CastMessage
+import com.watube.yard.extensions.ignoreErrors
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -93,7 +94,7 @@ internal class CastChannel private constructor(
                 close(IOException("Cast receiver silent"))
                 return
             }
-            runCatching { send(heartbeat(PING, CastMessages.PLATFORM_SENDER, CastMessages.PLATFORM_RECEIVER)) }
+            ignoreErrors { send(heartbeat(PING, CastMessages.PLATFORM_SENDER, CastMessages.PLATFORM_RECEIVER)) }
         }
     }
 
@@ -102,7 +103,7 @@ internal class CastChannel private constructor(
     private fun close(cause: Throwable?) {
         if (!closed.complete(cause)) return
         scope.cancel()
-        runCatching { socket.close() }
+        ignoreErrors { socket.close() }
     }
 
     companion object {
@@ -153,11 +154,11 @@ internal class CastChannel private constructor(
                     socket.soTimeout = 0
                     CastChannel(socket, address, plain.localAddress).also { it.start() }
                 } catch (e: Exception) {
-                    runCatching { socket.close() }
+                    ignoreErrors { socket.close() }
                     throw e
                 }
             } catch (e: Exception) {
-                runCatching { plain.close() }
+                ignoreErrors { plain.close() }
                 throw e
             }
         }

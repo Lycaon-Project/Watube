@@ -104,6 +104,11 @@
     <color name="watube_miniplayer_plain_night">#EB0F1114</color>
     <!-- Brand tile behind the home header .mark: the acc token at 8% over transparent -->
     <color name="watube_mark_bg">#1435E08C</color>
+    <!-- Cards and buttons of the player page, in glass over the reflection of the video -->
+    <color name="watube_glass_fill">#8CFFFFFF</color>
+    <color name="watube_glass_sheen">#66FFFFFF</color>
+    <color name="watube_glass_sheen_low">#1AFFFFFF</color>
+    <color name="watube_glass_edge">#1F0E1013</color>
     <color name="watube_chip_fill">#E8EAE4</color>
     <color name="watube_link">#0A6B43</color>
     <!-- Voile sombre (60 % noir) derrière les contrôles du lecteur, remplace la ressource

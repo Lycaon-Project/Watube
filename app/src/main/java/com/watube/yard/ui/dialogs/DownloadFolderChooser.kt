@@ -14,6 +14,7 @@ import com.watube.yard.R
 import com.watube.yard.constants.PreferenceKeys
 import com.watube.yard.databinding.DialogDownloadFolderBinding
 import com.watube.yard.extensions.TAG
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.helpers.DownloadDestination
 import com.watube.yard.helpers.PreferenceHelper
 import com.watube.yard.helpers.ThemeHelper
@@ -107,7 +108,7 @@ class DownloadFolderChooser(
         PreferenceHelper.putString(PreferenceKeys.DOWNLOAD_FOLDER, uri?.toString().orEmpty())
         if (former != null && former != uri) {
             fragment.context?.let { context ->
-                runCatching { context.contentResolver.releasePersistableUriPermission(former, ACCESS_FLAGS) }
+                ignoreErrors { context.contentResolver.releasePersistableUriPermission(former, ACCESS_FLAGS) }
             }
         }
         onChanged()

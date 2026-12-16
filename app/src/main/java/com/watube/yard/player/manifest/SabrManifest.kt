@@ -40,8 +40,11 @@ class SabrManifest(
         streams: Streams
     ) : this(
         videoId,
-        streams.serverAbrStreamingUrl!!.toUri(),
-        Base64.decode(streams.videoPlaybackUstreamerConfig!!, Base64.URL_SAFE),
+        requireNotNull(streams.serverAbrStreamingUrl) { "no SABR url" }.toUri(),
+        Base64.decode(
+            requireNotNull(streams.videoPlaybackUstreamerConfig) { "no SABR config" },
+            Base64.URL_SAFE
+        ),
         streams.duration * 1000,
     ) {
         val videoAdaptionSets = streams.videoStreams.groupBy { it.mimeType }
