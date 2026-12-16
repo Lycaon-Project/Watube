@@ -47,6 +47,9 @@ object SponsorBlockLabelHelper {
         return labelsUnder(prefix)?.firstOrNull { it.videoID == videoId }
     }
 
+    /** Forgets the answers kept in memory: their prefixes tell which videos were shown. */
+    fun clearCache() = cache.evictAll()
+
     /** The labelled videos under [prefix], or null when the lookup failed (it stays retryable). */
     private suspend fun labelsUnder(prefix: String): List<VideoLabelData>? {
         val lookup = inFlightLock.withLock {

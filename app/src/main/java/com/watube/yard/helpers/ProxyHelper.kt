@@ -44,6 +44,9 @@ object ProxyHelper {
 
     private const val YOUTUBE_SITE = "youtube.com"
 
+    /** Another name of [THUMBNAIL_HOST], which an instance proxy does not know. */
+    private const val THUMBNAIL_ALIAS = "img.youtube.com"
+    private const val THUMBNAIL_HOST = "i.ytimg.com"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val isFetching = AtomicBoolean(false)
@@ -52,6 +55,9 @@ object ProxyHelper {
     private var lastAttempt = 0L
 
     private val usesInstance get() = !PlayerHelper.fullLocalMode
+
+    /** Pure Piped mode: the videos too come from the instance, Google is never contacted. */
+    val hidesFromGoogle get() = usesInstance && !PlayerHelper.localStreamExtraction
 
     /**
      * Refreshes the media proxy of the selected instance (Piped modes only). Throttled: skipped
@@ -72,7 +78,7 @@ object ProxyHelper {
                     .getInstanceConfig("${apiUrl.trimEnd('/')}/config")
                     .imageProxyUrl
                     ?.toHttpUrlOrNull()
-                    ?.takeIf { isAcceptableProxy(it, apiUrl.toHttpUrlOrNull()?.host) }
+                    ?.takeIf { isAcceptableProxy(it, apiUrl.toHttpUrlOrNull()) }
                 // stored even when empty: the proxy of the previous instance must not survive
                 PreferenceHelper.putString(PreferenceKeys.IMAGE_PROXY_URL, proxy?.toString().orEmpty())
                 PreferenceHelper.putString(PreferenceKeys.LAST_PROXY_FETCH_INSTANCE, apiUrl)
@@ -85,15 +91,17 @@ object ProxyHelper {
     }
 
     /**
-     * Over https only (plain http for an instance running on the device itself), never Google,
+     * Over https only (plain http when the instance too runs on the device itself), never Google,
      * and on the public internet unless it is the very host of the instance the user chose: an
      * instance must not be able to point the app at another machine of the user's network.
      */
-    private fun isAcceptableProxy(url: HttpUrl, instanceHost: String?): Boolean {
+    internal fun isAcceptableProxy(url: HttpUrl, instance: HttpUrl?): Boolean {
         val reachable = when {
             // resolved here (Dispatchers.IO): a public looking name can point at the LAN
-            url.isHttps -> url.host == instanceHost || PublicAddress.resolvesToPublic(url.host)
-            else -> LocalInstanceRouter.isLocalInstance(url)
+            url.isHttps -> url.host == instance?.host || PublicAddress.resolvesToPublic(url.host)
+            // a remote instance must not open the way to another service of the phone
+            else -> LocalInstanceRouter.isLocalInstance(url) &&
+                instance != null && LocalInstanceRouter.isLocalInstance(instance)
         }
         return reachable && !isYouTubeMedia(url.host)
     }
@@ -111,6 +119,21 @@ object ProxyHelper {
         }
         return proxy
     }
+
+    /** Whether [url], on the phone itself or its network, is the selected instance or its proxy. */
+    fun isOwnLocalServer(url: HttpUrl): Boolean =
+        isOwnLocalServer(url, PipedMediaServiceRepository.apiUrl.toHttpUrlOrNull(), currentProxy())
+
+    /** [isOwnLocalServer] with the instance and its proxy given: the names of the phone are equal. */
+    internal fun isOwnLocalServer(url: HttpUrl, instance: HttpUrl?, proxy: HttpUrl?): Boolean =
+        listOfNotNull(instance, proxy).any {
+            val isSameHost = if (LocalInstanceRouter.isLocalInstance(url)) {
+                LocalInstanceRouter.isLocalInstance(it)
+            } else {
+                it.isHttps && it.host == url.host
+            }
+            isSameHost && it.port == url.port
+        }
 
     private fun isYouTubeMedia(host: String) =
         YOUTUBE_MEDIA_DOMAINS.any { host == it || host.endsWith(".$it") }
@@ -151,7 +174,14 @@ object ProxyHelper {
      * device's IP address and could not be fetched by the proxy.
      */
     fun streamUrl(url: String): String? =
-        if (usesInstance && !PlayerHelper.localStreamExtraction) throughProxy(url) else url
+        if (hidesFromGoogle) streamThroughProxy(url, ::currentProxy) else url
+
+    /**
+     * [throughProxy] for the media of a video: the subtitles of youtube.com, which no instance
+     * proxy relays, are held back.
+     */
+    internal fun streamThroughProxy(url: String, proxyOf: () -> HttpUrl?): String? =
+        if (url.toHttpUrlOrNull()?.let { isYouTubePage(it.host) } == true) null else throughProxy(url, proxyOf)
 
     /**
      * YouTube media through the proxy of the selected instance. Anything else (a URL already
@@ -162,7 +192,7 @@ object ProxyHelper {
 
     /** [throughProxy] with the proxy given: only asked for when the URL is YouTube media. */
     internal fun throughProxy(url: String, proxyOf: () -> HttpUrl?): String? {
-        val parsed = url.toHttpUrlOrNull() ?: return url
+        val parsed = url.toHttpUrlOrNull()?.let(::canonicalThumbnail) ?: return url
         if (!isYouTubeMedia(parsed.host)) return url
         val proxy = proxyOf() ?: return null
 
@@ -190,11 +220,19 @@ object ProxyHelper {
         }
     }
 
+    private fun canonicalThumbnail(url: HttpUrl): HttpUrl =
+        if (url.host == THUMBNAIL_ALIAS) url.newBuilder().host(THUMBNAIL_HOST).build() else url
+
+    /** Whether [url] is an image YouTube itself serves, over https. */
+    internal fun isYouTubeImage(url: String): Boolean =
+        url.toHttpUrlOrNull()?.let { it.isHttps && isYouTubeMedia(it.host) } == true
+
     /**
      * Convert a proxied Piped url to a YouTube url that's not proxied
      */
     fun unwrapUrl(url: String): String {
         val parsedUrl = url.toHttpUrlOrNull() ?: return url
+        if (parsedUrl.host == THUMBNAIL_ALIAS) return canonicalThumbnail(parsedUrl).toString()
 
         // without a YouTube host to go back to, the URL is not a proxied one
         val host = parsedUrl.queryParameter("host")?.takeIf(::isYouTubeMedia) ?: return url

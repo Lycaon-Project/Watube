@@ -1,6 +1,8 @@
 package com.watube.yard.extensions
 
 import java.io.ByteArrayOutputStream
+import java.io.FilterInputStream
+import java.io.IOException
 import java.io.InputStream
 
 // region Common Utilities
@@ -19,5 +21,20 @@ fun InputStream.readAtMost(limit: Int): ByteArray {
         output.write(buffer, 0, read)
     }
     return output.toByteArray()
+}
+
+/** Fails once more than [limit] bytes were read: a file chosen by the user can have any size. */
+fun InputStream.failAfter(limit: Long): InputStream = object : FilterInputStream(this) {
+    private var remaining = limit
+
+    private fun count(read: Int): Int {
+        if (read > 0) remaining -= read
+        if (remaining < 0) throw IOException("file too large")
+        return read
+    }
+
+    override fun read(): Int = super.read().also { if (it >= 0) count(1) }
+
+    override fun read(b: ByteArray, off: Int, len: Int): Int = count(super.read(b, off, len))
 }
 // endregion

@@ -29,6 +29,7 @@ import androidx.media3.common.util.ExperimentalApi
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
@@ -58,6 +59,7 @@ import com.watube.yard.obj.VideoStats
 import com.watube.yard.util.LocalInstanceRouter
 import com.watube.yard.util.SharedHttpClient
 import com.watube.yard.util.TextUtils
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -75,6 +77,7 @@ object PlayerHelper {
 
     var repeatMode: Int
         get() = PreferenceHelper.getInt(PreferenceKeys.REPEAT_MODE, Player.REPEAT_MODE_OFF)
+            .takeIf { mode -> repeatModes.any { it.first == mode } } ?: Player.REPEAT_MODE_OFF
         set(value) {
             PreferenceHelper.putInt(PreferenceKeys.REPEAT_MODE, value)
         }
@@ -123,7 +126,8 @@ object PlayerHelper {
             val defaultCategoryValue = sbDefaultValues.getOrDefault(category, SbSkipOptions.OFF)
             val skipOption = PreferenceHelper
                 .getString("${category}_category", defaultCategoryValue.name)
-                .let { SbSkipOptions.valueOf(it.uppercase()) }
+                .let { stored -> SbSkipOptions.entries.find { it.name.equals(stored, ignoreCase = true) } }
+                ?: defaultCategoryValue
 
             if (skipOption != SbSkipOptions.OFF) {
                 categories[category] = skipOption
@@ -246,7 +250,7 @@ object PlayerHelper {
         get() = PreferenceHelper.getString(
             PreferenceKeys.CAPTIONS_SIZE,
             "18"
-        ).toFloat()
+        ).toFloatOrNull() ?: 18f
 
     /**
      * Get all caption tracks available in the player
@@ -307,11 +311,15 @@ object PlayerHelper {
             false
         )
 
+    /** The end of the slider in player_settings.xml. */
+    private const val MAX_SEEK_INCREMENT_SECONDS = 60f
+
     val seekIncrement: Long
         get() = PreferenceHelper.getString(
             PreferenceKeys.SEEK_INCREMENT,
             "10.0"
-        ).toFloat()
+        ).toFloatOrNull()?.takeIf { it in 1f..MAX_SEEK_INCREMENT_SECONDS }
+            .let { it ?: 10f }
             .roundToInt()
             .toLong() * 1000
 
@@ -364,13 +372,29 @@ object PlayerHelper {
      *
      * The requests go through the app's OkHttp client, like every other one: encrypted DNS,
      * TLS settings, redirect limit and network journal (Android's own HTTP stack had none).
+     *
+     * Every URL opened goes through [remoteMediaUri], those listed by a manifest included.
      */
     @OptIn(UnstableApi::class)
-    fun mediaDataSourceFactory(context: Context): DataSource.Factory = DefaultDataSource.Factory(
-        context,
-        OkHttpDataSource.Factory(LocalInstanceRouter(mediaHttpClient))
-            .setUserAgent(PrivacyHelper.userAgent)
-    )
+    fun mediaDataSourceFactory(context: Context): DataSource.Factory = ResolvingDataSource.Factory(
+        DefaultDataSource.Factory(
+            context,
+            OkHttpDataSource.Factory(LocalInstanceRouter(mediaHttpClient, ProxyHelper::isOwnLocalServer))
+                .setUserAgent(PrivacyHelper.userAgent)
+        )
+    ) { dataSpec -> dataSpec.withUri(remoteMediaUri(dataSpec.uri)) }
+
+    /**
+     * Where a media is really fetched from: the web (see [ProxyHelper.streamUrl]), or the data:
+     * manifest built by [createDashSource]. A server must not make the player open a file or a
+     * content provider of the phone.
+     */
+    private fun remoteMediaUri(uri: Uri): Uri = when (uri.scheme?.lowercase()) {
+        "data" -> uri
+        "http", "https" -> ProxyHelper.streamUrl(uri.toString())?.toUri()
+            ?: throw IOException("YouTube media held back: no instance proxy")
+        else -> throw IOException("Unexpected media address")
+    }
 
     private val mediaHttpClient by lazy {
         SharedHttpClient.base.newBuilder()
@@ -506,17 +530,20 @@ object PlayerHelper {
      */
     const val MAXIMUM_PLAYBACK_SPEED = 8f
 
+    /** No larger goal is offered; a restored value above it would overflow once in ms. */
+    private const val MAX_BUFFERING_GOAL_SECONDS = 600
+
     private val bufferingGoal: Int
         get() = PreferenceHelper.getString(
             PreferenceKeys.BUFFERING_GOAL,
             "50"
-        ).toInt() * 1000
+        ).toIntOrNull()?.takeIf { it in 1..MAX_BUFFERING_GOAL_SECONDS }.let { it ?: 50 } * 1000
 
     private val defaultPlaybackSpeed: Float
         get() = PreferenceHelper.getString(
             PreferenceKeys.PLAYBACK_SPEED,
             "1"
-        ).replace("F", "").toFloat()
+        ).replace("F", "").toFloatOrNull()?.takeIf { it > 0f && it <= MAXIMUM_PLAYBACK_SPEED } ?: 1f
 
     private val skipSilence: Boolean
         get() = PreferenceHelper.getBoolean(

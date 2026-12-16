@@ -12,7 +12,12 @@ plugins {
 
 android {
     namespace = "com.watube.yard"
-    compileSdk = 37
+    // 37.2: the minor version Coil 3.7 asks for at least 37.1; the behaviour follows targetSdk
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.watube.yard"
@@ -23,8 +28,8 @@ android {
         // the version ("Watube 26.12 · Vireo", About and settings), never in versionName, which
         // the in-app update check compares with the name of the latest GitHub release.
         versionCode = 6212
-        versionName = "26.12"
-        buildConfigField("String", "RELEASE_NAME", "\"Vireo\"")
+        versionName = "26.13"
+        buildConfigField("String", "RELEASE_NAME", "\"Vireo Fix\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true

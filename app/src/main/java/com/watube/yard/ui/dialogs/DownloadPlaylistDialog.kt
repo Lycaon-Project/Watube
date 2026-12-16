@@ -42,6 +42,7 @@ import com.watube.yard.ui.views.DownloadMotion
 import com.watube.yard.ui.views.Efecto
 import com.watube.yard.ui.views.SlidingToggle
 import com.watube.yard.util.PlayingQueue
+import com.watube.yard.util.PlaylistPages
 import com.watube.yard.util.TextUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -172,14 +173,12 @@ class DownloadPlaylistDialog : ExpandedBottomSheet(R.layout.dialog_download_play
                 val first = withContext(Dispatchers.IO) { PlaylistsHelper.getPlaylist(playlistId) }
                 addVideos(first.relatedStreams)
                 // a public playlist comes in pages: they keep arriving while the user ticks
-                var nextPage = first.nextpage.takeIf { playlistType == PlaylistType.PUBLIC }
-                while (nextPage != null) {
-                    val pageToken: String = nextPage
+                PlaylistPages.forEach(first.nextpage.takeIf { playlistType == PlaylistType.PUBLIC }) { token ->
                     val page = withContext(Dispatchers.IO) {
-                        MediaServiceRepository.instance.getPlaylistNextPage(playlistId, pageToken)
+                        MediaServiceRepository.instance.getPlaylistNextPage(playlistId, token)
                     }
                     addVideos(page.relatedStreams)
-                    nextPage = page.nextpage
+                    page.nextpage
                 }
             } catch (e: CancellationException) {
                 throw e

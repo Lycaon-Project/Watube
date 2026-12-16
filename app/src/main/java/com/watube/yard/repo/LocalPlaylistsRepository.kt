@@ -10,6 +10,7 @@ import com.watube.yard.db.DatabaseHolder
 import com.watube.yard.db.obj.LocalPlaylist
 import com.watube.yard.extensions.parallelMap
 import com.watube.yard.obj.PipedImportPlaylist
+import com.watube.yard.util.PlaylistPages
 
 // region Playlists
 class LocalPlaylistsRepository: PlaylistRepository {
@@ -95,10 +96,9 @@ class LocalPlaylistsRepository: PlaylistRepository {
 
         PlaylistsHelper.addToPlaylist(newPlaylist, *playlist.relatedStreams.toTypedArray())
 
-        var nextPage = playlist.nextpage
-        while (nextPage != null) {
-            nextPage = runCatching {
-                MediaServiceRepository.instance.getPlaylistNextPage(playlistId, nextPage).apply {
+        PlaylistPages.forEach(playlist.nextpage) { token ->
+            runCatching {
+                MediaServiceRepository.instance.getPlaylistNextPage(playlistId, token).apply {
                     PlaylistsHelper.addToPlaylist(newPlaylist, *relatedStreams.toTypedArray())
                 }.nextpage
             }.getOrNull()

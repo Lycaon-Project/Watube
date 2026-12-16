@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.ext.SdkExtensions
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import com.watube.yard.extensions.ignoreErrors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -89,7 +90,7 @@ class CastDiscovery(context: Context) {
 
         publish()
         nsd.discoverServices(SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener)
-        awaitClose { runCatching { nsd.stopServiceDiscovery(listener) } }
+        awaitClose { ignoreErrors { nsd.stopServiceDiscovery(listener) } }
     }.distinctUntilChanged()
 
     private suspend fun resolve(service: NsdServiceInfo): NsdServiceInfo? = suspendCancellableCoroutine { cont ->
@@ -101,7 +102,7 @@ class CastDiscovery(context: Context) {
             val callback = object : NsdManager.ServiceInfoCallback {
                 override fun onServiceUpdated(info: NsdServiceInfo) {
                     // the first answer is enough: unregister right away
-                    runCatching { nsd.unregisterServiceInfoCallback(this) }
+                    ignoreErrors { nsd.unregisterServiceInfoCallback(this) }
                     deliver(info)
                 }
 
@@ -110,7 +111,7 @@ class CastDiscovery(context: Context) {
                 override fun onServiceInfoCallbackUnregistered() = deliver(null)
             }
             nsd.registerServiceInfoCallback(service, executor, callback)
-            cont.invokeOnCancellation { runCatching { nsd.unregisterServiceInfoCallback(callback) } }
+            cont.invokeOnCancellation { ignoreErrors { nsd.unregisterServiceInfoCallback(callback) } }
         } else {
             @Suppress("DEPRECATION")
             nsd.resolveService(service, object : NsdManager.ResolveListener {

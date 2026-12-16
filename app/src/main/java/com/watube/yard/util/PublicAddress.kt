@@ -26,6 +26,13 @@ object PublicAddress {
     // 192.0.0.0/24
     private const val IETF_FIRST = 192
 
+    // 2002::/16 (6to4) and 2001::/32 (Teredo), which carry an IPv4 address
+    private val SIX_TO_FOUR_PREFIX = listOf(0x20, 0x02)
+    private val TEREDO_PREFIX = listOf(0x20, 0x01, 0x00, 0x00)
+
+    /** Zero bytes in front of the IPv4 address of ::a.b.c.d (deprecated form). */
+    private const val IPV4_COMPATIBLE_ZEROS = 12
+
     // 240.0.0.0/4 and the broadcast address
     private const val RESERVED_FROM = 240
 
@@ -71,13 +78,15 @@ object PublicAddress {
         return if (this is Inet6Address) {
             // fc00::/7 unique local addresses, 64:ff9b::/96 NAT64 to any IPv4 address
             (bytes[0] and UNIQUE_LOCAL_MASK) != UNIQUE_LOCAL_PREFIX &&
-                bytes.take(NAT64_PREFIX.size) != NAT64_PREFIX
+                listOf(NAT64_PREFIX, SIX_TO_FOUR_PREFIX, TEREDO_PREFIX).none { bytes.take(it.size) == it } &&
+                bytes.take(IPV4_COMPATIBLE_ZEROS).any { it != 0 }
         } else {
             val (first, second, third) = bytes
             !(first == CGNAT_FIRST && second in CGNAT_SECOND) &&
                 !(first == BENCHMARK_FIRST && second in BENCHMARK_SECOND) &&
                 !(first == IETF_FIRST && second == 0 && third == 0) &&
-                first < RESERVED_FROM
+                // 0.0.0.0/8 reaches the phone itself on some systems
+                first in 1 until RESERVED_FROM
         }
     }
 }

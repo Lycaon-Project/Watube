@@ -68,7 +68,7 @@ class SingleViewTouchableMotionLayout(context: Context, attributeSet: AttributeS
      */
     fun setMiniPlayerStartInset(inset: Int) {
         val docked = getConstraintSet(R.id.end) ?: return
-        val id = viewToDetectTouch?.id ?: return
+        val id = viewToDetectTouch.id
         val margin = resources.getDimensionPixelSize(R.dimen.watube_mini_player_margin_start) + inset
         if (docked.getConstraint(id)?.layout?.startMargin == margin) return
         docked.setMargin(id, ConstraintSet.START, margin)

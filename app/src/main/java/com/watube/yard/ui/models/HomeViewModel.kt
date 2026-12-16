@@ -89,7 +89,7 @@ class HomeViewModel : ViewModel() {
         val category = PreferenceHelper.getString(
             PreferenceKeys.TRENDING_CATEGORY,
             TrendingCategory.LIVE.name
-        ).let { TrendingCategory.valueOf(it) }
+        ).let { stored -> TrendingCategory.entries.find { it.name == stored } ?: TrendingCategory.LIVE }
 
         runSafely(
             onSuccess = { videos ->

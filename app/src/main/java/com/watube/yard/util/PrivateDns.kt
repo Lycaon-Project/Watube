@@ -20,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * Encrypted DNS for every request of the app (DNS-over-HTTPS): the names of the hosts Watube
  * contacts no longer travel in clear text on the network, where the provider of the connection
- * could read or alter them. On by default, with Quad9.
+ * could read or alter them. On by default, with Cloudflare.
  *
  * Strict, like Android's own "Private DNS": when the resolver cannot answer, the lookup fails
  * instead of falling back to the network's DNS, which would send the very same name in clear.
@@ -74,7 +74,7 @@ object PrivateDns : Dns {
         );
 
         companion object {
-            val DEFAULT = QUAD9
+            val DEFAULT = CLOUDFLARE
 
             fun of(key: String?): Resolver = entries.firstOrNull { it.key == key } ?: DEFAULT
         }

@@ -200,11 +200,10 @@ object PlayingQueue {
         nextPage: String?,
         isMainList: Boolean
     ) {
-        var playlistNextPage = nextPage
-        while (playlistNextPage != null) {
-            MediaServiceRepository.instance.getPlaylistNextPage(playlistId, playlistNextPage).run {
+        PlaylistPages.forEach(nextPage) { token ->
+            MediaServiceRepository.instance.getPlaylistNextPage(playlistId, token).run {
                 addToQueueAsync(relatedStreams, isMainList = isMainList)
-                playlistNextPage = this.nextpage
+                nextpage
             }
         }
     }

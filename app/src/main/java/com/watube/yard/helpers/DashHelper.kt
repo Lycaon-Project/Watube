@@ -2,6 +2,7 @@ package com.watube.yard.helpers
 
 import com.watube.yard.api.obj.PipedStream
 import com.watube.yard.api.obj.Streams
+import com.watube.yard.extensions.ignoreErrors
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import java.io.StringWriter
@@ -20,19 +21,19 @@ object DashHelper {
         .apply {
             // hardened against XXE: no doctype, no external entity, no XInclude. Only
             // documents built programmatically are handled here, so nothing is lost.
-            runCatching { setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
-            runCatching { setFeature("http://xml.org/sax/features/external-general-entities", false) }
-            runCatching { setFeature("http://xml.org/sax/features/external-parameter-entities", false) }
-            runCatching { isXIncludeAware = false }
-            runCatching { isExpandEntityReferences = false }
+            ignoreErrors { setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
+            ignoreErrors { setFeature("http://xml.org/sax/features/external-general-entities", false) }
+            ignoreErrors { setFeature("http://xml.org/sax/features/external-parameter-entities", false) }
+            ignoreErrors { isXIncludeAware = false }
+            ignoreErrors { isExpandEntityReferences = false }
         }
 
     private val transformerFactory: TransformerFactory = TransformerFactory.newInstance()
         .apply {
-            runCatching { setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true) }
+            ignoreErrors { setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true) }
             // no external DTD / stylesheet may be fetched while serializing
-            runCatching { setAttribute("http://javax.xml.XMLConstants/property/accessExternalDTD", "") }
-            runCatching { setAttribute("http://javax.xml.XMLConstants/property/accessExternalStylesheet", "") }
+            ignoreErrors { setAttribute("http://javax.xml.XMLConstants/property/accessExternalDTD", "") }
+            ignoreErrors { setAttribute("http://javax.xml.XMLConstants/property/accessExternalStylesheet", "") }
         }
 
     private data class AdapSetInfo(
@@ -64,8 +65,9 @@ object DashHelper {
                 continue
             }
 
-            // ignore dual format and OTF streams
-            if (!stream.videoOnly!! || stream.indexEnd!! <= 0) {
+            // ignore dual format and OTF streams, and what an instance left incomplete
+            val mimeType = stream.mimeType
+            if (stream.videoOnly != true || (stream.indexEnd ?: 0) <= 0 || mimeType == null || stream.codec == null) {
                 continue
             }
 
@@ -80,13 +82,16 @@ object DashHelper {
             }
             adapSetInfos.add(
                 AdapSetInfo(
-                    stream.mimeType!!,
+                    mimeType,
                     mutableListOf(stream)
                 )
             )
         }
 
         for (stream in streams.audioStreams) {
+            val mimeType = stream.mimeType
+            if (mimeType == null || stream.codec == null) continue
+
             // through the media proxy of the instance in Piped mode (ProxyHelper.streamUrl),
             // left out when it may not be fetched. Before the grouping below: the audio streams
             // joining an existing set kept their raw url
@@ -103,7 +108,7 @@ object DashHelper {
 
             adapSetInfos.add(
                 AdapSetInfo(
-                    stream.mimeType!!,
+                    mimeType,
                     mutableListOf(stream),
                     stream.audioTrackId,
                     stream.audioTrackType,
@@ -176,8 +181,8 @@ object DashHelper {
     ): Element {
         val representation = doc.createElement("Representation")
         representation.setAttribute("bandwidth", stream.bitrate.toString())
-        representation.setAttribute("codecs", stream.codec!!)
-        representation.setAttribute("mimeType", stream.mimeType!!)
+        representation.setAttribute("codecs", stream.codec)
+        representation.setAttribute("mimeType", stream.mimeType)
 
         val audioChannelConfiguration = doc.createElement("AudioChannelConfiguration")
         audioChannelConfiguration.setAttribute(
@@ -187,7 +192,7 @@ object DashHelper {
         audioChannelConfiguration.setAttribute("value", "2")
 
         val baseUrl = doc.createElement("BaseURL")
-        baseUrl.appendChild(doc.createTextNode(stream.url!!))
+        baseUrl.appendChild(doc.createTextNode(stream.url))
 
         representation.appendChild(audioChannelConfiguration)
         representation.appendChild(baseUrl)
@@ -221,7 +226,7 @@ object DashHelper {
         stream: PipedStream
     ): Element {
         val representation = doc.createElement("Representation")
-        representation.setAttribute("codecs", stream.codec!!)
+        representation.setAttribute("codecs", stream.codec)
         representation.setAttribute("bandwidth", stream.bitrate.toString())
         representation.setAttribute("width", stream.width.toString())
         representation.setAttribute("height", stream.height.toString())
@@ -229,7 +234,7 @@ object DashHelper {
         representation.setAttribute("frameRate", stream.fps.toString())
 
         val baseUrl = doc.createElement("BaseURL")
-        baseUrl.appendChild(doc.createTextNode(stream.url!!))
+        baseUrl.appendChild(doc.createTextNode(stream.url))
 
         val segmentBase = doc.createElement("SegmentBase")
         segmentBase.setAttribute("indexRange", "${stream.indexStart}-${stream.indexEnd}")

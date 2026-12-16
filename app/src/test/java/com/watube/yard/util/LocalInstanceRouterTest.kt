@@ -36,7 +36,8 @@ class LocalInstanceRouterTest {
         server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
         server.createContext("/") { exchange ->
             if (exchange.requestURI.path == "/redirect") {
-                exchange.responseHeaders.add("Location", "http://example.com:${server.address.port}/")
+                val target = exchange.requestURI.query ?: "http://example.com:${server.address.port}/"
+                exchange.responseHeaders.add("Location", target)
                 exchange.sendResponseHeaders(302, -1)
             } else {
                 val body = "local".toByteArray()
@@ -76,12 +77,44 @@ class LocalInstanceRouterTest {
     }
 
     @Test
+    fun `a service of the phone that is not the chosen instance stays out of reach`() {
+        val restricted = LocalInstanceRouter(httpsOnly) { it.port != server.address.port }
+        assertThrows(RefusedRequestException::class.java) {
+            restricted.newCall(request("127.0.0.1")).execute()
+        }
+    }
+
+    @Test
+    fun `an address of the local network that is not the chosen instance is never contacted`() {
+        val restricted = LocalInstanceRouter(httpsOnly) { it.host == "192.168.1.10" }
+        listOf("https://192.168.1.1/", "https://nas.local/", "https://[fd00::1]/").forEach { url ->
+            assertThrows(RefusedRequestException::class.java) {
+                restricted.newCall(Request.Builder().url(url).build()).execute()
+            }
+        }
+    }
+
+    @Test
     fun `a local instance cannot redirect the request elsewhere`() {
         val response = router.newCall(request("127.0.0.1", "/redirect")).execute()
         response.use {
             assertEquals(302, it.code)
             assertEquals("127.0.0.1", it.request.url.host)
         }
+    }
+
+    @Test
+    fun `a redirect to the local network is refused before it is followed`() {
+        // plain http allowed here, so that the local server plays a public host
+        val anyHttp = httpsOnly.newBuilder()
+            .connectionSpecs(listOf(ConnectionSpec.CLEARTEXT, ConnectionSpec.RESTRICTED_TLS))
+            .build()
+        val restricted = LocalInstanceRouter(anyHttp) { false }
+        val refused = request("example.com", "/redirect?http://192.168.1.1/")
+        assertThrows(RefusedRequestException::class.java) { restricted.newCall(refused).execute() }
+
+        val allowed = request("example.com", "/redirect?http://example.org:${server.address.port}/")
+        restricted.newCall(allowed).execute().use { assertEquals("local", it.body.string()) }
     }
 
     @Test

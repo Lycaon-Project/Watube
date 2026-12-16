@@ -48,7 +48,7 @@
             app:title="@string/private_dns" />
 
         <ListPreference
-            app:defaultValue="quad9"
+            app:defaultValue="cloudflare"
             app:dependency="private_dns"
             app:entries="@array/privateDnsResolver"
             app:entryValues="@array/privateDnsResolverValues"

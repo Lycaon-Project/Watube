@@ -2,17 +2,23 @@ package com.watube.yard.helpers
 
 import android.media.MediaDataSource
 import com.google.crypto.tink.KeyTemplates
+import com.google.crypto.tink.KeysetHandle
 import com.google.crypto.tink.RegistryConfiguration
 import com.google.crypto.tink.StreamingAead
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
+import com.google.crypto.tink.integration.android.AndroidKeystoreKmsClient
+import com.google.crypto.tink.integration.android.SharedPrefKeysetReader
+import com.google.crypto.tink.integration.android.SharedPrefKeysetWriter
 import com.google.crypto.tink.streamingaead.StreamingAeadConfig
 import com.watube.yard.WatubeApp
+import java.io.IOException
 import java.io.OutputStream
 import java.nio.ByteBuffer
 import java.nio.channels.SeekableByteChannel
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
+import java.security.GeneralSecurityException
 import kotlin.io.path.deleteIfExists
 import kotlin.io.path.inputStream
 import kotlin.io.path.name
@@ -42,13 +48,38 @@ object DownloadEncryption {
 
     private val streamingAead: StreamingAead by lazy {
         StreamingAeadConfig.register()
-        AndroidKeysetManager.Builder()
-            .withSharedPref(WatubeApp.instance, KEYSET_NAME, KEYSET_PREFS)
+        keyset().getPrimitive(RegistryConfiguration.get(), StreamingAead::class.java)
+    }
+
+    /**
+     * Tink stores the keyset in clear text when the Keystore fails, and then keeps it that way.
+     * The Keystore is asked first: if it fails the operation fails, and is tried again next time.
+     * A keyset left in clear text by a former version is read, then stored again wrapped.
+     *
+     * The reader and the writer are deprecated but not replaced: they are the only ones for the
+     * shared preferences, where the key of the existing downloads is.
+     */
+    @Suppress("DEPRECATION")
+    private fun keyset(): KeysetHandle {
+        val context = WatubeApp.instance
+        val masterKey = AndroidKeystoreKmsClient.getOrGenerateNewAeadKey(MASTER_KEY_URI)
+        try {
+            return KeysetHandle.read(
+                SharedPrefKeysetReader(context, KEYSET_NAME, KEYSET_PREFS), masterKey
+            )
+        } catch (_: IOException) {
+            // no keyset yet, or not a wrapped one
+        } catch (_: GeneralSecurityException) {
+            // not a wrapped one: Tink tells below whether it can be read
+        }
+        val keyset = AndroidKeysetManager.Builder()
+            .withSharedPref(context, KEYSET_NAME, KEYSET_PREFS)
             .withKeyTemplate(KeyTemplates.get(KEY_TEMPLATE))
             .withMasterKeyUri(MASTER_KEY_URI)
             .build()
             .keysetHandle
-            .getPrimitive(RegistryConfiguration.get(), StreamingAead::class.java)
+        keyset.write(SharedPrefKeysetWriter(context, KEYSET_NAME, KEYSET_PREFS), masterKey)
+        return keyset
     }
 
     fun isEncrypted(path: Path): Boolean = path.name.endsWith(SUFFIX)

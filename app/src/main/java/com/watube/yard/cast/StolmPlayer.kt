@@ -15,6 +15,7 @@ import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.watube.yard.extensions.ignoreErrors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.android.asCoroutineDispatcher
@@ -201,8 +202,8 @@ internal class StolmPlayer(
             // a finished or failed media is gone from the receiver: load it again
             playWhenReady && (state == Player.STATE_ENDED || state == Player.STATE_IDLE) ->
                 reload(if (state == Player.STATE_ENDED) 0 else currentPositionMs())
-            playWhenReady -> scope.launch { runCatching { session.play() } }
-            else -> scope.launch { runCatching { session.pause() } }
+            playWhenReady -> scope.launch { ignoreErrors { session.play() } }
+            else -> scope.launch { ignoreErrors { session.pause() } }
         }
         return Futures.immediateVoidFuture()
     }
@@ -217,7 +218,7 @@ internal class StolmPlayer(
         requestedPositionMs = target
         when (StolmStatus.playbackStateOf(status, isLoading)) {
             Player.STATE_ENDED, Player.STATE_IDLE -> reload(target)
-            else -> scope.launch { runCatching { session.seek(target / 1000.0) } }
+            else -> scope.launch { ignoreErrors { session.seek(target / 1000.0) } }
         }
         return Futures.immediateVoidFuture()
     }
@@ -230,14 +231,14 @@ internal class StolmPlayer(
         val source = source ?: return
         scope.launch {
             // a refused reload leaves the IDLE state on screen: nothing more to do here
-            runCatching { load(item, source.url, positionMs, source.formats, source.subtitles, tracks) }
+            ignoreErrors { load(item, source.url, positionMs, source.formats, source.subtitles, tracks) }
         }
     }
 
     override fun handleSetDeviceVolume(deviceVolume: Int, flags: Int): ListenableFuture<*> {
         val level = deviceVolume.coerceIn(0, MAX_VOLUME) / MAX_VOLUME.toDouble()
         volume = CastVolume(level, volume?.muted == true)
-        scope.launch { runCatching { session.setVolume(level) } }
+        scope.launch { ignoreErrors { session.setVolume(level) } }
         return Futures.immediateVoidFuture()
     }
 
@@ -247,7 +248,7 @@ internal class StolmPlayer(
 
     override fun handleSetDeviceMuted(muted: Boolean, flags: Int): ListenableFuture<*> {
         volume = CastVolume(volume?.level ?: 0.0, muted)
-        scope.launch { runCatching { session.setMuted(muted) } }
+        scope.launch { ignoreErrors { session.setMuted(muted) } }
         return Futures.immediateVoidFuture()
     }
 

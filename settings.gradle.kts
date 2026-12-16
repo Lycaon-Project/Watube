@@ -1,6 +1,6 @@
 // ============================================================================
 // Watube Settings — build system based on LibreTube upstream, tuned for
-// Android Studio sync + AGP 9.5.0 / Gradle 9.8 performance.
+// Android Studio sync + AGP 9.5.3 / Gradle 9.9.4 performance.
 // ============================================================================
 
 @file:Suppress("UnstableApiUsage")
@@ -71,22 +71,6 @@ rootProject.name = "Watube"
 include(":app")
 include(":baselineprofile")
 
-// Opt-in, local builds only: the extractor compiled from a reviewed local checkout instead of
-// the pinned JitPack commit, to work on both at once. Set in local.properties, which is never
-// committed: watube.extractor.dir=../../WatubeExtrato. Unset, nothing changes.
-val localProperties = java.util.Properties().apply {
-    val file = file("local.properties")
-    if (file.isFile) file.reader().use { load(it) }
-}
-localProperties.getProperty("watube.extractor.dir")?.takeIf { it.isNotBlank() }?.let { dir ->
-    val checkout = file(dir)
-    require(checkout.resolve("settings.gradle.kts").isFile) {
-        "watube.extractor.dir does not point to a WatubeExtrato checkout: $checkout"
-    }
-    logger.lifecycle("Watube: extractor built from the local checkout $checkout")
-    includeBuild(checkout) {
-        dependencySubstitution {
-            substitute(module("com.github.Lycaon-Project:WatubeExtrato")).using(project(":extractor"))
-        }
-    }
-}
+// Watube Extrato: the pinned JitPack commit, the local checkout as a fallback, and a warning when
+// the repository holds a newer commit than the pinned one.
+apply(from = "gradle/extractor.settings.gradle.kts")

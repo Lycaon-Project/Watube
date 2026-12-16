@@ -16,6 +16,7 @@ import com.watube.yard.enums.PlayerEvent
 import com.watube.yard.helpers.PlayerHelper
 import com.watube.yard.helpers.ScreenPrivacy
 import com.google.common.collect.ImmutableList
+import com.watube.yard.extensions.ignoreErrors
 
 // region Media Notification
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -69,7 +70,7 @@ class NowPlayingNotification(
         action: String,
         extras: Bundle
     ): Boolean {
-        runCatching { handlePlayerAction(PlayerEvent.valueOf(action)) }
+        ignoreErrors { handlePlayerAction(PlayerEvent.valueOf(action)) }
         return true
     }
 

@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
 import com.watube.yard.R
 import com.watube.yard.constants.PreferenceKeys
 import com.watube.yard.helpers.AppLock
@@ -20,6 +21,10 @@ import com.watube.yard.helpers.ThemeHelper
 import com.watube.yard.helpers.ThemeHelper.getThemeMode
 import com.watube.yard.helpers.WindowHelper
 import com.watube.yard.ui.tools.RestMode
+
+/** Bounds of the text size setting (appearance_settings.xml), in percent. */
+private const val MIN_FONT_SCALE = 88
+private const val MAX_FONT_SCALE = 116
 
 // region UI Components
 /**
@@ -149,6 +154,7 @@ open class BaseActivity : AppCompatActivity() {
 
         // Watube: text size from Settings > Appearance (88–116 %)
         val fontScalePercent = PreferenceHelper.getInt(PreferenceKeys.FONT_SCALE, 100)
+            .coerceIn(MIN_FONT_SCALE, MAX_FONT_SCALE)
         if (fontScalePercent != 100) {
             configuration.fontScale = fontScalePercent / 100f
             needsConfig = true
@@ -199,6 +205,16 @@ open class BaseActivity : AppCompatActivity() {
         if (ThemeTransition.nightChanged(this, newConfig, builtNight)) {
             ThemeTransition.followSystem(this)
         }
+    }
+
+    override fun onPictureInPictureModeChanged(
+        isInPictureInPictureMode: Boolean,
+        newConfig: Configuration
+    ) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        AppLock.onPictureInPictureChanged(
+            this, isInPictureInPictureMode, lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+        )
     }
 
     override fun onStop() {

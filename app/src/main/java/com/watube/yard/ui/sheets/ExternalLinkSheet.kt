@@ -1,18 +1,22 @@
 package com.watube.yard.ui.sheets
 
-import android.content.ClipData
-import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import androidx.core.content.getSystemService
-import androidx.core.os.bundleOf
+import androidx.core.net.toUri
 import androidx.core.text.bold
 import androidx.core.text.buildSpannedString
 import androidx.core.view.isVisible
+import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.setFragmentResult
 import com.watube.yard.R
 import com.watube.yard.constants.IntentData
 import com.watube.yard.databinding.ExternalLinkSheetBinding
+import com.watube.yard.extensions.toastFromMainThread
+import com.watube.yard.helpers.ClipboardHelper
+import com.watube.yard.helpers.ContextHelper
+import com.watube.yard.helpers.IntentHelper
 import com.watube.yard.util.ExternalLink
 
 // region Privacy
@@ -40,17 +44,27 @@ class ExternalLinkSheet : ExpandedBottomSheet(R.layout.external_link_sheet) {
         binding.linkOpen.setOnClickListener {
             // a double tap would open the link twice
             binding.linkOpen.isEnabled = false
-            setFragmentResult(REQUEST_KEY, bundleOf(IntentData.url to link.url))
+            if (requireArguments().getBoolean(OPENS_ITSELF)) {
+                open(link.url)
+            } else {
+                setFragmentResult(REQUEST_KEY, Bundle().apply { putString(IntentData.url, link.url) })
+            }
             dismiss()
         }
         binding.linkCopy.setOnClickListener {
             // Android shows its own confirmation of the copy
-            requireContext().getSystemService<ClipboardManager>()?.setPrimaryClip(
-                ClipData.newPlainText(getString(R.string.external_link_copy), link.url)
-            )
+            ClipboardHelper.save(requireContext(), getString(R.string.external_link_copy), link.url)
             dismiss()
         }
         binding.linkCancel.setOnClickListener { dismiss() }
+    }
+
+    private fun open(link: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, link.toUri()))
+        } catch (_: Exception) {
+            requireContext().toastFromMainThread(R.string.error)
+        }
     }
 
     private fun showDestination(binding: ExternalLinkSheetBinding, link: ExternalLink) {
@@ -90,8 +104,28 @@ class ExternalLinkSheet : ExpandedBottomSheet(R.layout.external_link_sheet) {
     companion object {
         const val REQUEST_KEY = "external_link_request"
 
+        private const val OPENS_ITSELF = "opens_itself"
+
         fun newInstance(link: String) = ExternalLinkSheet().apply {
-            arguments = bundleOf(IntentData.url to link)
+            arguments = Bundle().apply { putString(IntentData.url, link) }
+        }
+
+        /**
+         * Asks before opening [link] from a view without a screen of its own to answer to. A link
+         * whose real destination cannot be shown is not opened.
+         */
+        fun showFor(context: Context, link: String) {
+            val activity = ContextHelper.tryUnwrapActivity<FragmentActivity>(context) ?: return
+            if (!IntentHelper.isAllowedLink(link) || ExternalLink.parse(link) == null) {
+                context.toastFromMainThread(R.string.error)
+                return
+            }
+            ExternalLinkSheet().apply {
+                arguments = Bundle().apply {
+                    putString(IntentData.url, link)
+                    putBoolean(OPENS_ITSELF, true)
+                }
+            }.show(activity.supportFragmentManager, null)
         }
     }
 }

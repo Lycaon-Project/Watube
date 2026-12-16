@@ -59,7 +59,7 @@ class MaintenanceSettings : BasePreferenceFragment() {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.reset) { _, _ ->
                     PreferenceHelper.clearPreferences()
-                    PreferenceHelper.setToken("")
+                    PreferenceHelper.clearSession()
                     ActivityCompat.recreate(requireActivity())
                 }
                 .show()

@@ -7,6 +7,7 @@ import com.watube.yard.api.obj.PipedStream
 import com.watube.yard.api.obj.Streams
 import com.watube.yard.db.DatabaseHolder
 import com.watube.yard.db.obj.DownloadItem
+import com.watube.yard.helpers.ProxyHelper
 import com.watube.yard.player.manifest.Representation
 import com.watube.yard.player.manifest.SabrManifest
 import com.watube.yard.player.parser.PlaybackRequest
@@ -32,6 +33,8 @@ class SabrDownloadProvider(
     private val downloadHandle: SabrDownloaderHandle
 
     init {
+        // SABR is spoken to Google's servers directly, no instance relays it
+        check(!ProxyHelper.hidesFromGoogle) { "SABR is not available through an instance" }
         val sabrManifest = SabrManifest(downloadItem.videoId, streams)
         val sabrClient = SabrClient(sabrManifest)
 

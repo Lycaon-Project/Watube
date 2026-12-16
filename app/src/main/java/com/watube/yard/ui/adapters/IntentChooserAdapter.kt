@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.core.net.toUri
 import androidx.recyclerview.widget.RecyclerView
 import com.watube.yard.databinding.IntentChooserItemBinding
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.ui.viewholders.IntentChooserViewHolder
 
 // region Share
@@ -34,7 +35,7 @@ class IntentChooserAdapter(
             val appLabel = currentPackage.loadLabel(root.context.packageManager)
             appNameTV.text = appLabel
             root.setOnClickListener {
-                runCatching {
+                ignoreErrors {
                     val intent = Intent(Intent.ACTION_VIEW, queryUrl.toUri())
                         .setPackage(currentPackage.activityInfo.packageName)
                     root.context.startActivity(intent)

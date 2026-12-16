@@ -35,6 +35,7 @@ import com.watube.yard.helpers.ErrorMessages
 import com.watube.yard.helpers.ImageHelper
 import com.watube.yard.helpers.ScreenPrivacy
 import com.watube.yard.parcelable.DownloadData
+import com.watube.yard.util.PlaylistPages
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -162,7 +163,11 @@ class PlaylistDownloadEnqueueService : LifecycleService() {
         // retry each api call once when fetching next pages to increase success chances
         var alreadyRetriedOnce = false
 
-        while (nextPage != null) {
+        // an instance that always announces another page must not keep the service running
+        val requestedPages = mutableSetOf<String>()
+
+        while (nextPage != null && requestedPages.size < PlaylistPages.MAX_PAGES) {
+            if (!alreadyRetriedOnce && !requestedPages.add(nextPage)) break
             val playlistPage = runCatching {
                 MediaServiceRepository.instance.getPlaylistNextPage(playlistId, nextPage)
             }.getOrNull()
