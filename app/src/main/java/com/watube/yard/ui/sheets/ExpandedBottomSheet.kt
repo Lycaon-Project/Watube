@@ -2,6 +2,7 @@ package com.watube.yard.ui.sheets
 
 import android.app.Dialog
 import android.content.res.Configuration
+import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.annotation.LayoutRes
@@ -13,8 +14,10 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetBehavior.PEEK_HEIGHT_AUTO
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.watube.yard.ui.activities.AbstractPlayerHostActivity
 import com.watube.yard.ui.extensions.toggleSystemBars
 import com.watube.yard.ui.models.CommonPlayerViewModel
+import com.watube.yard.ui.views.Efecto
 
 // region UI Components
 open class ExpandedBottomSheet(@LayoutRes layoutResId: Int) :
@@ -54,6 +57,16 @@ open class ExpandedBottomSheet(@LayoutRes layoutResId: Int) :
             dialog?.window?.toggleSystemBars(WindowInsetsCompat.Type.systemBars(), showBars = false)
         }
         super.onStart()
+        takePlayerGlass()
+    }
+
+    /** Over the player page, the sheet is made of the same glass; once, whatever it restarts. */
+    private fun takePlayerGlass() {
+        val sheet = bottomSheet?.takeIf { it.background !is LayerDrawable } ?: return
+        (activity as? AbstractPlayerHostActivity)?.runOnPlayerFragment {
+            sheetPane()?.let { Efecto.applyPaneToSheet(sheet, it) }
+            true
+        }
     }
 
     fun show(fragmentManager: FragmentManager) = show(fragmentManager, null)

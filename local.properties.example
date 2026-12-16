@@ -4,3 +4,7 @@
 #   Linux   : sdk.dir=/opt/android-sdk
 #   macOS   : sdk.dir=/Users/<vous>/Library/Android/sdk
 sdk.dir=/opt/android-sdk
+
+# Facultatif : copie locale de WatubeExtrato, compilee seulement quand JitPack ne peut pas
+# fournir le commit epingle. watube.extractor.force=true pour toujours la compiler.
+#watube.extractor.dir=../../WatubeExtrato

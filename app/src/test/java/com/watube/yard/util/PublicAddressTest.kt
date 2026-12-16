@@ -19,6 +19,9 @@ class PublicAddressTest {
             // carrier grade NAT, also used by Tailscale and ZeroTier networks
             "100.64.0.1", "100.100.100.100", "100.127.255.254",
             "198.18.0.1", "198.19.255.1", "192.0.0.8", "240.0.0.1", "255.255.255.255",
+            "0.1.2.3",
+            // IPv4 carried by IPv6: 6to4, Teredo, IPv4-compatible
+            "[2002:7f00:1::1]", "[2001:0:1::1]", "[::7f00:2]",
             "[::1]", "[fd12:3456::1]", "[fe80::1]", "[64:ff9b::a00:1]"
         ).forEach { assertFalse(it, PublicAddress.isPublicHost(it)) }
     }

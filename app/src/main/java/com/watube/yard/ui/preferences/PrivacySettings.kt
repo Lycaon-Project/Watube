@@ -101,7 +101,8 @@ class PrivacySettings : InstanceSettings() {
         CoroutineScope(Dispatchers.IO).launch {
             DatabaseHelper.clearBrowsingData()
             ImageHelper.clearCache(context)
-            PreferenceHelper.setToken("")
+            PreferenceHelper.clearSession()
+            PreferenceHelper.putString(PreferenceKeys.NOTIFIED_VIDEO_IDS, "")
             PrivacyHelper.resetSponsorBlockUserId()
             PrivacyHelper.clearWebViewData()
             SharedHttpClient.dropIdleConnections()
@@ -157,8 +158,11 @@ class PrivacySettings : InstanceSettings() {
                     // setChecked() only persists and re-renders the row, it does not call
                     // the change listener again, so the dialog cannot pop up twice
                     touristMode.isChecked = true
+                    val appContext = requireContext().applicationContext
                     CoroutineScope(Dispatchers.IO).launch {
                         DatabaseHelper.clearBrowsingData()
+                        // thumbnails and answers of the instance tell what was watched too
+                        ImageHelper.clearCache(appContext)
                     }
                 }
                 .show()

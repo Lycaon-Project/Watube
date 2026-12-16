@@ -1,11 +1,13 @@
 package com.watube.yard.ui.views
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.core.view.doOnLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -55,6 +57,10 @@ object Efecto {
      * has not changed since the last call for this header.
      */
     fun applyToHeader(header: View, source: BackdropFrameLayout) {
+        // the list runs on under the header: a tap between its buttons must not reach the list.
+        // A listener, not isClickable, which screen readers would announce as a button
+        @SuppressLint("ClickableViewAccessibility")
+        header.setOnTouchListener { _, _ -> true }
         val on = isOn
         if (header.getTag(R.id.watube_efecto_state) == on) return
         header.setTag(R.id.watube_efecto_state, on)
@@ -167,6 +173,7 @@ object Efecto {
         header.setTag(R.id.watube_efecto_state, null)
         source.isRecording = false
         header.background = null
+        header.setOnTouchListener(null)
     }
 
     /**
@@ -192,6 +199,20 @@ object Efecto {
         }
         // the behavior gives the sheet its shape when it first lays it out
         sheet.doOnLayout { dressSheet(sheet, source) }
+    }
+
+    /**
+     * Gives [sheet] (the design_bottom_sheet of a dialog) the [pane] of the player page as its
+     * fill, clipped to the sheet's own shape. Needs Android 13, as the glass of the other sheets.
+     */
+    fun applyPaneToSheet(sheet: View, pane: Drawable) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        sheet.doOnLayout {
+            val shape = sheet.background as? MaterialShapeDrawable ?: return@doOnLayout
+            shape.fillColor = ColorStateList.valueOf(Color.TRANSPARENT)
+            sheet.clipToOutline = true
+            sheet.background = LayerDrawable(arrayOf(shape, pane))
+        }
     }
 
     /**

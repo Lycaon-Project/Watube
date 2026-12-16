@@ -41,10 +41,10 @@ class PrivateDnsTest {
     }
 
     @Test
-    fun quad9ByDefaultAndForAnUnknownChoice() {
-        assertEquals(PrivateDns.Resolver.QUAD9, PrivateDns.Resolver.DEFAULT)
-        assertEquals(PrivateDns.Resolver.QUAD9, PrivateDns.Resolver.of(null))
-        assertEquals(PrivateDns.Resolver.QUAD9, PrivateDns.Resolver.of("removed-resolver"))
+    fun cloudflareByDefaultAndForAnUnknownChoice() {
+        assertEquals(PrivateDns.Resolver.CLOUDFLARE, PrivateDns.Resolver.DEFAULT)
+        assertEquals(PrivateDns.Resolver.CLOUDFLARE, PrivateDns.Resolver.of(null))
+        assertEquals(PrivateDns.Resolver.CLOUDFLARE, PrivateDns.Resolver.of("removed-resolver"))
         assertEquals(PrivateDns.Resolver.MULLVAD, PrivateDns.Resolver.of("mullvad"))
     }
 

@@ -36,6 +36,9 @@ class WatubeApp : Application(), SingletonImageLoader.Factory {
         // ✅ PHASE 1 : Initialisations synchrones ULTRA-RAPIDES (<10ms)
         // Ces opérations sont nécessaires immédiatement et très rapides
         PreferenceHelper.initialize(applicationContext)
+        // before any screen or request reads a setting (home sections, DNS resolver): a single
+        // read once every migration is done
+        PreferenceHelper.migrate()
         // what the extractor does for the user, counted for the Dashboard (counts only)
         PrivacyEvents.setListener(PrivacyStats::recordExtractorEvent)
         RestMode.schedule()
@@ -51,7 +54,6 @@ class WatubeApp : Application(), SingletonImageLoader.Factory {
             deleteSharedPreferences("$packageName.client_cast_analytics_data")
             // crash trace that release versions used to keep until the next start
             if (!BuildConfig.DEBUG) PreferenceHelper.deleteErrorLog()
-            PreferenceHelper.migrate()
             // values that tell about the user, still in clear text from an older version
             PreferenceHelper.encryptStoredValues()
             // tourist mode promises an empty device, so anything written while it was off

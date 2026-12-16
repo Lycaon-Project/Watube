@@ -6,6 +6,7 @@ package com.watube.yard.constants
 object PreferenceKeys {
     // region Piped Account
     const val TOKEN = "token"
+    const val TOKEN_ORIGIN = "token_origin"
     const val USERNAME = "username"
 
     const val AUTH_INSTANCE = "selectAuthInstance"

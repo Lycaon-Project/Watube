@@ -22,18 +22,22 @@ import coil3.fetch.FetchResult
 import coil3.fetch.Fetcher
 import coil3.fetch.SourceFetchResult
 import coil3.imageLoader
+import coil3.intercept.Interceptor
 import coil3.load
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.Options
+import coil3.request.allowHardware
 import coil3.request.crossfade
 import coil3.toBitmap
 import com.watube.yard.BuildConfig
 import com.watube.yard.api.RetrofitInstance
 import com.watube.yard.extensions.TAG
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.toAndroidUri
+import com.watube.yard.util.ReflectedFrame
 import com.watube.yard.util.DataSaverMode
 import com.watube.yard.util.LocalInstanceRouter
 import com.watube.yard.util.SharedHttpClient
@@ -89,10 +93,18 @@ object ImageHelper {
             .components {
                 add(
                     // a proxy running on the phone itself is reached in plain http
-                    OkHttpNetworkFetcherFactory(LocalInstanceRouter(httpClient.build()))
+                    OkHttpNetworkFetcherFactory(
+                        LocalInstanceRouter(httpClient.build(), ProxyHelper::isOwnLocalServer)
+                    )
                 )
                 // thumbnails of the downloads are stored encrypted
                 add(EncryptedFileFetcher.Factory())
+                // tourist mode leaves no trace: the images stay in memory
+                add(Interceptor { chain ->
+                    if (!PreferenceHelper.isTouristModeEnabled()) return@Interceptor chain.proceed()
+                    val request = chain.request.newBuilder().diskCachePolicy(CachePolicy.READ_ONLY).build()
+                    chain.withRequest(request).proceed()
+                })
             }
             .apply {
                 diskCachePolicy(CachePolicy.ENABLED)
@@ -141,6 +153,10 @@ object ImageHelper {
         return isCacheHit ?: false
     }
 
+    /** Whether the data saver keeps [url] from being downloaded. */
+    private fun isHeldBack(context: Context, url: String) =
+        DataSaverMode.isEnabled(context) && url.startsWith(HTTP_SCHEME) && !isCached(context, url)
+
     /**
      * load an image from a url into an imageView (the host it is fetched from is decided by
      * [ProxyHelper.ImageInterceptor])
@@ -152,9 +168,7 @@ object ImageHelper {
         }
 
         // only load online images if the data saver mode is disabled
-        if (DataSaverMode.isEnabled(target.context) &&
-            url.startsWith(HTTP_SCHEME) && !isCached(target.context, url)
-        ) {
+        if (isHeldBack(target.context, url)) {
             clearImage(target)
             return
         }
@@ -251,6 +265,18 @@ object ImageHelper {
         return context.applicationContext.imageLoader.execute(request).image?.toBitmap()
     }
 
+    /** The thumbnail at [url], tiny and readable, for the reflection on the player page. */
+    suspend fun getTinyImage(context: Context, url: String): Bitmap? {
+        if (url.isEmpty() || withContext(Dispatchers.IO) { isHeldBack(context, url) }) return null
+
+        val request = ImageRequest.Builder(context)
+            .data(url)
+            .size(ReflectedFrame.WIDTH)
+            .allowHardware(false) // its pixels are read
+            .build()
+        return context.applicationContext.imageLoader.execute(request).image?.toBitmap()
+    }
+
     /**
      * Total size of the app cache directory in bytes (images, http responses, temp files).
      */
@@ -279,7 +305,7 @@ object ImageHelper {
         val managedDirectories = setOf("coil", RetrofitInstance.HTTP_CACHE_DIR)
         applicationContext.cacheDir.listFiles()
             ?.filter { it.name !in managedDirectories }
-            ?.forEach { file -> runCatching { file.deleteRecursively() } }
+            ?.forEach { file -> ignoreErrors { file.deleteRecursively() } }
 
         (before - directorySize(applicationContext.cacheDir)).coerceAtLeast(0L)
     }

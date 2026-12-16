@@ -35,7 +35,12 @@ class SliderPreference(
     }
 
     private var prefValue: Float
-        get() = PreferenceHelper.getString(key, defValue.toString()).toFloat()
+        get() {
+            val stored = PreferenceHelper.getString(key, defValue.toString()).toFloatOrNull()
+                ?.takeIf { it in valueFrom..valueTo } ?: return defValue
+            // the slider only accepts its own steps
+            return valueFrom + ((stored - valueFrom) / stepSize).roundToInt() * stepSize
+        }
         set(value) = PreferenceHelper.putString(key, value.toString())
 
     override fun getSummary(): CharSequence = getDisplayedCurrentValue(prefValue)

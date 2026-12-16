@@ -8,6 +8,7 @@ import com.watube.yard.helpers.PrivacyHelper
 import com.watube.yard.util.LocalInstanceRouter
 import com.watube.yard.util.SharedHttpClient
 import okhttp3.Cache
+import okhttp3.CacheControl
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -104,6 +105,7 @@ object RetrofitInstance {
         // the SponsorBlock answers kept in memory go too: "clear cache" and "new identity"
         // must leave no recent video prefix behind
         NewPipeMediaServiceRepository.invalidateSegmentCache()
+        SponsorBlockLabelHelper.clearCache()
     }
 
     /**
@@ -115,6 +117,8 @@ object RetrofitInstance {
         val httpClient = SharedHttpClient.base.newBuilder()
             .cache(httpCache())
             .addInterceptor(GenericUserAgentInterceptor())
+            .addInterceptor(::keepOffDisk)
+            .addNetworkInterceptor(::hideNoStore)
 
         if (BuildConfig.DEBUG) {
             val loggingInterceptor = HttpLoggingInterceptor().apply {
@@ -126,6 +130,25 @@ object RetrofitInstance {
 
         return httpClient.build()
     }
+
+    /**
+     * What belongs to the account (its token is in the address of the feed) is never written to
+     * the disk cache, nor is anything in tourist mode.
+     */
+    private fun keepOffDisk(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        val isPrivate = request.header("Authorization") != null ||
+            request.url.queryParameter("authToken") != null ||
+            PreferenceHelper.isTouristModeEnabled()
+        if (!isPrivate) return chain.proceed(request)
+        return chain.proceed(request.newBuilder().cacheControl(NO_STORE).build())
+    }
+
+    /** The instruction is for the cache of the app: a server must not recognise the mode by it. */
+    private fun hideNoStore(chain: Interceptor.Chain): Response =
+        chain.proceed(chain.request().newBuilder().removeHeader("Cache-Control").build())
+
+    private val NO_STORE = CacheControl.Builder().noStore().build()
 
     /** [httpClient] restricted to TLS 1.3: same cache, pool and interceptors. */
     private fun knownHostsClient(): OkHttpClient = httpClient.newBuilder()

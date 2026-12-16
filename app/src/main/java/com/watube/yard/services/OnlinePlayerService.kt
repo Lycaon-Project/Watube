@@ -45,6 +45,7 @@ import com.watube.yard.extensions.updateParameters
 import com.watube.yard.helpers.ErrorMessages
 import com.watube.yard.helpers.PlayerHelper
 import com.watube.yard.helpers.PlayerHelper.getSubtitleRoleFlags
+import com.watube.yard.helpers.ProxyHelper
 import com.watube.yard.parcelable.PlayerData
 import com.watube.yard.player.SabrAttestationException
 import com.watube.yard.player.SabrMediaSource
@@ -559,7 +560,8 @@ open class OnlinePlayerService : AbstractPlayerService() {
             // skip SABR for livestreams, as the player impl has no support for it, and for a
             // URL outside YouTube's servers (a Piped instance supplies it): the other streams
             // are used instead of sending the requests, and the user's IP, anywhere else
-            !streams.isLive && streams.serverAbrStreamingUrl != null &&
+            // nor in the pure Piped mode, where Google must not see the user's IP
+            !streams.isLive && !ProxyHelper.hidesFromGoogle && streams.serverAbrStreamingUrl != null &&
                 streams.videoPlaybackUstreamerConfig != null &&
                 SabrClient.isTrustedStreamUrl(streams.serverAbrStreamingUrl) -> {
                 val sabrMediaSourceFactory = SabrMediaSource.Factory(
@@ -682,7 +684,8 @@ open class OnlinePlayerService : AbstractPlayerService() {
     private fun getSubtitleConfigs(): List<SubtitleConfiguration> = streams?.subtitles
         ?.mapNotNull {
             val subtitleUrl = it.url
-            if (subtitleUrl.isNullOrEmpty()) return@mapNotNull null
+            // nor one the player would have to refuse: choosing it would stop the video
+            if (subtitleUrl.isNullOrEmpty() || ProxyHelper.streamUrl(subtitleUrl) == null) return@mapNotNull null
             val roleFlags = getSubtitleRoleFlags(it)
             SubtitleConfiguration.Builder(subtitleUrl.toUri())
                 .setRoleFlags(roleFlags)

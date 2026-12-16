@@ -1,3 +1,20 @@
+buildscript {
+    dependencies {
+        // Libraries AGP brings to the build (never to the app) in versions with a known
+        // vulnerability: raised to a fixed one. A line goes once AGP asks for as much itself.
+        constraints {
+            // CVE-2026-5588, CVE-2026-8763, CVE-2026-13506
+            classpath("org.bouncycastle:bcprov-jdk18on:1.87")
+            classpath("org.bouncycastle:bcpkix-jdk18on:1.87")
+            classpath("org.bouncycastle:bcutil-jdk18on:1.87")
+            classpath("com.google.guava:guava:33.8.0-jre") // CVE-2026-102554
+            classpath("org.apache.commons:commons-lang3:3.22.0") // CVE-2025-48924
+            classpath("org.bitbucket.b_c:jose4j:0.9.7") // CVE-2024-29371
+            classpath("org.jdom:jdom2:2.0.6.1") // CVE-2021-33813
+        }
+    }
+}
+
 plugins {
     // Every plugin is loaded once, on the shared classpath of the root project, so that its DSL
     // extensions are visible in the modules that apply it (:app, :baselineprofile).

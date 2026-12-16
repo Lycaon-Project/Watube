@@ -50,6 +50,9 @@ class PrivacyFragment : Fragment(R.layout.fragment_privacy) {
     private var shownHosts: List<NetworkLedger.HostStats>? = null
     private var shownProtections = -1
 
+    /** the figures still counting: they need the context, so none may outlive the view */
+    private val counters = mutableMapOf<TextView, ValueAnimator>()
+
     private enum class Destination(@param:StringRes val label: Int, @param:ColorRes val color: Int) {
         YOUTUBE(R.string.privacy_cat_youtube, R.color.watube_chart_1),
         SERVICES(R.string.privacy_cat_services, R.color.watube_chart_2),
@@ -81,6 +84,8 @@ class PrivacyFragment : Fragment(R.layout.fragment_privacy) {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        counters.values.forEach { it.cancel() }
+        counters.clear()
         drawnIn = false
         shownHosts = null
         shownProtections = -1
@@ -317,7 +322,8 @@ class PrivacyFragment : Fragment(R.layout.fragment_privacy) {
         val from = view.tag as? Int ?: 0
         view.tag = target
         if (from == target && view.text.isNotEmpty()) return
-        ValueAnimator.ofInt(from, target).apply {
+        counters.remove(view)?.cancel()
+        counters[view] = ValueAnimator.ofInt(from, target).apply {
             duration = if (drawnIn) GLIDE_MS else ROLL_MS
             interpolator = DecelerateInterpolator(2f)
             addUpdateListener { view.text = format(it.animatedValue as Int) }

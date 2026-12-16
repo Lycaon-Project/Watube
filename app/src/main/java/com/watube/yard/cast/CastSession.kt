@@ -1,6 +1,7 @@
 package com.watube.yard.cast
 
 import com.watube.yard.cast.proto.CastMessage
+import com.watube.yard.extensions.ignoreErrors
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -113,11 +114,16 @@ internal class CastSession private constructor(
             channel.messages.collect { message ->
                 val json = CastMessages.json(message) ?: return@collect
                 stolmTrace { "<- ${message.namespace.substringAfterLast(':')} ${message.sourceId}: ${redacted(json)}" }
-                when (CastMessages.type(json)) {
-                    "MEDIA_STATUS" -> if (message.sourceId == transportId) onMediaStatus(json)
-                    "RECEIVER_STATUS" -> onReceiverStatus(json)
-                    // the receiver app closed the virtual connection
-                    "CLOSE" -> if (message.sourceId == transportId) finish(IOException("Cast receiver app closed"))
+                try {
+                    when (CastMessages.type(json)) {
+                        "MEDIA_STATUS" -> if (message.sourceId == transportId) onMediaStatus(json)
+                        "RECEIVER_STATUS" -> onReceiverStatus(json)
+                        // the receiver app closed the virtual connection
+                        "CLOSE" -> if (message.sourceId == transportId) finish(IOException("Cast receiver app closed"))
+                    }
+                } catch (e: IllegalArgumentException) {
+                    // a field of another JSON type than the protocol's
+                    finish(IOException("Invalid Cast message", e))
                 }
             }
         }
@@ -206,13 +212,18 @@ internal class CastSession private constructor(
         // the old media's status must not be taken for the new one
         _mediaStatus.value = null
         stolmTrace { "-> LOAD ${redacted(load)}" }
-        val reply = channel.request(text(CastNamespaces.MEDIA, transportId, load)) { _, json ->
-            json["requestId"]?.jsonPrimitive?.intOrNull == requestId &&
-                (CastMessages.type(json) == "MEDIA_STATUS" || CastMessages.type(json) in MEDIA_ERRORS)
+        try {
+            val reply = channel.request(text(CastNamespaces.MEDIA, transportId, load)) { _, json ->
+                json["requestId"]?.jsonPrimitive?.intOrNull == requestId &&
+                    (CastMessages.type(json) == "MEDIA_STATUS" || CastMessages.type(json) in MEDIA_ERRORS)
+            }
+            stolmTrace { "<- LOAD reply ${redacted(reply)}" }
+            if (CastMessages.type(reply) in MEDIA_ERRORS) throw IOException("Cast LOAD refused: ${CastMessages.type(reply)}")
+            onMediaStatus(reply)
+        } catch (e: IllegalArgumentException) {
+            // a field of another JSON type than the protocol's
+            throw IOException("Invalid Cast message", e)
         }
-        stolmTrace { "<- LOAD reply ${redacted(reply)}" }
-        if (CastMessages.type(reply) in MEDIA_ERRORS) throw IOException("Cast LOAD refused: ${CastMessages.type(reply)}")
-        onMediaStatus(reply)
     }
 
     suspend fun play() = mediaCommand("PLAY")
@@ -248,7 +259,7 @@ internal class CastSession private constructor(
     /** Quits the receiver app on the TV and closes the connection. */
     suspend fun close() {
         if (_finished.isCompleted) return
-        runCatching {
+        ignoreErrors {
             withTimeout(REPLY_TIMEOUT_MS) {
                 receiverCommand("STOP") { put("sessionId", receiverSessionId) }
             }

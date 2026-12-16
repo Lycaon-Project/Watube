@@ -192,9 +192,9 @@ Watube isn't a reskin. Its differentiator is **engineering**: deep rendering and
 <br>
 
 - **Strict network security** — cleartext traffic fully disabled (only local dev hosts are exempt), TLS 1.2/1.3 with forward-secret ciphers only.
-- **No cloud backup** — nothing is sent to an online backup service; the local device-to-device transfer and the in-app export remain, without the account token.
+- **No cloud backup** — nothing is sent to an online backup service; a direct transfer to a new phone carries the settings only; the library follows with the in-app export, made on the old phone first.
 - **Smaller attack surface** — the unused boot receiver was removed.
-- **Update check** — looks for new [Lycaon-Project/Watube](https://github.com/Lycaon-Project/Watube/releases/latest) releases once per start of the app (on by default); *Settings → General* can space it out (6 h, 12 h, daily, weekly) or turn it off, and an on-demand check is available.
+- **Update check** — looks for new [Lycaon-Project/Watube](https://github.com/Lycaon-Project/Watube/releases/latest) releases each time the app starts (on by default); the settings can space it out (every week, month, 3 months or 6 months) or turn it off, and an on-demand check is available.
 - **One-tap maintenance** — *Settings → Maintenance → Clear cache* wipes the image, HTTP and leftover app caches at once.
 - **Resilient error handling** — the SABR data source, picture-in-picture, media-service connection and feed notifications use **bounded** retry loops, never infinite ones.
 - **Unified loaders** — a single Coil image loader and a shared HTTP cache are created once for the whole app lifecycle.

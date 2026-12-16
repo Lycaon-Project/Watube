@@ -115,15 +115,14 @@
     <!-- menu à droite: the video options sheet, same as the long press -->
     <ImageButton
         android:id="@+id/options_button"
-        android:layout_width="40dp"
+        android:layout_width="32dp"
         android:layout_height="40dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/watube_options_touch"
         android:contentDescription="@string/tooltip_options"
-        android:padding="8dp"
-        android:src="@drawable/ic_three_dots"
-        app:layout_constraintEnd_toEndOf="@+id/thumbnailcard"
-        app:layout_constraintTop_toTopOf="@+id/textView_title"
-        app:tint="?attr/colorOnSurfaceVariant" />
+        android:scaleType="center"
+        android:src="@drawable/watube_options"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/thumbnailcard" />
 
     <TextView
         android:id="@+id/textView_channel"

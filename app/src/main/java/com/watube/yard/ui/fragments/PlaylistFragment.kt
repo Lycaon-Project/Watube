@@ -65,6 +65,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** Index of the last entry of R.array.playlistSortOptions. */
+private const val LAST_SORT_ORDER = 5
+
 /** Room around the empty playlist mark on the cover, so it stays small and quiet. */
 private const val EMPTY_COVER_INSET_DP = 52f
 
@@ -90,6 +93,7 @@ class PlaylistFragment : DynamicLayoutManagerFragment(R.layout.fragment_playlist
     private val commonPlayerViewModel: CommonPlayerViewModel by activityViewModels()
     private val playlistViewModel: PlaylistViewModel by activityViewModels()
     private var selectedSortOrder = PreferenceHelper.getInt(PreferenceKeys.PLAYLIST_SORT_ORDER, 0)
+        .takeIf { it in 0..LAST_SORT_ORDER } ?: 0
         set(value) {
             PreferenceHelper.putInt(PreferenceKeys.PLAYLIST_SORT_ORDER, value)
             field = value

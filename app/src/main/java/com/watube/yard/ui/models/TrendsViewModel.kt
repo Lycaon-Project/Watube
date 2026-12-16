@@ -10,6 +10,7 @@ import com.watube.yard.api.MediaServiceRepository
 import com.watube.yard.api.TrendingCategory
 import com.watube.yard.api.obj.StreamItem
 import com.watube.yard.extensions.TAG
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.toastFromMainDispatcher
 import com.watube.yard.helpers.ErrorMessages
 import com.watube.yard.helpers.PreferenceHelper
@@ -31,7 +32,7 @@ class TrendsViewModel : ViewModel() {
     fun fetchTrending(context: Context, category: TrendingCategory) {
         // cancel previously started, still running requests as users can only see one tab at a time,
         // so it doesn't make sense to continue loading the previously seen (now hidden) tab data
-        runCatching { currentJob?.cancel() }
+        ignoreErrors { currentJob?.cancel() }
 
         currentJob = viewModelScope.launch {
             try {

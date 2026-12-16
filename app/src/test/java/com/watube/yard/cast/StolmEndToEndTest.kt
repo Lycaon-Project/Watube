@@ -6,9 +6,11 @@ import com.watube.yard.cast.proto.AuthResponse
 import com.watube.yard.cast.proto.CastMessage
 import com.watube.yard.cast.proto.DeviceAuthMessage
 import com.watube.yard.cast.proto.HashAlgorithm
+import java.io.IOException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -98,6 +100,25 @@ class StolmEndToEndTest {
     }
 
     @Test
+    fun answerToLoadWithFieldsOfAnotherTypeIsAConnectionFailure() {
+        val unexpected = listOf(
+            mapOf("requestId" to buildJsonObject { put("a", 1) }),
+            mapOf("status" to buildJsonObject { put("a", 1) })
+        )
+        unexpected.forEach { fields ->
+            FakeReceiver(signsFor = { it }, loadReply = fields).use { receiver ->
+                // any other exception would stop the app (OnlinePlayerService.loadOnCast)
+                assertThrows(IOException::class.java) {
+                    runBlocking {
+                        val session = CastSession.start(CastChannel.open(loopback, receiver.port, pki.anchors))
+                        session.load("http://x/", StolmPlayer.CONTENT_TYPE_HLS, false, "Title", 0.0, HlsFormats.FMP4)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     fun receiverOfAnotherPkiIsRefusedBeforeAnythingElseIsSent() {
         FakeReceiver(signsFor = { it }).use { receiver ->
             assertThrows(CastAuthException::class.java) {
@@ -154,7 +175,9 @@ class StolmEndToEndTest {
     /** A Cast receiver speaking the Default Media Receiver's protocol, on the loopback. */
     private inner class FakeReceiver(
         /** The TLS certificate the device signs for, given its own. */
-        private val signsFor: (X509Certificate) -> X509Certificate
+        private val signsFor: (X509Certificate) -> X509Certificate,
+        /** Added to the answer to LOAD, in place of its fields of the same name. */
+        private val loadReply: Map<String, JsonElement> = emptyMap()
     ) : Closeable {
         private val server = SSLContext.getInstance("TLS").apply {
             init(KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply {
@@ -222,6 +245,10 @@ class StolmEndToEndTest {
                     reply(CastNamespaces.RECEIVER, "receiver-0", receiverStatus(requestId, running = false, 0.5))
                 }
                 "LOAD" -> {
+                    if (loadReply.isNotEmpty()) {
+                        reply(CastNamespaces.MEDIA, "t1", JsonObject(mediaStatus(requestId, "PLAYING", 0.0) + loadReply))
+                        return
+                    }
                     playAsTheReceiverWould(json["media"]!!.jsonObject["contentId"]!!.jsonPrimitive.content)
                     val start = json["currentTime"]?.jsonPrimitive?.doubleOrNull ?: 0.0
                     reply(CastNamespaces.MEDIA, "t1", mediaStatus(requestId, "PLAYING", start))

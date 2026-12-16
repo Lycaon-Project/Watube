@@ -10,7 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.watube.yard.R
 import com.watube.yard.constants.IntentData
 import com.watube.yard.db.DatabaseHolder.Database
-import com.watube.yard.helpers.BackupHelper
+import com.watube.yard.helpers.BackupPreferences
 import com.watube.yard.helpers.PreferenceHelper
 import com.watube.yard.obj.BackupFile
 import com.watube.yard.obj.PipedImportPlaylist
@@ -73,7 +73,7 @@ class BackupDialog : DialogFragment() {
             // still present in the default preferences after an app update) nor the
             // instance / privacy settings that would be dropped on restore anyway
             file.preferences = PreferenceHelper.settings.all
-                .filterKeys { BackupHelper.isExportable(it) }
+                .filterKeys { BackupPreferences.isExportable(it) }
                 .map { (key, stored) ->
                     // encrypted with a key of this phone only: written readable, the restore
                     // encrypts it again on the phone it lands on

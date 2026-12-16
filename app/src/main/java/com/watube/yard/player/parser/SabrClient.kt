@@ -14,6 +14,7 @@ import com.watube.yard.player.manifest.SabrManifest
 import com.watube.yard.ui.dialogs.ShareDialog
 import com.watube.yard.util.SharedHttpClient
 import com.google.protobuf.ByteString
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -177,6 +178,10 @@ class SabrClient private constructor(
     /** UStreamer configuration data. */
     private val ustreamerConfig: ByteString,
 ) {
+
+    init {
+        require(isTrustedStreamUrl(url)) { "Unexpected SABR host" }
+    }
 
     private var fatalError: SabrError? = null
     private val dispatcher = Dispatchers.IO.limitedParallelism(1)
@@ -374,7 +379,7 @@ class SabrClient private constructor(
     ): ByteArray {
         backoffTime?.let { backoff ->
             Log.i(TAG, "fetchStreamData: Waiting for ${backoff}ms before making a request")
-            delay(backoff.toLong())
+            delay(backoff.toLong().coerceIn(0L, MAX_BACKOFF_MS))
             backoffTime = null
         }
 
@@ -454,13 +459,16 @@ class SabrClient private constructor(
             .build()
 
         lastRequestMs = Instant.now().toEpochMilli()
-        val response = client.newCall(request).execute()
-        if (!response.isSuccessful) {
-            Log.e(TAG, "fetchStreamData: Failed to fetch data (${response.code})")
-            throw Exception("HTTP request failed: ${response.code}")
-        }
+        return client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) {
+                Log.e(TAG, "fetchStreamData: Failed to fetch data (${response.code})")
+                throw Exception("HTTP request failed: ${response.code}")
+            }
 
-        return response.body.bytes()
+            val source = response.body.source()
+            if (source.request(MAX_RESPONSE_BYTES + 1)) throw IOException("SABR response too large")
+            source.buffer.readByteArray()
+        }
     }
 
     /**
@@ -484,7 +492,8 @@ class SabrClient private constructor(
                     throw Exception("Header mismatch")
                 }
 
-                val format = initializedFormats[header.formatId.itag]!!
+                val format = initializedFormats[header.formatId.itag]
+                    ?: throw IOException("segment of a format never announced")
 
                 if (format.downloadedSegments.containsKey(sequenceNumber)) {
                     Log.w(TAG, "processPart: Segment $sequenceNumber is already downloaded. Ignoring.")
@@ -502,7 +511,7 @@ class SabrClient private constructor(
 
             UMPPartId.MEDIA -> {
                 val parser = UmpParser(part.data)
-                val headerId = parser.readVarint()?.toInt()!!
+                val headerId = parser.readVarint()?.toInt() ?: throw IOException("media part without a header id")
 
                 // repeated segment are skipped, when their header is found and their not added
                 // to the partial segment queue
@@ -513,7 +522,7 @@ class SabrClient private constructor(
 
             UMPPartId.MEDIA_END -> {
                 val parser = UmpParser(part.data)
-                val headerId = parser.readVarint()?.toInt()!!
+                val headerId = parser.readVarint()?.toInt() ?: throw IOException("media part without a header id")
                 val segment = partialSegments.remove(headerId) ?: return
                 Log.v(TAG, "processPart: Dequeuing partial segment $headerId")
 
@@ -526,7 +535,8 @@ class SabrClient private constructor(
                     throw Exception("Content length mismatch")
                 }
 
-                val format = initializedFormats[segment.header.itag]!!
+                val format = initializedFormats[segment.header.itag]
+                    ?: throw IOException("segment of a format never announced")
                 format.downloadedSegments[segment.sequenceNumber] = segment
 
                 if (segment.header.isInitSeg) {
@@ -683,28 +693,19 @@ class SabrClient private constructor(
             .readTimeout(SABR_READ_TIMEOUT_S, TimeUnit.SECONDS)
             .build()
 
-        /** Domains a stream request is allowed to be redirected to. */
-        private val TRUSTED_STREAM_HOSTS = setOf(
-            "youtube.com",
-            "googlevideo.com",
-            "googleapis.com",
-            "google.com",
-            "ytimg.com",
-            "gvt1.com",
-            "googleusercontent.com"
-        )
+        /** Larger than any answer seen (a few segments of 4K video): a bigger one is refused. */
+        private const val MAX_RESPONSE_BYTES = 64L * 1024 * 1024
+
+        /** The server asks for a few seconds at most; the player waits behind this delay. */
+        private const val MAX_BACKOFF_MS = 30_000L
 
         /**
-         * Whether [candidate] is a URL a SABR request may be sent to: https only and within
-         * the YouTube/Google host family. Checked for the first URL too, which a Piped
-         * instance supplies, not only for the redirects found in the response body.
+         * Whether [candidate] is a URL a SABR request may be sent to: YouTube's video servers
+         * over https only. Checked for the first URL, which a Piped instance may supply, and
+         * for the redirects found in the response body.
          */
-        internal fun isTrustedStreamUrl(candidate: String): Boolean {
-            val httpUrl = candidate.toHttpUrlOrNull() ?: return false
-            if (!httpUrl.isHttps) return false
-            val host = httpUrl.host.lowercase()
-            return TRUSTED_STREAM_HOSTS.any { host == it || host.endsWith(".$it") }
-        }
+        internal fun isTrustedStreamUrl(candidate: String): Boolean =
+            YoutubeParsingHelper.isTrustedStreamingUrl(candidate)
     }
 }
 // endregion

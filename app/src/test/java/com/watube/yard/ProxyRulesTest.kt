@@ -65,6 +65,51 @@ class ProxyRulesTest {
     }
 
     @Test
+    fun otherNameOfTheThumbnailHostIsProxiedToo() {
+        assertEquals(
+            "https://pipedproxy.example.org/vi/abc/hqdefault.jpg?host=i.ytimg.com",
+            ProxyHelper.throughProxy("https://img.youtube.com/vi/abc/hqdefault.jpg") { proxy }
+        )
+        assertNull(ProxyHelper.throughProxy("https://img.youtube.com/vi/abc/hqdefault.jpg") { null })
+        assertEquals(
+            "https://i.ytimg.com/vi/abc/0.jpg",
+            ProxyHelper.unwrapUrl("https://img.youtube.com/vi/abc/0.jpg")
+        )
+    }
+
+    @Test
+    fun subtitlesOfYouTubeAreHeldBackInPurePipedMode() {
+        assertNull(ProxyHelper.streamThroughProxy("https://www.youtube.com/api/timedtext?v=abc") { proxy })
+        val own = "https://pipedproxy.example.org/api/timedtext?v=abc&host=www.youtube.com"
+        assertEquals(own, ProxyHelper.streamThroughProxy(own) { proxy })
+    }
+
+    @Test
+    fun onlyTheInstanceIsReachedOnThePhoneItself() {
+        val instance = "http://localhost:8080".toHttpUrl()
+        val localProxy = "http://127.0.0.1:8081".toHttpUrl()
+        fun allowed(url: String) = ProxyHelper.isOwnLocalServer(url.toHttpUrl(), instance, localProxy)
+        assertTrue(allowed("http://localhost:8080/x"))
+        assertTrue(allowed("http://127.0.0.1:8080/x"))
+        assertTrue(allowed("http://[::1]:8081/x"))
+        assertFalse(allowed("http://127.0.0.1:9000/x"))
+        assertFalse(ProxyHelper.isOwnLocalServer("http://localhost/x".toHttpUrl(), proxy, null))
+        // an instance of the local network: itself only, at its own port
+        val lan = "https://192.168.1.10:8443".toHttpUrl()
+        assertTrue(ProxyHelper.isOwnLocalServer("https://192.168.1.10:8443/x".toHttpUrl(), lan, null))
+        assertFalse(ProxyHelper.isOwnLocalServer("https://192.168.1.10/x".toHttpUrl(), lan, null))
+        assertFalse(ProxyHelper.isOwnLocalServer("https://192.168.1.1:8443/x".toHttpUrl(), lan, null))
+    }
+
+    @Test
+    fun aProxyOnThePhoneIsForAnInstanceOnThePhone() {
+        val onThePhone = "http://127.0.0.1:8080".toHttpUrl()
+        assertTrue(ProxyHelper.isAcceptableProxy(onThePhone, "http://localhost:8081".toHttpUrl()))
+        assertFalse(ProxyHelper.isAcceptableProxy(onThePhone, "https://pipedapi.example.org".toHttpUrl()))
+        assertFalse(ProxyHelper.isAcceptableProxy(onThePhone, null))
+    }
+
+    @Test
     fun unwrapGoesBackToYouTubeOverHttps() {
         assertEquals(
             "https://i.ytimg.com/vi/abc/hq.jpg",

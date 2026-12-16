@@ -16,8 +16,30 @@ import okhttp3.Request
  * follows no redirect: whatever the local service answers, the request cannot be led to another
  * machine, nor to another service of the phone. Every other request, a redirect included, stays
  * on [client] and is refused there if it is not https.
+ *
+ * The addresses a server chooses (images, videos) come with an [isAllowed] limited to the
+ * instance itself: it must not reach another service of the phone, nor another machine of the
+ * user's network (an address or a name that is not public, see [PublicAddress.isPublicHost]),
+ * be it through a redirect.
  */
-class LocalInstanceRouter(private val client: OkHttpClient) : Call.Factory {
+class LocalInstanceRouter(
+    client: OkHttpClient,
+    private val isAllowed: (HttpUrl) -> Boolean = { true }
+) : Call.Factory {
+    /** Refuses a redirect as soon as it is answered, before its target is contacted. */
+    private val client: OkHttpClient = client.newBuilder()
+        .addNetworkInterceptor { chain ->
+            val response = chain.proceed(chain.request())
+            val target = response.header("Location")?.takeIf { response.isRedirect }
+                ?.let(response.request.url::resolve)
+            if (target != null && isRefused(target)) {
+                response.close()
+                throw RefusedRequestException("Redirect to the local network")
+            }
+            response
+        }
+        .build()
+
     private val localClient: OkHttpClient by lazy {
         client.newBuilder()
             .connectionSpecs(listOf(ConnectionSpec.CLEARTEXT))
@@ -26,8 +48,20 @@ class LocalInstanceRouter(private val client: OkHttpClient) : Call.Factory {
             .build()
     }
 
-    override fun newCall(request: Request): Call =
-        if (isLocalInstance(request.url)) localClient.newCall(request) else client.newCall(request)
+    /** Fails every request before any connection. */
+    private val refusingClient: OkHttpClient by lazy {
+        client.newBuilder()
+            .addInterceptor { throw RefusedRequestException("Address of the local network") }
+            .build()
+    }
+
+    override fun newCall(request: Request): Call = when {
+        isRefused(request.url) -> refusingClient
+        isLocalInstance(request.url) -> localClient
+        else -> client
+    }.newCall(request)
+
+    private fun isRefused(url: HttpUrl) = !PublicAddress.isPublicHost(url.host) && !isAllowed(url)
 
     companion object {
         /** The names of the phone itself, the only hosts ever reached in plain http. */

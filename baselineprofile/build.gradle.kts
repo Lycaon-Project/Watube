@@ -13,7 +13,12 @@ android {
     targetProjectPath = ":app"
 
     namespace = "com.watube.yard.baselineprofile"
-    compileSdk = 37
+    // same platform as the app
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_25
@@ -21,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        minSdk = 28
+        minSdk = 31
         targetSdk = 37
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

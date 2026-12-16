@@ -8,11 +8,15 @@ import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import com.watube.yard.WatubeApp
 import com.watube.yard.R
+import com.watube.yard.api.RetrofitInstance
 import com.watube.yard.api.TrendingCategory
 import com.watube.yard.constants.PreferenceKeys
+import com.watube.yard.enums.ContentFilter
 import com.watube.yard.enums.SbSkipOptions
 import com.watube.yard.helpers.LocaleHelper.getDetectedCountry
+import com.watube.yard.util.PrivateDns.Resolver
 import com.watube.yard.util.UpdateCheckInterval
+import java.io.File
 import kotlin.math.roundToInt
 
 // region Crash Reports
@@ -182,8 +186,9 @@ object PreferenceHelper {
             remove("remember_playback_speed")
         },
         PreferenceMigration(5, 6) {
-            val currentSpeed = (settings.getString(PreferenceKeys.PLAYBACK_SPEED, null)
-                ?: return@PreferenceMigration).replace("F", "").toFloat()
+            // not a number: the default speed applies
+            val currentSpeed = getString(PreferenceKeys.PLAYBACK_SPEED, "").replace("F", "").toFloatOrNull()
+                ?.takeIf { it.isFinite() } ?: return@PreferenceMigration remove(PreferenceKeys.PLAYBACK_SPEED)
             // round to the nearest .25 playback speed
             val speed = (currentSpeed * 4f).roundToInt() / 4f
             putString(PreferenceKeys.PLAYBACK_SPEED, speed.toString())
@@ -299,8 +304,38 @@ object PreferenceHelper {
             if (UpdateCheckInterval.isRetired(interval)) {
                 remove(PreferenceKeys.UPDATE_CHECK_INTERVAL)
             }
+        },
+        PreferenceMigration(17, 18) {
+            // Watube: trending joins the home sections and Cloudflare replaces Quad9, as defaults
+            // of new installations only. Whoever never chose keeps the former defaults, stored
+            // now: an update (or a restored backup) must not change the DNS provider silently.
+            // The resolver is stored in every case, so that a later restore does not change it
+            if (!isNewInstallation && PreferenceKeys.HOME_TAB_CONTENT !in settings) {
+                putStringSet(PreferenceKeys.HOME_TAB_CONTENT, setOf("featured"))
+            }
+            if (PreferenceKeys.PRIVATE_DNS_RESOLVER !in settings) {
+                val resolver = if (isNewInstallation) Resolver.DEFAULT else Resolver.QUAD9
+                putString(PreferenceKeys.PRIVATE_DNS_RESOLVER, resolver.key)
+            }
+            (settings.all[PreferenceKeys.SELECTED_FEED_FILTERS] as? String)?.let {
+                remove(PreferenceKeys.SELECTED_FEED_FILTERS)
+                putStringSet(PreferenceKeys.SELECTED_FEED_FILTERS, ContentFilter.namesOf(it))
+            }
+            // a session opened before: bound to its instance from now on, and the answers of the
+            // instance (addresses holding the token) kept by former versions are deleted
+            val token = getToken()
+            if (token.isNotEmpty()) {
+                setToken(token)
+                File(WatubeApp.instance.cacheDir, RetrofitInstance.HTTP_CACHE_DIR).deleteRecursively()
+            }
         }
     )
+
+    /** The preference version of this app, once every migration ran. */
+    internal val latestVersion get() = MIGRATIONS.size
+
+    /** Whether nothing was ever migrated on this phone: first start, read by the migrations. */
+    private var isNewInstallation = false
 
     /**
      * Preference migration from [fromVersion] to [toVersion].
@@ -326,7 +361,8 @@ object PreferenceHelper {
      * Migrate preference to a new version.
      */
     fun migrate() {
-        var currentPrefVersion = getInt(PreferenceKeys.PREFERENCE_VERSION, 0)
+        isNewInstallation = PreferenceKeys.PREFERENCE_VERSION !in settings
+        var currentPrefVersion = getInt(PreferenceKeys.PREFERENCE_VERSION, 0).coerceAtLeast(0)
 
         while (currentPrefVersion < MIGRATIONS.count()) {
             val next = currentPrefVersion + 1
@@ -406,7 +442,18 @@ object PreferenceHelper {
     fun getString(key: String?, defValue: String): String {
         if (key == null) return defValue
         if (key in ENCRYPTED_KEYS) return readEncrypted(settings, key)?.ifEmpty { null } ?: defValue
-        return settings.getString(key, defValue) ?: defValue
+        return readTyped(key, defValue) { settings.getString(key, defValue) ?: defValue }
+    }
+
+    /**
+     * Reads a value. One stored under another type (a backup restored by an older version of the
+     * app) is dropped and the default applies: the read would throw again at every start.
+     */
+    private inline fun <T> readTyped(key: String, defValue: T, read: () -> T): T = try {
+        read()
+    } catch (_: ClassCastException) {
+        remove(key)
+        defValue
     }
 
     // region Privacy
@@ -445,7 +492,9 @@ object PreferenceHelper {
     fun encryptStoredValues() {
         val files = listOf(
             settings to ENCRYPTED_KEYS,
-            authPreferences() to setOf(PreferenceKeys.TOKEN, PreferenceKeys.USERNAME),
+            authPreferences() to setOf(
+                PreferenceKeys.TOKEN, PreferenceKeys.TOKEN_ORIGIN, PreferenceKeys.USERNAME
+            ),
             errorLogPreferences() to setOf(PreferenceKeys.ERROR_LOG)
         )
         // copied from another phone (device transfer): encrypted with a key that stayed there,
@@ -486,7 +535,7 @@ object PreferenceHelper {
      */
     fun getBoolean(key: String?, defValue: Boolean): Boolean {
         if (key == null) return defValue
-        return settings.getBoolean(key, defValue)
+        return readTyped(key, defValue) { settings.getBoolean(key, defValue) }
     }
 
     /**
@@ -497,9 +546,13 @@ object PreferenceHelper {
      */
     fun getInt(key: String?, defValue: Int): Int {
         if (key == null) return defValue
-        return runCatching {
+        return try {
             settings.getInt(key, defValue)
-        }.getOrElse { settings.getLong(key, defValue.toLong()).toInt() }
+        } catch (_: ClassCastException) {
+            // stored again as an Int: a settings row reads it without this conversion
+            readTyped(key, defValue) { settings.getLong(key, defValue.toLong()).toInt() }
+                .also { putInt(key, it) }
+        }
     }
 
     /**
@@ -509,7 +562,11 @@ object PreferenceHelper {
      */
     fun getLong(key: String?, defValue: Long): Long {
         if (key == null) return defValue
-        return settings.getLong(key, defValue)
+        return try {
+            settings.getLong(key, defValue)
+        } catch (_: ClassCastException) {
+            readTyped(key, defValue) { settings.getInt(key, defValue.toInt()).toLong() }
+        }
     }
 
     /**
@@ -519,7 +576,7 @@ object PreferenceHelper {
      */
     fun getStringSet(key: String?, defValue: Set<String>): Set<String> {
         if (key == null) return defValue
-        return settings.getStringSet(key, defValue).orEmpty()
+        return readTyped(key, defValue) { settings.getStringSet(key, defValue).orEmpty() }
     }
 
     fun clearPreferences() {
@@ -538,11 +595,30 @@ object PreferenceHelper {
      */
     private lateinit var authSettings: SharedPreferences
 
-    fun getToken(): String = readEncrypted(authPreferences(), PreferenceKeys.TOKEN).orEmpty()
+    /**
+     * The session token, empty when logged out. One given by another instance than the current
+     * one is never returned: it would be sent to a server it does not belong to.
+     */
+    fun getToken(): String {
+        val origin = readEncrypted(authPreferences(), PreferenceKeys.TOKEN_ORIGIN)
+        if (origin != null && origin != RetrofitInstance.authUrl) return ""
+        return readEncrypted(authPreferences(), PreferenceKeys.TOKEN).orEmpty()
+    }
 
+    /** Stores the session token given by the current authentication instance. */
     fun setToken(newValue: String) {
         authPreferences().edit {
             putString(PreferenceKeys.TOKEN, ValueCipher.encrypt(newValue))
+            putString(PreferenceKeys.TOKEN_ORIGIN, ValueCipher.encrypt(RetrofitInstance.authUrl))
+        }
+    }
+
+    /** Logs out: the token, the instance it came from and the user name are forgotten. */
+    fun clearSession() {
+        authPreferences().edit {
+            remove(PreferenceKeys.TOKEN)
+            remove(PreferenceKeys.TOKEN_ORIGIN)
+            remove(PreferenceKeys.USERNAME)
         }
     }
 

@@ -227,10 +227,11 @@
         <item>playlists</item>
     </string-array>
 
-    <!-- Home sections shown until the user picks others: the subscriptions feed only, so a
-         first look at the home screen is not crowded -->
+    <!-- Home sections shown until the user picks others: the subscriptions feed, empty on a new
+         installation, and the trending videos, so that the first home screen has something to show -->
     <string-array name="homeTabItemsDefault" translatable="false">
         <item>featured</item>
+        <item>trending</item>
     </string-array>
 
     <string-array name="sb_skip_options">
