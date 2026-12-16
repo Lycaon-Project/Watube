@@ -213,7 +213,16 @@ object DatabaseEncryption {
         (listOf("") + SIDE_FILES).forEach { File(database.path + it).delete() }
     }
 
-    private fun newKey(prefs: SharedPreferences): ByteArray? = runCatching {
+    /** A few attempts, like [storedKey]: the first failure must not leave the library in clear text. */
+    private fun newKey(prefs: SharedPreferences): ByteArray? {
+        repeat(KEYSTORE_ATTEMPTS - 1) {
+            createKey(prefs)?.let { return it }
+            SystemClock.sleep(KEYSTORE_RETRY_MS)
+        }
+        return createKey(prefs)
+    }
+
+    private fun createKey(prefs: SharedPreferences): ByteArray? = runCatching {
         val rawKey = ByteArray(KEY_BYTES).also(SecureRandom()::nextBytes)
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, wrappingKey())

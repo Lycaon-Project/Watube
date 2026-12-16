@@ -36,12 +36,13 @@
                     android:id="@+id/btnBack"
                     android:contentDescription="@string/search_back"
                     style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
-                    android:backgroundTint="?colorSurfaceContainerLow"
+                    android:backgroundTint="@color/watube_glass_fill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:visibility="gone"
-                    app:icon="?homeAsUpIndicator" />
+                    app:icon="?homeAsUpIndicator"
+                    app:iconTint="?attr/colorOnSurface" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/commentsTitle"
@@ -61,25 +62,27 @@
                     android:id="@+id/btnScrollToTop"
                     android:contentDescription="@string/tooltip_scroll_to_top"
                     style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
-                    android:backgroundTint="?colorSurfaceContainerLow"
+                    android:backgroundTint="@color/watube_glass_fill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:rotationX="180"
                     android:tooltipText="@string/tooltip_scroll_to_top"
                     android:visibility="gone"
-                    app:icon="@drawable/ic_arrow_downward" />
+                    app:icon="@drawable/ic_arrow_downward"
+                    app:iconTint="?attr/colorOnSurface" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnClose"
                     android:contentDescription="@string/tooltip_close"
                     style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
-                    android:backgroundTint="?colorSurfaceContainerLow"
+                    android:backgroundTint="@color/watube_glass_fill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:tooltipText="@string/tooltip_close"
-                    app:icon="@drawable/ic_close" />
+                    app:icon="@drawable/ic_close"
+                    app:iconTint="?attr/colorOnSurface" />
 
             </LinearLayout>
 

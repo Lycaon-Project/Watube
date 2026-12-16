@@ -44,7 +44,8 @@ class UmpParser(private var buf: ByteArray) {
      * ```
      */
     private fun readBytes(n: Int): ByteArray? {
-        if (position + n > buf.size) return null
+        // the size is read from the stream: negative once above 2 GiB
+        if (n < 0 || n > buf.size - position) return null
         val result = buf.copyOfRange(position, position + n)
         position += n
         return result

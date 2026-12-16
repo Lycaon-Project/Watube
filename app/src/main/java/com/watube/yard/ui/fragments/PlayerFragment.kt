@@ -21,7 +21,6 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.KeyEvent
-import android.view.OrientationEventListener
 import android.view.PixelCopy
 import android.view.Surface
 import android.view.SurfaceView
@@ -75,6 +74,7 @@ import com.watube.yard.api.obj.Segment
 import com.watube.yard.api.obj.Streams
 import com.watube.yard.compat.PictureInPictureCompat
 import com.watube.yard.compat.PictureInPictureParamsCompat
+import com.watube.yard.compat.ProposedRotationListener
 import com.watube.yard.constants.IntentData
 import com.watube.yard.databinding.FragmentPlayerBinding
 import com.watube.yard.db.DatabaseHolder
@@ -104,6 +104,7 @@ import com.watube.yard.helpers.NavigationHelper
 import com.watube.yard.helpers.PlayerHelper
 import com.watube.yard.helpers.PlayerHelper.getCurrentSegment
 import com.watube.yard.helpers.ScreenPrivacy
+import com.watube.yard.helpers.ThemeHelper
 import com.watube.yard.helpers.WindowHelper
 import com.watube.yard.obj.ShareData
 import com.watube.yard.obj.VideoResolution
@@ -135,6 +136,8 @@ import com.watube.yard.ui.sheets.CommentsSheet
 import com.watube.yard.ui.sheets.ExternalLinkSheet
 import com.watube.yard.ui.sheets.PlayingQueueSheet
 import com.watube.yard.ui.tools.SleepTimer
+import com.watube.yard.ui.views.Efecto
+import com.watube.yard.ui.views.PlayerAmbience
 import com.watube.yard.ui.views.VideoReturnFrame
 import com.watube.yard.util.ExternalLink
 import com.watube.yard.util.OfflineTimeFrameReceiver
@@ -143,8 +146,10 @@ import com.watube.yard.util.PlayingQueue
 import com.watube.yard.util.TextUtils
 import com.watube.yard.util.TextUtils.toTimeInSeconds
 import com.google.android.material.snackbar.Snackbar
+import com.watube.yard.extensions.ignoreErrors
 import java.text.NumberFormat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.io.path.exists
@@ -365,7 +370,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         disableController()
         playerBackgroundBinding.autoplayCountdown.setHideSelfListener {
-            runCatching {
+            ignoreErrors {
                 playerBackgroundBinding.autoplayCountdown.isGone = true
                 binding.player.useController = true
             }
@@ -421,7 +426,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     private var finishFullscreenTransition: (() -> Unit)? = null
 
     /** Waits for the device to match the orientation the fullscreen button turned to */
-    private var orientationHold: OrientationEventListener? = null
+    private var orientationHold: ProposedRotationListener? = null
 
     private val fullscreenDialog by lazy {
         object : ComponentDialog(requireContext(), android.R.style.Theme_Black_NoTitleBar_Fullscreen) {
@@ -756,6 +761,32 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     private val baseActivity get() = activity as AbstractPlayerHostActivity
 
+    /** Ground of the page, cleared with the view. */
+    private var ambience: PlayerAmbience? = null
+    private var ambienceJob: Job? = null
+
+    /** The page reflects the thumbnail at [url] until the video shows its first picture. */
+    private fun showAmbience(url: String) {
+        ambienceJob?.cancel()
+        if (!Efecto.isOn) return
+        ambienceJob = viewLifecycleOwner.lifecycleScope.launch {
+            ImageHelper.getTinyImage(requireContext(), url)?.let { ambience?.reflect(it) }
+        }
+    }
+
+    /** The glass of this page for a sheet opened over it; null with Efecto off. */
+    fun sheetPane() = ambience?.takeIf { Efecto.isOn }?.sheetPane()
+
+    /** The surface of the video while its moving picture is next to the page or a sheet. */
+    private fun playingSurface(): SurfaceView? {
+        val besidePage = ::playerController.isInitialized && playerController.isPlaying &&
+            !playerController.isRemote &&
+            // in fullscreen only a sheet still shows the reflection
+            (commonPlayerViewModel.isFullscreen.value != true || commonPlayerViewModel.sheetExpand.value != null) &&
+            !PictureInPictureCompat.isInPictureInPictureMode(requireActivity())
+        return if (besidePage) _binding?.player?.videoSurfaceView as? SurfaceView else null
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -776,6 +807,17 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         // the docked card in glass while the glass effect is on, else its glossy XML card
         (activity as? AbstractPlayerHostActivity)?.miniPlayerBackground(binding.mainContainer)
             ?.let { binding.mainContainer.background = it }
+        ambience = PlayerAmbience(
+            player = binding.playerMotionLayout,
+            video = binding.mainContainer,
+            panels = listOfNotNull<View>(
+                binding.playerScrollView,
+                // beside the video in landscape
+                binding.relatedContainer
+            ),
+            page = ThemeHelper.getThemeColor(requireContext(), android.R.attr.colorBackground),
+            night = ThemeHelper.isDarkMode(requireContext())
+        ).also { binding.root.background = it }
         // ticks twice a second in the mini player
         binding.miniplayerProgress.preferLowFrameRate()
 
@@ -829,6 +871,11 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 requireActivity().trackPipAnimationHintView(binding.player)
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                if (Efecto.isOn) ambience?.follow(::playingSurface)
             }
         }
 
@@ -1163,7 +1210,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         // battery: le tick du mini-lecteur ne sert à rien hors de l'avant-plan
         // (écran éteint ou app en arrière-plan) — on l'arrête, il repart dans onResume
         handler.removeCallbacks(miniProgressUpdater)
-        // same for the orientation sensor of a pending hold
+        // same for the rotation watched by a pending hold
         orientationHold?.disable()
 
         if (!::playerController.isInitialized) return
@@ -1244,18 +1291,16 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             playerController.release()
         }
 
-        runCatching {
+        ignoreErrors {
             PictureInPictureCompat
                 .setPictureInPictureParams(requireActivity(), pipParams)
         }
 
-        finishFullscreenTransition?.invoke()
-
-        runCatching {
+        ignoreErrors {
             if (fullscreenDialog.isShowing) fullscreenDialog.dismiss()
         }
 
-        runCatching {
+        ignoreErrors {
             context?.unregisterReceiver(playerActionReceiver)
         }
 
@@ -1353,6 +1398,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         toggleVideoInfoVisibility(true)
 
         binding.apply {
+            showAmbience(streams.thumbnailUrl)
             ImageHelper.loadImage(streams.uploaderAvatar, binding.playerChannelImage, true)
             binding.playerChannelImage.isVisible = streams.uploaderAvatar != null
 
@@ -1424,6 +1470,8 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     override fun onDestroyView() {
         super.onDestroyView()
+        // its end moves the player back to the page: not possible once the view is gone
+        finishFullscreenTransition?.invoke()
         // a new view gets the defaults of its video again
         defaultsVideoId = null
         handler.removeCallbacks(miniProgressUpdater)
@@ -1431,6 +1479,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         releasePreviewFrames()
         returnFrame?.clear()
         returnFrame = null
+        ambience = null
         _binding = null
     }
 
@@ -1468,19 +1517,16 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     /**
      * Auto fullscreen: keeps the orientation the fullscreen button turned the screen to until
      * the device is held that way, then the sensor drives again. Released at once, the sensor
-     * would turn the screen straight back (and re-enter or leave fullscreen with it). The
-     * orientation sensor only listens until then, and not while the app is in the background.
+     * would turn the screen straight back (and re-enter or leave fullscreen with it). The system
+     * tells how the device is held: the app reads no sensor. On Android 12 it does not tell, and
+     * the orientation is kept until the fullscreen button is used or the player is minimized.
      */
     private fun holdOrientationUntilDeviceMatches(orientation: Int) {
         releaseOrientationHold()
         baseActivity.requestedOrientation = orientation
         val landscape = orientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-        orientationHold = object : OrientationEventListener(requireContext()) {
-            override fun onOrientationChanged(angle: Int) {
-                if (angle == ORIENTATION_UNKNOWN) return
-                // nearest quarter turn: 0 and 2 upright, 1 and 3 sideways
-                val heldSideways = (angle + 45) / 90 % 2 == 1
-                if (heldSideways != landscape) return
+        orientationHold = ProposedRotationListener(baseActivity) { rotation ->
+            if (isLandscape(rotation) == landscape) {
                 releaseOrientationHold()
                 baseActivity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR
             }
@@ -1564,12 +1610,17 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
      * before it delivers the matching configuration to the activity.
      */
     private fun displayOrientation(): Int {
-        val display = ContextCompat.getDisplayOrDefault(requireActivity())
-        val naturalLandscape = display.mode.physicalWidth > display.mode.physicalHeight
-        val quarterTurn = display.rotation == Surface.ROTATION_90 ||
-            display.rotation == Surface.ROTATION_270
-        return if (naturalLandscape != quarterTurn) Configuration.ORIENTATION_LANDSCAPE
+        val rotation = ContextCompat.getDisplayOrDefault(requireActivity()).rotation
+        return if (isLandscape(rotation)) Configuration.ORIENTATION_LANDSCAPE
         else Configuration.ORIENTATION_PORTRAIT
+    }
+
+    /** Whether the screen is landscape once turned to [rotation], a `Surface.ROTATION_*` value. */
+    private fun isLandscape(rotation: Int): Boolean {
+        val mode = ContextCompat.getDisplayOrDefault(requireActivity()).mode
+        val naturalLandscape = mode.physicalWidth > mode.physicalHeight
+        val quarterTurn = rotation == Surface.ROTATION_90 || rotation == Surface.ROTATION_270
+        return naturalLandscape != quarterTurn
     }
 
     override fun toggleFullscreen() {
@@ -2041,6 +2092,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 if (_binding == null) return
 
                 baseActivity.setPlayerContainerProgress(progress.absoluteValue)
+                ambience?.invalidateSelf()
                 // once per transition, not on every frame (it restarts a fade animation)
                 if (binding.player.useController) disableController()
                 commonPlayerViewModel.setSheetExpand(false)
@@ -2049,6 +2101,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             override fun onTransitionCompleted(motionLayout: MotionLayout?, currentId: Int) {
                 if (_binding == null) return
 
+                ambience?.invalidateSelf()
                 when (currentId) {
                     R.id.start -> onPlayerMaximized()
                     R.id.end -> onPlayerMinimized()

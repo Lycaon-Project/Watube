@@ -212,16 +212,16 @@ class HomeFragment : Fragment(R.layout.fragment_home), RunsUnderTopBar {
         val trendingCategories = MediaServiceRepository.instance.getTrendingCategories()
         binding.trendingCategory.isVisible = trendingCategories.size > 1
         binding.trendingCategory.setOnClickListener {
-            val currentTrendingCategoryPref = PreferenceHelper.getString(
+            val currentCategoryName = PreferenceHelper.getString(
                 PreferenceKeys.TRENDING_CATEGORY,
                 TrendingCategory.LIVE.name
-            ).let { categoryName -> trendingCategories.first { it.name == categoryName } }
+            )
 
             val categories = trendingCategories.map { category ->
                 category to getString(category.titleRes)
             }
 
-            var selected = trendingCategories.indexOf(currentTrendingCategoryPref)
+            var selected = trendingCategories.indexOfFirst { it.name == currentCategoryName }.coerceAtLeast(0)
             SecureAlertDialogBuilder(requireContext())
                 .setTitle(R.string.category)
                 .setSingleChoiceItems(

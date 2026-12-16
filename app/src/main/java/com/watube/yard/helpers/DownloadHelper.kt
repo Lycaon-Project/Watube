@@ -24,6 +24,7 @@ import com.watube.yard.enums.FileType
 import com.watube.yard.enums.PlaylistType
 import com.watube.yard.extensions.TAG
 import com.watube.yard.extensions.bundleOf
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.toID
 import com.watube.yard.extensions.toastFromMainDispatcher
 import com.watube.yard.parcelable.DownloadData
@@ -348,7 +349,7 @@ object DownloadHelper {
                     VIDEO_MIMETYPE
                 )
 
-            runCatching { context.startActivity(intent) }
+            ignoreErrors { context.startActivity(intent) }
         }
     }
 
@@ -379,7 +380,7 @@ object DownloadHelper {
                     VIDEO_MIMETYPE
                 )
 
-            runCatching { context.startActivity(intent) }
+            ignoreErrors { context.startActivity(intent) }
         } else {
             CoroutineScope(Dispatchers.IO).launch {
                 val playlistVideoIds = try {
@@ -399,7 +400,7 @@ object DownloadHelper {
                     )
 
                 withContext(Dispatchers.Main) {
-                    runCatching { context.startActivity(intent) }
+                    ignoreErrors { context.startActivity(intent) }
                 }
             }
         }
@@ -428,7 +429,7 @@ object DownloadHelper {
         items.forEach {
             it.path.deleteIfExists()
         }
-        runCatching {
+        ignoreErrors {
             download.thumbnailPath?.deleteIfExists()
         }
 

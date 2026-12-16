@@ -51,6 +51,7 @@ import com.watube.yard.util.PauseableTimer
 import com.watube.yard.util.PlayingQueue
 import com.watube.yard.util.PlayingQueueMode
 import com.google.common.util.concurrent.ListenableFuture
+import com.watube.yard.extensions.ignoreErrors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -678,12 +679,12 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
             handler.removeCallbacksAndMessages(null)
 
-            runCatching {
+            ignoreErrors {
                 exoPlayer?.stop()
                 exoPlayer?.release()
             }
 
-            kotlin.runCatching {
+            ignoreErrors {
                 mediaLibrarySession?.release()
                 mediaLibrarySession = null
             }

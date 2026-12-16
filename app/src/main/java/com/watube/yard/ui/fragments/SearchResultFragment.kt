@@ -175,8 +175,9 @@ class SearchResultFragment :
         }
 
         setOnBackPressed {
-            findNavController().popBackStack(R.id.searchFragment, true) ||
-                    findNavController().popBackStack()
+            if (!findNavController().popBackStack(R.id.searchFragment, true)) {
+                findNavController().popBackStack()
+            }
         }
     }
 

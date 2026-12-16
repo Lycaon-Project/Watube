@@ -63,6 +63,7 @@ import com.watube.yard.ui.sheets.BaseBottomSheet
 import com.watube.yard.ui.viewholders.DownloadsViewHolder
 import com.watube.yard.ui.base.SecureAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
+import com.watube.yard.extensions.ignoreErrors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
@@ -208,7 +209,7 @@ class DownloadsFragmentPage : DynamicLayoutManagerFragment(R.layout.fragment_dow
         get() = PreferenceHelper.getInt(
             PreferenceKeys.SELECTED_DOWNLOAD_SORT_TYPE,
             DownloadSortingOrder.OLDEST.ordinal
-        )
+        ).takeIf { it in DownloadSortingOrder.entries.indices } ?: DownloadSortingOrder.OLDEST.ordinal
         set(value) {
             PreferenceHelper.putInt(PreferenceKeys.SELECTED_DOWNLOAD_SORT_TYPE, value)
         }
@@ -527,7 +528,7 @@ class DownloadsFragmentPage : DynamicLayoutManagerFragment(R.layout.fragment_dow
         // battery: an unseen list draws no progress; it catches up when it shows again
         serviceConnection.job?.cancel()
         if (serviceConnection.isBound) {
-            runCatching {
+            ignoreErrors {
                 context?.unbindService(serviceConnection)
             }
             // unbinding reports no disconnection: without this the next start never rebinds
@@ -576,6 +577,7 @@ class DownloadsFragmentPage : DynamicLayoutManagerFragment(R.layout.fragment_dow
 class PlaylistDownloadsFragmentPage : Fragment(R.layout.fragment_download_content) {
     private var selectedSortType
         get() = PreferenceHelper.getInt(PreferenceKeys.SELECTED_DOWNLOAD_PLAYLIST_SORT_TYPE, 0)
+            .takeIf { it in DownloadSortingOrder.entries.indices } ?: 0
         set(value) {
             PreferenceHelper.putInt(PreferenceKeys.SELECTED_DOWNLOAD_PLAYLIST_SORT_TYPE, value)
         }

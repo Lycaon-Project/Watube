@@ -6,45 +6,37 @@ on:
     tags:
       - 'v*.*'
 
+# least privilege: only the publish job may write
+permissions:
+  contents: read
+
+# Three jobs, so that none holds both the code of the build (Gradle, its plugins, the
+# dependencies) and something worth stealing: "build" has neither the signing key nor a write
+# token, "sign" runs nothing from the repository, "publish" never sees the key.
 jobs:
   build:
-    name: Build, sign and release app
+    name: Build app
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    outputs:
+      changes: ${{ steps.changelog.outputs.changes }}
+      summary: ${{ steps.changelog-summary.outputs.summary }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # the job pushes nothing itself: do not leave the token in .git/config
           persist-credentials: false
 
-      - name: Set up JDK
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-        with:
-          distribution: "zulu"
-          java-version: "25"
-          # no shared Gradle cache for the signed build: a cache written by another workflow
-          # run could inject build logic next to the signing key
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - name: Build APK
-        run: ./gradlew assembleRelease --no-daemon
-
-      - name: Sign APK
-        uses: ilharp/sign-android-release@13dd52242698526f951aa8bb8696204f6fea702a # v2
-        id: sign
-        with:
-          signingKey: ${{ secrets.ANDROID_RELEASE_SIGNING_KEY }}
-          keyAlias: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
-          keyStorePassword: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
-          keyPassword: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
-          buildToolsVersion: 35.0.0
-
+      # The release notes are prepared here, where the token only reads
       - name: Create changelog
         id: changelog
-        uses: requarks/changelog-action@b78a3354a01f4a1affb484b9264b506a815c46b1 # v1
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: requarks/changelog-action@7ce6be4c4d2233ae2a943694ca34f23aeafa1054 # v1.11.0
         with:
           token: ${{ github.token }}
           tag: ${{ github.ref_name }}
+          writeToFile: false
 
       # Create a summary based on the latest fastlane metadata changelog
       - name: Create changelog summary
@@ -54,23 +46,85 @@ jobs:
             summary_quoted=$(cat "$summary_file" | xargs -d '\n' -I {} echo "> {}") # prefix each line with "> "
             summary=$(echo -e "> [!NOTE]\n> ## Release Highlights\n$summary_quoted") # format as GitHub markdown admonitions
             echo "summary<<EOF"$'\n'"$summary"$'\n'EOF >> $GITHUB_OUTPUT # make available as actions output
-            
 
-      - name: Rename apk file
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: "zulu"
+          java-version: "25"
+          # no shared Gradle cache for the signed build: a cache written by another workflow
+          # run could inject build logic into the APK
+
+      - name: Build APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload the unsigned APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    name: Sign app
+    needs: build
+    # started by hand on a branch, the workflow only checks that the release builds
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      verification: ${{ steps.integrity.outputs.verification }}
+    steps:
+      - name: Download the unsigned APK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-unsigned
+
+      # apksigner from the Android SDK of the runner: no third-party action sees the key
+      - name: Sign APK
+        shell: bash
         env:
-          SIGNED_FILE: ${{ steps.sign.outputs.signedFile }}
-        run: mv "$SIGNED_FILE" "app-release.apk"
+          SIGNING_KEY: ${{ secrets.ANDROID_RELEASE_SIGNING_KEY }}
+          KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::ANDROID_RELEASE_SIGNING_KEY is not set"
+            exit 1
+          fi
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
+          keystore="$RUNNER_TEMP/release.keystore"
+          trap 'rm -f "$keystore"' EXIT
+          (umask 077 && printf '%s' "$SIGNING_KEY" | base64 -di > "$keystore")
+          # a key without a password of its own uses the one of the keystore
+          export KEY_PASSWORD="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+
+          "${build_tools}zipalign" -P 16 -f 4 app-release-unsigned.apk app-release.apk
+          "${build_tools}apksigner" sign \
+            --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --v4-signing-enabled false \
+            app-release.apk
 
       # Fake "YouTube without ads" clones are a common Android malware lure: publish what lets
       # anybody check that an APK is the genuine Watube (apksigner verify --print-certs,
       # AppVerifier, Obtainium)
       - name: Checksums and signing certificate
         id: integrity
+        shell: bash
         run: |
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
+          certificates=$("${build_tools}apksigner" verify --print-certs app-release.apk)
+          # the start of this line changes with the version of apksigner
+          cert_sha256=$(sed -n 's/^.*certificate SHA-256 digest: //p' <<< "$certificates" | sort -u)
+          if ! [[ "$cert_sha256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::Expected exactly one signing certificate"
+            exit 1
+          fi
           sha256sum app-release.apk > app-release.apk.sha256
           apk_sha256=$(cut -d ' ' -f 1 app-release.apk.sha256)
-          cert_sha256=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app-release.apk             | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-          test -n "$cert_sha256"
           {
             echo "verification<<EOF"
             echo "> [!IMPORTANT]"
@@ -80,15 +134,40 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Create release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+      - name: Upload the signed APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          body:
-            ${{ steps.changelog-summary.outputs.summary }}
+          name: release-signed
+          path: |
+            app-release.apk
+            app-release.apk.sha256
+          if-no-files-found: error
+          retention-days: 1
 
-            ${{ steps.integrity.outputs.verification }}
+  publish:
+    name: Publish release
+    needs: [build, sign]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the signed APK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-signed
 
-            ${{ steps.changelog.outputs.changes }}
+      - name: Check the APK
+        run: sha256sum --check app-release.apk.sha256
+
+      - name: Create release
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        with:
+          body: |
+            ${{ needs.build.outputs.summary }}
+
+            ${{ needs.sign.outputs.verification }}
+
+            ${{ needs.build.outputs.changes }}
           files: |
             app-release.apk
             app-release.apk.sha256

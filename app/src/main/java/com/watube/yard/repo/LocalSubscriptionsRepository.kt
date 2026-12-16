@@ -5,6 +5,7 @@ import com.watube.yard.api.obj.Subscription
 import com.watube.yard.db.DatabaseHolder.Database
 import com.watube.yard.db.obj.LocalSubscription
 import com.watube.yard.extensions.TAG
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.parallelMap
 import com.watube.yard.repo.LocalFeedRepository.Companion.CHANNEL_BATCH_DELAY
 import com.watube.yard.repo.LocalFeedRepository.Companion.CHANNEL_BATCH_SIZE
@@ -79,7 +80,7 @@ class LocalSubscriptionsRepository : SubscriptionsRepository {
     override suspend fun getSubscriptions(): List<Subscription> {
         // load all channels that have not been fetched yet
         val unfinished = Database.localSubscriptionDao().getChannelsWithoutMetaInfo()
-        runCatching {
+        ignoreErrors {
             importSubscriptions(unfinished.map { it.channelId })
         }
 

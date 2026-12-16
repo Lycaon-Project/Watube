@@ -5,6 +5,7 @@ import com.watube.yard.api.GenericUserAgentInterceptor
 import com.watube.yard.db.obj.DownloadItem
 import com.watube.yard.extensions.TAG
 import com.watube.yard.helpers.DownloadHelper
+import com.watube.yard.helpers.ProxyHelper
 import com.watube.yard.util.LocalInstanceRouter
 import com.watube.yard.util.SharedHttpClient
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +34,7 @@ class RawByteStreamDownloadProvider(private val url: HttpUrl) : DownloadProvider
             .retryOnConnectionFailure(true)
             // downloads must not leak `okhttp/x.y.z` either: same UA as the API calls
             .addInterceptor(GenericUserAgentInterceptor())
-            .build())
+            .build(), ProxyHelper::isOwnLocalServer)
     }
 
     override suspend fun downloadNextChunk(

@@ -1,6 +1,7 @@
 package com.watube.yard.cast
 
 import com.watube.yard.api.GenericUserAgentInterceptor
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.readAtMost
 import com.watube.yard.helpers.ProxyHelper
 import com.watube.yard.util.PrivateDns
@@ -8,6 +9,7 @@ import com.watube.yard.util.PublicAddress
 import com.watube.yard.util.PublicAddress.isPublic
 import com.watube.yard.util.RefusedRequestException
 import com.watube.yard.util.SharedHttpClient
+import java.util.concurrent.RejectedExecutionException
 import okhttp3.Dns
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -177,21 +179,30 @@ internal class CastMediaServer(
                 socket.closeQuietly()
                 continue
             }
-            workers.execute {
-                try {
-                    socket.soTimeout = IDLE_TIMEOUT_MS
-                    handle(socket)
-                } catch (e: IOException) {
-                    // the receiver went away or sent nonsense: nothing to answer
-                    stolmTrace { "relay: connection ended: ${e.chain()}" }
-                } catch (e: RuntimeException) {
-                    // a malformed request must end its connection, never the process
-                    stolmTrace { "relay: request refused: ${e.chain()}" }
-                } finally {
-                    socket.closeQuietly()
-                    slots.release()
-                }
+            try {
+                workers.execute { serve(socket) }
+            } catch (e: RejectedExecutionException) {
+                // the cast ended between accept() and here
+                socket.closeQuietly()
+                slots.release()
+                return
             }
+        }
+    }
+
+    private fun serve(socket: Socket) {
+        try {
+            socket.soTimeout = IDLE_TIMEOUT_MS
+            handle(socket)
+        } catch (e: IOException) {
+            // the receiver went away or sent nonsense: nothing to answer
+            stolmTrace { "relay: connection ended: ${e.chain()}" }
+        } catch (e: RuntimeException) {
+            // a malformed request must end its connection, never the process
+            stolmTrace { "relay: request refused: ${e.chain()}" }
+        } finally {
+            socket.closeQuietly()
+            slots.release()
         }
     }
 
@@ -371,7 +382,7 @@ internal class CastMediaServer(
     override fun close() {
         source = null
         prefetched.clear()
-        runCatching { serverSocket.close() }
+        ignoreErrors { serverSocket.close() }
         workers.shutdownNow()
         synchronized(targets) { targets.clear() }
     }

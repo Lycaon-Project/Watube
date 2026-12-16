@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import kotlinx.coroutines.DelicateCoroutinesApi
 
 // region Downloads
 /**
@@ -70,6 +71,7 @@ class DownloadExport(private val fragment: Fragment) {
         return if (detail.isEmpty()) kind else "$kind · $detail"
     }
 
+    @OptIn(DelicateCoroutinesApi::class)
     private fun exportFile(title: String?, file: DownloadItem) {
         val appContext = fragment.context?.applicationContext ?: return
         // started even if the screen closes meanwhile: the copy is not left cut short
@@ -104,6 +106,7 @@ class DownloadExport(private val fragment: Fragment) {
      * Exports every finished file of the downloaded playlist [playlistId], in a folder named
      * after the playlist within the Video and Audio folders.
      */
+    @OptIn(DelicateCoroutinesApi::class)
     fun exportPlaylist(playlistId: String) {
         val appContext = fragment.context?.applicationContext ?: return
         fragment.lifecycleScope.launch(Dispatchers.IO, start = CoroutineStart.ATOMIC) {

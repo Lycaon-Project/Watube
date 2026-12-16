@@ -14,6 +14,7 @@ import com.watube.yard.constants.IntentData
 import com.watube.yard.constants.PreferenceKeys
 import com.watube.yard.databinding.DialogImportExportFormatChooserBinding
 import com.watube.yard.enums.ImportFormat
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.extensions.toastFromMainDispatcher
 import com.watube.yard.extensions.toastFromMainThread
 import com.watube.yard.helpers.BackupCrypto
@@ -30,6 +31,7 @@ import com.watube.yard.util.TextUtils
 import com.watube.yard.ui.base.SecureAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -71,6 +73,7 @@ class BackupRestoreSettings : BasePreferenceFragment() {
                 )
             }
         }
+    @OptIn(DelicateCoroutinesApi::class)
     private val createBackupFile = registerForActivityResult(CreateDocument(FILETYPE_ANY)) { uri ->
         val appContext = context?.applicationContext ?: return@registerForActivityResult
         val pending = exportSecret
@@ -79,7 +82,7 @@ class BackupRestoreSettings : BasePreferenceFragment() {
             // the secret did not survive (the app was stopped while choosing the file): the
             // file the picker created stays empty, it is removed and the user told
             if (uri != null) {
-                runCatching { DocumentsContract.deleteDocument(appContext.contentResolver, uri) }
+                ignoreErrors { DocumentsContract.deleteDocument(appContext.contentResolver, uri) }
                 appContext.toastFromMainThread(R.string.backup_creation_failed)
             }
             return@registerForActivityResult
@@ -112,7 +115,7 @@ class BackupRestoreSettings : BasePreferenceFragment() {
         json.fill(0)
         if (restored.isFailure) return appContext.toastFromMainDispatcher(R.string.backup_unreadable)
         // could fail if fragment is already closed
-        runCatching { RequireRestartDialog().show(childFragmentManager, this::class.java.name) }
+        ignoreErrors { RequireRestartDialog().show(childFragmentManager, this::class.java.name) }
     }
 
     override fun onDestroy() {

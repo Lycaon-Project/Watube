@@ -20,7 +20,8 @@ class TimePickerPreference(
     }
 
     override fun onClick() {
-        val prefTime = LocalTime.parse(PreferenceHelper.getString(key, DEFAULT_VALUE))
+        val prefTime = runCatching { LocalTime.parse(PreferenceHelper.getString(key, DEFAULT_VALUE)) }
+            .getOrDefault(LocalTime.NOON)
         val picker = MaterialTimePicker.Builder()
             .setInputMode(MaterialTimePicker.INPUT_MODE_CLOCK)
             .setTimeFormat(timeFormat)

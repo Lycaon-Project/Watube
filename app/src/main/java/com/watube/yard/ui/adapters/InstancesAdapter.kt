@@ -9,6 +9,7 @@ import com.watube.yard.api.obj.PipedInstance
 import com.watube.yard.databinding.InstanceRowBinding
 import com.watube.yard.ui.adapters.callbacks.DiffUtilItemCallback
 import com.watube.yard.ui.viewholders.InstancesViewHolder
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 // region Piped Instances
 class InstancesAdapter(
@@ -32,7 +33,10 @@ class InstancesAdapter(
         val instance = getItem(holder.bindingAdapterPosition)
 
         holder.binding.apply {
-            var instanceText = "${instance.name} ${instance.locations}"
+            // a name is free text, a custom instance could take the one of another: the address
+            // tells them apart
+            val host = instance.apiUrl.toHttpUrlOrNull()?.host?.takeIf { it != instance.name }
+            var instanceText = "${instance.name} ${instance.locations.ifEmpty { host?.let { "($it)" }.orEmpty() }}"
             if (instance.cdn) {
                 instanceText += " (\uD83C\uDF10 CDN)"
             }

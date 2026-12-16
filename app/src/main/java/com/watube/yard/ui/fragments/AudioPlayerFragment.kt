@@ -327,8 +327,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             // collapsed: the same rounded Solar card as the video mini player; expanded: the
             // plain full screen surface (the card outline must not frame the whole screen)
             if (isMiniPlayerVisible == true) {
-                val glass = (activity as? AbstractPlayerHostActivity)
-                    ?.miniPlayerBackground(binding.audioPlayerContainer)
+                val glass = activity.miniPlayerBackground(binding.audioPlayerContainer)
                 if (glass != null) {
                     binding.audioPlayerContainer.background = glass
                 } else {

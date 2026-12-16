@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.CheckBox
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.watube.yard.api.obj.StreamItem
 import com.watube.yard.databinding.ItemDownloadPlaylistVideoBinding
@@ -53,7 +54,10 @@ class DownloadPlaylistVideosAdapter(
                     super.onInitializeAccessibilityNodeInfo(host, info)
                     info.className = CheckBox::class.java.name
                     info.isCheckable = true
-                    info.isChecked = binding.videoCheck.isChecked
+                    AccessibilityNodeInfoCompat.wrap(info).setChecked(
+                        if (binding.videoCheck.isChecked) AccessibilityNodeInfoCompat.CHECKED_STATE_TRUE
+                        else AccessibilityNodeInfoCompat.CHECKED_STATE_FALSE
+                    )
                 }
             }
         }

@@ -48,7 +48,7 @@ class AppLockActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        AppLock.onLockScreenStarted()
+        AppLock.onLockScreenStarted(this)
         promptedSinceStart = false
     }
 

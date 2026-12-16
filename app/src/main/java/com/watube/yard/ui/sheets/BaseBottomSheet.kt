@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.watube.yard.R
 import com.watube.yard.databinding.BottomSheetBinding
 import com.watube.yard.extensions.dpToPx
+import com.watube.yard.extensions.ignoreErrors
 import com.watube.yard.obj.BottomSheetItem
 import com.watube.yard.ui.adapters.BottomSheetAdapter
 import kotlinx.coroutines.launch
@@ -66,7 +67,7 @@ open class BaseBottomSheet(@LayoutRes layoutResId: Int = R.layout.bottom_sheet) 
             lifecycleScope.launch {
                 dialog?.hide()
                 listener?.invoke(index)
-                runCatching {
+                ignoreErrors {
                     dismiss()
                 }
             }

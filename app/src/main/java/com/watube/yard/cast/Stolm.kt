@@ -18,6 +18,7 @@ import androidx.media3.common.util.UnstableApi
 import com.watube.yard.BuildConfig
 import com.watube.yard.R
 import com.watube.yard.api.obj.Streams
+import com.watube.yard.extensions.ignoreErrors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -114,7 +115,7 @@ class StolmException(val messageRes: Int, cause: Throwable? = null) : IOExceptio
  * receiver answered and asked, never a relay token. JVM tests have no Log: ignored there.
  */
 internal inline fun stolmTrace(message: () -> String) {
-    if (BuildConfig.DEBUG) runCatching { Log.d("Stolm", message()) }
+    if (BuildConfig.DEBUG) ignoreErrors { Log.d("Stolm", message()) }
 }
 
 /** A failure and its causes, on one line. */
