@@ -120,7 +120,7 @@
     <string name="empty_instance">Unesite naziv i API URL.</string>
     <string name="invalid_url">Molimo unesite valjanu URL adresu</string>
     <string name="show_updates">Automatski provjeri ažuriranja</string>
-    <string name="show_updates_summary">Automatski provjeri ažuriranja pri svakom pokretanju aplikacije.</string>
+    <string name="show_updates_summary">Traži novu verziju pri pokretanju aplikacije, odabranom učestalošću.</string>
     <string name="related_streams">Povezani sadržaj</string>
     <string name="related_streams_summary">Prikaži slične prijenose uz ono što gledaš</string>
     <string name="buffering_goal">Prethodno učitavanje</string>
@@ -137,7 +137,7 @@
     <string name="player_autoplay">Automatska reprodukcija</string>
     <string name="quality">Kvaliteta</string>
     <string name="behavior">Ponašanje</string>
-    <string name="seek_increment">Potraži prirast</string>
+    <string name="seek_increment">Korak premotavanja</string>
     <string name="pauseOnScreenOff">Automatska pauza</string>
     <string name="pauseOnScreenOff_summary">Zaustavi reprodukciju kada se zaslon isključi</string>
     <string name="clonePlaylist">Kloniraj playlistu</string>
@@ -162,7 +162,7 @@
     <string name="never">Nikad</string>
     <string name="autoRotatePlayer">Automatski prikaz preko cijelog zaslona</string>
     <string name="autoRotatePlayer_summary">Reprodukcija preko cijelog zaslona pri zakretanju uređaja</string>
-    <string name="pure_theme_summary">Potpuno bijela/crna tema</string>
+    <string name="pure_theme_summary">Štedi bateriju na OLED zaslonima</string>
     <string name="data_saver_mode">Način uštede podataka</string>
     <string name="data_saver_mode_summary">Preskoči sličice i druge slike</string>
     <string name="search_history_summary">Zapamti pretraživanja</string>

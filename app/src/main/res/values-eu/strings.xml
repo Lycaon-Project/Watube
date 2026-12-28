@@ -149,7 +149,7 @@
     <string name="fullscreen_orientation">Pantaila osorako orientazioa</string>
     <string name="aspect_ratio">Bideoaren irudi-erlazioa</string>
     <string name="auto_rotation">Biratze automatikoa</string>
-    <string name="landscape">Paisaia</string>
+    <string name="landscape">Horizontala</string>
     <string name="portrait">Erretratua</string>
     <string name="open">Ireki…</string>
     <string name="chapters">Kapituluak</string>
@@ -159,9 +159,9 @@
     <string name="always">Beti</string>
     <string name="never">Inoiz ez</string>
     <string name="autoRotatePlayer">Pantaila osoa automatikoa</string>
-    <string name="autoRotatePlayer_summary">Aldatu pantaila osora gailua pizten denean</string>
-    <string name="pure_theme">Gai purua</string>
-    <string name="pure_theme_summary">Gai zuri/beltz purua</string>
+    <string name="autoRotatePlayer_summary">Pantaila osoko erreprodukzioa gailua biratzean</string>
+    <string name="pure_theme">Beltz sakona (OLED)</string>
+    <string name="pure_theme_summary">Bateria aurrezten du OLED pantailetan</string>
     <string name="data_saver_mode">Datuak aurrezteko modua</string>
     <string name="data_saver_mode_summary">Ez kargatu miniaturarik, ez bestelako irudirik</string>
     <string name="search_history_summary">Gogoratu bilaketak</string>

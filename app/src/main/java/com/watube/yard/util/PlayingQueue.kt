@@ -123,6 +123,12 @@ object PlayingQueue {
 
     fun hasNext() = getNext() != null
 
+    /**
+     * Whether the end of a video starts the next one, playlists included. The next button does not
+     * depend on it.
+     */
+    fun playsNextOnItsOwn() = playsNextOnItsOwn(repeatMode, PlayerHelper.autoPlayEnabled)
+
     fun updateCurrent(streamItem: StreamItem) = synchronized(queue) {
         currentStream = streamItem
 
@@ -254,6 +260,10 @@ object PlayingQueue {
         }
     }
 }
+
+/** Repeating the whole queue is asked for by the user: it goes on even with [autoplay] off. */
+internal fun playsNextOnItsOwn(repeatMode: Int, autoplay: Boolean): Boolean =
+    autoplay || repeatMode == Player.REPEAT_MODE_ALL
 
 /**
  * The video after the one at [currentIndex]: the next one of [queue], the first one again when the

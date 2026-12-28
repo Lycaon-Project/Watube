@@ -226,10 +226,6 @@ class AboutActivity : BaseActivity() {
             copyHref = WEBLATE_URL
         ) { openLink(WEBLATE_URL) }
 
-        setupRow(binding.rowFeatures, R.drawable.ic_awesome, title = R.string.watube_features) {
-            showFeatures()
-        }
-
         setupRow(
             binding.rowLicense,
             R.drawable.ic_license,
@@ -408,15 +404,6 @@ class AboutActivity : BaseActivity() {
                     openLink(library.licenseUrl)
                 }
             }
-            .setPositiveButton(R.string.okay) { _, _ -> }
-            .create()
-            .show()
-    }
-
-    private fun showFeatures() {
-        SecureAlertDialogBuilder(this)
-            .setTitle(R.string.watube_features)
-            .setMessage(R.string.watube_features_message)
             .setPositiveButton(R.string.okay) { _, _ -> }
             .create()
             .show()

@@ -157,7 +157,7 @@
     <string name="buffering_goal_summary">Maximális másodpercnyi videó a puffereléshez</string>
     <string name="seek_increment">Léptetés időköze</string>
     <string name="require_restart_message">Indítsa újra az alkalmazást a változtatások használatához.</string>
-    <string name="pure_theme_summary">Tiszta fehér/fekete téma</string>
+    <string name="pure_theme_summary">OLED kijelzőn kíméli az akkumulátort</string>
     <string name="data_saver_mode">Adattakarékos üzemmód</string>
     <string name="checking_frequency">Ellenőrzés minden…</string>
     <string name="history_empty">Nincsenek még előzmények.</string>
@@ -178,7 +178,7 @@
     <string name="yt_shorts">Rövidek</string>
     <string name="always">Mindig</string>
     <string name="autoRotatePlayer">Automatikus teljes képernyő</string>
-    <string name="pure_theme">Tiszta téma</string>
+    <string name="pure_theme">Mélyfekete (OLED)</string>
     <string name="search_history_summary">Keresések megjegyzése</string>
     <string name="reset_watch_positions">Alaphelyzet</string>
     <string name="none">Egyik sem</string>
@@ -258,7 +258,7 @@
     <string name="comments_disabled">A hozzászólásokat a feltöltő letiltotta.</string>
     <string name="double_tap_seek_summary">Koppintson kétszer balra vagy jobbra a lejátszás a vissza- vagy előretekeréshez</string>
     <string name="captions_size">Feliratok mérete</string>
-    <string name="double_tap_seek">Dupla érintéses keresés</string>
+    <string name="double_tap_seek">Dupla érintés a tekeréshez</string>
     <string name="exportsuccess">Exportálva.</string>
     <string name="import_playlists">Lejátszási listák importálása</string>
     <string name="backup_restore_summary">Feliratkozások, lejátszási listák importálása és exportálása…</string>
@@ -290,7 +290,7 @@
     <string name="resume">Folytatás</string>
     <string name="concurrent_downloads_limit_reached">Az egyidejű letöltések maximális száma elérve.</string>
     <string name="audio_only_mode">Csak hang mód</string>
-    <string name="audio_only_mode_summary">Változtassa a LibreTube-ot zenelejátszóvá</string>
+    <string name="audio_only_mode_summary">Változtassa a Watube-ot zenelejátszóvá</string>
     <string name="sleep_timer">Elalvási időzítő</string>
     <string name="skip_silence">Csend átugrása</string>
     <string name="help">Súgó</string>
@@ -345,7 +345,7 @@
     <string name="manual">Kézikönyv</string>
     <string name="chapters_videoHighlight">Videókiemelés</string>
     <string name="automatic">Automatikus</string>
-    <string name="show_search_suggestions">Keresési javaslatok megjelenítése</string>
+    <string name="show_search_suggestions">Keresési javaslatok megjelenítése (online)</string>
     <string name="descriptive_audio_track">Hangalámondás</string>
     <string name="default_or_unknown_audio_track">Alapértelmezett</string>
     <string name="unknown_audio_track_type">Ismeretlen típusú hangsáv</string>
@@ -441,7 +441,7 @@
     <string name="contribute_to_dearrow">Közreműködés a DeArrow-hoz</string>
     <string name="best_quality">Legjobb</string>
     <string name="external_download_provider">Külső letöltési szolgáltató</string>
-    <string name="external_download_provider_summary">Adja meg a videók letöltéséhez használni kívánt alkalmazás csomagnevét. A LibreTube beépített letöltőjének használatához hagyja üresen.</string>
+    <string name="external_download_provider_summary">Adja meg a videók letöltéséhez használni kívánt alkalmazás csomagnevét. A Watube beépített letöltőjének használatához hagyja üresen.</string>
     <string name="screenshot">Képernyőkép</string>
     <string name="local_stream_extraction">Helyi közvetítés kinyerése</string>
     <string name="local_stream_extraction_summary">Közvetlen videólejátszási információk lekérése a YouTube-ról a Piped használata nélkül.</string>
@@ -500,7 +500,7 @@
     </plurals>
     <string name="sort_channel">Csatornanév</string>
     <string name="sort_size">Méret</string>
-    <string name="show_updates_summary">Az alkalmazás minden indításakor automatikusan ellenőrzi a frissítéseket.</string>
+    <string name="show_updates_summary">Az alkalmazás indításakor, a választott gyakorisággal új verziót keres.</string>
     <string name="ungrouped_channels">Nem csoportosított</string>
     <string name="ungrouped_channels_with_count">Nem csoportosított (%1$d)</string>
     <string name="long_press_fast_forward">Gyors előretekerés hosszú megnyomáskor</string>

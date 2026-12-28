@@ -104,7 +104,6 @@ class PrivacySettings : InstanceSettings() {
             PreferenceHelper.clearSession()
             PreferenceHelper.putString(PreferenceKeys.NOTIFIED_VIDEO_IDS, "")
             PrivacyHelper.resetSponsorBlockUserId()
-            PrivacyHelper.clearWebViewData()
             SharedHttpClient.dropIdleConnections()
             context.toastFromMainDispatcher(R.string.clear_everything_done)
         }
@@ -188,14 +187,13 @@ class PrivacySettings : InstanceSettings() {
 
     /**
      * Purges every client side identifier that could be used to correlate requests:
-     * SponsorBlock user id (a fresh random one is generated on next use), WebView
-     * cookies/local storage. Downloads, history and
+     * SponsorBlock user id (a fresh random one is generated on next use), cached
+     * responses and open connections. Downloads, history and
      * settings are preserved. This is also the manual rotation action for users who
      * selected the "manual only" frequency.
      */
     private fun resetIdentifiers() {
         PrivacyHelper.resetSponsorBlockUserId()
-        PrivacyHelper.clearWebViewData()
         // a clean break, like Tor Browser's "new identity": no open connection and no cached
         // response (ETag / Last-Modified revalidation) carries over to the new identifiers
         lifecycleScope.launch(Dispatchers.IO) {

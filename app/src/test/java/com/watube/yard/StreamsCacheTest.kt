@@ -58,4 +58,15 @@ class StreamsCacheTest {
         assertNull(StreamsCache.get("b"))
         assertNotNull(StreamsCache.get("e"))
     }
+
+    @Test
+    fun `removed streams are asked again`() {
+        StreamsCache.put("a", streams("a"))
+        StreamsCache.put("b", streams("b"))
+
+        StreamsCache.remove("a")
+
+        assertNull(StreamsCache.get("a"))
+        assertNotNull(StreamsCache.get("b"))
+    }
 }

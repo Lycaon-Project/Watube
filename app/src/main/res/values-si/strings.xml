@@ -98,7 +98,6 @@
     <string name="resume">අරඹන්න</string>
     <string name="instance_frontend_url">සේවාදායක ඉදිරිපස URL</string>
     <string name="quality">ගුණත්වය</string>
-    <string name="seek_increment">වර්ධක අන්වේෂණය කරන්න</string>
     <string name="player_autoplay">ස්වයංක්‍රීය වාදනය</string>
     <string name="reset">පෙරනිමි ප්‍රත්‍යර්පණය කරන්න</string>
     <string name="deleteAccount">ගිණුම මකන්න</string>
@@ -108,15 +107,14 @@
     <string name="auth_instance">සත්‍යතාව තහවුරු කිරීමේ සේවාදායකය</string>
     <string name="auth_instances">සත්‍යතාව තහවුරු කිරීමට සේවාදායකයක් තෝරන්න</string>
     <string name="fullscreen_orientation">පූර්ණ තිර නැඹුරුව</string>
-    <string name="landscape">භූ දර්ශනය</string>
+    <string name="landscape">තිරස්</string>
     <string name="turnInternetOn">කරුණාකර අන්තර්ජාලයට සම්බන්ධ වීමට Wi-Fi හෝ ජංගම දත්ත ක්‍රියාත්මක කරන්න.</string>
     <string name="open">විවෘත කරන්න…</string>
     <string name="chapters">පරිච්ඡේද</string>
     <string name="require_restart">යෙදුම නැවත පටන් ගැනීම අවශ්‍යයි</string>
     <string name="never">කවදාවත් නැහැ</string>
     <string name="autoRotatePlayer">ස්වයං-පූර්ණ තිරය</string>
-    <string name="pure_theme">තනි පෙනුම</string>
-    <string name="pure_theme_summary">තනි සුදු/කළු පෙනුම</string>
+    <string name="pure_theme">තද කළු (OLED)</string>
     <string name="data_saver_mode">දත්ත සුරැකීමේ ප්‍රකාරය</string>
     <string name="data_saver_mode_summary">සිඟිති රූ සහ අනෙකුත් පින්තූර මඟ හරින්න</string>
     <string name="watch_history_summary">නැරඹූ වීඩියෝ දේශීයව මතක තබා ගන්න</string>
@@ -196,7 +194,7 @@
     <string name="nothing_selected">කිසිවක් තෝරා නැත!</string>
     <string name="import_playlists">වාදන ලැයිස්තු ආනයනය කරන්න</string>
     <string name="playlistUrl">වාදන ලැයිස්තු URL</string>
-    <string name="audio_only_mode_summary">LibreTube සංගීත වාදකයක් බවට පත් කරන්න</string>
+    <string name="audio_only_mode_summary">Watube සංගීත වාදකයක් බවට පත් කරන්න</string>
     <string name="shuffle">කලවම් කරන්න</string>
     <string name="add_to_bookmarks">පොත් සලකුණු වලට එකතු කරන්න</string>
     <string name="rewind">ආපස්සට යන්න</string>
@@ -274,7 +272,6 @@
     <string name="local_playlists">දේශීය වාදන ලැයිස්තු</string>
     <string name="no_comments_available">මෙම වීඩියෝවට අදහස් නොමැත.</string>
     <string name="comments_disabled">උඩුගත කරන්නා විසින් අදහස් අබල කර ඇත.</string>
-    <string name="double_tap_seek">අන්වේෂණයට දෙවරක් තට්ටු කරන්න</string>
     <string name="double_tap_seek_summary">වාදකයේ ස්ථානය රිවයින්ඩ් කිරීමට හෝ ඉදිරියට යාමට වමේ හෝ දකුණේ දෙවරක් තට්ටු කරන්න</string>
     <string name="export_playlists">වාදන ලැයිස්තු අපනයනය කරන්න</string>
     <string name="backup_restore_summary">දායකත්වයන්, වාදන ලැයිස්තු,… ආනයනය සහ අපනයනය කරන්න</string>

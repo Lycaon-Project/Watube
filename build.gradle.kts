@@ -31,6 +31,33 @@ plugins {
     // it is applied directly in :app, its only user.
 }
 
+// Tools the build runs beside the plugins (KSP processors, Android lint, benchmark), never shipped
+// in the app: same rule as the constraints above. The app's own classpaths are left alone.
+val fixedBuildTools = mapOf(
+    "org.bouncycastle:bcprov-jdk18on" to "1.87", // CVE-2026-5588, CVE-2026-8763, CVE-2026-13506
+    "org.bouncycastle:bcpkix-jdk18on" to "1.87",
+    "org.bouncycastle:bcutil-jdk18on" to "1.87",
+    "com.google.guava:guava" to "33.8.0-jre", // CVE-2026-102554
+    "org.apache.commons:commons-lang3" to "3.22.0", // CVE-2025-48924
+    "org.apache.httpcomponents:httpclient" to "4.5.14", // CVE-2020-13956
+    "com.squareup.wire:wire-runtime" to "6.4.5", // CVE-2026-63126
+    "com.squareup.wire:wire-runtime-jvm" to "6.4.5"
+)
+
+subprojects {
+    val isTestModule = name == "baselineprofile"
+    configurations.configureEach {
+        val isBuildTool = name.contains("ksp") || name.startsWith("androidLint") ||
+            name.startsWith("_internal")
+        if (!isBuildTool && !isTestModule) return@configureEach
+        resolutionStrategy.eachDependency {
+            // Guava has a second flavour, for what runs on a device: never swapped for this one
+            if (requested.version?.endsWith("-android") == true) return@eachDependency
+            fixedBuildTools["${requested.group}:${requested.name}"]?.let { useVersion(it) }
+        }
+    }
+}
+
 tasks.register<Delete>("clean") {
     description = "Deletes the build directory of the root project"
     group = "build"

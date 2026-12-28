@@ -36,6 +36,7 @@ import com.watube.yard.parcelable.PlayerData
 import com.watube.yard.ui.adapters.RailChannel
 import com.watube.yard.ui.adapters.SubscriptionRailAdapter
 import com.watube.yard.ui.adapters.VideoCardsAdapter
+import com.watube.yard.ui.base.BottomBarOverlay
 import com.watube.yard.ui.base.DynamicLayoutManagerFragment
 import com.watube.yard.ui.base.RunsUnderTopBar
 import com.watube.yard.ui.base.UnderTopBar
@@ -333,7 +334,7 @@ class SubscriptionsFragment :
     private fun fitUnderTopBar() {
         UnderTopBar.fitCollapsing(binding.subscriptionsCollapsingTb, topBar, foldedRoom())
         UnderTopBar.fitRefresh(binding.subRefresh, topBar)
-        binding.subProgress.translationY = topBar / 2f
+        BottomBarOverlay.centerBelow(binding.subProgress, topBar)
         binding.emptyFeed.translationY = topBar / 2f
     }
 

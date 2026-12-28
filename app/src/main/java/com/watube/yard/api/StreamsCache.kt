@@ -45,6 +45,12 @@ object StreamsCache {
     suspend fun forDownload(videoId: String): Streams = get(videoId)
         ?: MediaServiceRepository.instance.getStreamsForDownload(videoId).also { put(videoId, it) }
 
+    /** Forgets [videoId]: the server stopped serving the session its URLs belong to. */
+    @Synchronized
+    fun remove(videoId: String) {
+        entries.remove(videoId)
+    }
+
     @Synchronized
     internal fun clear() = entries.clear()
 }

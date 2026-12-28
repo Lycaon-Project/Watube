@@ -135,7 +135,7 @@
     <string name="instance_frontend_url">Linkki instanssin käyttöliittymään (vapaavalintainen)</string>
     <string name="quality">Laatu</string>
     <string name="behavior">Käytös</string>
-    <string name="seek_increment">Etsi lisäystä</string>
+    <string name="seek_increment">Kelausaskel</string>
     <string name="pauseOnScreenOff_summary">Pysäytä toisto, kun näyttö on pois päältä</string>
     <string name="pauseOnScreenOff">Automaattinen tauko</string>
     <string name="clonePlaylist">Kloonaa soittolista</string>
@@ -199,7 +199,7 @@
     <string name="notification_time_summary">Aikaväli, jolloin ilmoitukset voidaan näyttää</string>
     <string name="layout">Asettelu</string>
     <string name="username_email">Sähköpostiosoitteen käyttö käyttäjänimenä ei ole suositeltua. Jatketaanko silti?</string>
-    <string name="audio_only_mode_summary">Muuta LibreTube musiikkisoittimeksi</string>
+    <string name="audio_only_mode_summary">Muuta Watube musiikkisoittimeksi</string>
     <string name="sleep_timer">Uniajastin</string>
     <string name="stats_for_nerds">Tilastot nörteille</string>
     <string name="captions_size">Tekstitysten koko</string>
@@ -222,8 +222,8 @@
     <string name="never">Ei koskaan</string>
     <string name="autoRotatePlayer">Auto-koko näyttö</string>
     <string name="autoRotatePlayer_summary">Koko näytön toisto, kun laite käännetään</string>
-    <string name="pure_theme">Puhdas teema</string>
-    <string name="pure_theme_summary">Pelkkä valko/musta teema</string>
+    <string name="pure_theme">Syvän musta (OLED)</string>
+    <string name="pure_theme_summary">Säästää akkua OLED-näytöillä</string>
     <string name="data_saver_mode">Tiedonsäästötila</string>
     <string name="data_saver_mode_summary">Sivuuta pikkukuvat ja muut kuvat</string>
     <string name="watch_history_summary">Pidä kirjaa katsotuista videoista paikallisesti</string>
@@ -283,7 +283,7 @@
     <string name="add_to_bookmarks">Lisää kirjanmerkkeihin</string>
     <string name="remove_bookmark">Poista kirjanmerkki</string>
     <string name="rewind">Kelaa taaksepäin</string>
-    <string name="alternative_pip_controls_summary">Näytä vain ääni ja ohita kontrollit kuva kuvassa eteenpäin- ja taaksepäin kelauksen sijaan</string>
+    <string name="alternative_pip_controls_summary">Näytä kuva kuvassa -tilassa vain ääni- ja ohituspainikkeet kelauspainikkeiden sijaan</string>
     <string name="audio_only_mode">Vain ääni -tila</string>
     <string name="skip_silence">Ohita hiljaisuus</string>
     <string name="help">Apu</string>
@@ -404,7 +404,7 @@
     <string name="home_tab_content">Koti-välilehden sisältö</string>
     <string name="mark_as_unwatched">Merkitse katsomattomaksi</string>
     <string name="change_playlist_description">Muuta soittolistan kuvausta</string>
-    <string name="show_search_suggestions">Näytä hakuehdotukset</string>
+    <string name="show_search_suggestions">Näytä hakuehdotukset (verkossa)</string>
     <string name="sb_custom_colors">Mukautetut osion värit</string>
     <string name="unknown_audio_language">Tuntematon äänen kieli</string>
     <string name="original_or_main_audio_track">alkuperäinen tai pääasiallinen</string>
@@ -475,14 +475,14 @@
     <string name="playback_pitch_semitone_error_input">Arvon tulee olla välillä -%1$.1f (pienin) ja %1$.1f (suurin)</string>
     <string name="rich_caption_rendering_summary">Renderöi web-kaappaukset upeammaksi kokemukseksi</string>
     <string name="local_stream_extraction_summary">Nouda suoraan videon toiston tiedot YouTubesta ilman, että käytetään Piped-sovellusta.</string>
-    <string name="show_updates_summary">Tarkista päivitykset automaattisesti joka kerta, kun sovellus käynnistetään.</string>
+    <string name="show_updates_summary">Etsii uutta versiota sovelluksen käynnistyessä valitulla aikavälillä.</string>
     <string name="dialog_play_offline_body">Haluaisitko toistaa videon tallennuskansiosta?</string>
     <string name="local_feed_extraction_summary">Noudetaan syöte suoraan YouTubesta. Tämä voi olla merkittävästi hitaampaa.</string>
     <string name="dearrow_summary">Näytä enemmän tarkempia sekä vähemmän sensaatiomaisia otsikoita ja pienoiskuvakkeita. Tämä pidentää latausaikoja</string>
     <string name="enqueue_playlist_description">Näytä ilmoitus, kun lisätään videoita soittolistaan jonoon ladattavaksi.</string>
     <string name="download_playlist_note">Valitse korkein äänen/videon laatu tallennuksille. Tekstitykset tallennetaan vain jos mahdollista.</string>
     <string name="import_temp_playlist_summary">Haluatko luoda uuden soittolistan nimellä \'%1$s\'? Soittolista sisältää %2$d videota.</string>
-    <string name="external_download_provider_summary">Syötä videotallennussovelluksen paketin nimi. Jätä tyhjäksi käyttääksesi LibreTuben sisäänrakennettua tallentajaa.</string>
+    <string name="external_download_provider_summary">Syötä videotallennussovelluksen paketin nimi. Jätä tyhjäksi käyttääksesi Watuben sisäänrakennettua tallentajaa.</string>
     <string name="category_highlight_summary">Voi olla mainostettu otsikko, pienoiskuvake tai kaikkein mielenkiintoisin osa videosta. Voit ohittaa sen napauttamalla sitä kappaleosiossa</string>
     <string name="category_hook_summary">Narratiivisia koukkuja varten, jotka kaappaavat katsojan huomion (usein aivan videon alussa) kiusoittelemalla tai kuvailemalla tapahtumia, jotka tapahtuvat myöhemmin samalla videolla tai sarjan myöhemmissa jaksoissa</string>
     <string name="music_artists">YT Music Artistit</string>

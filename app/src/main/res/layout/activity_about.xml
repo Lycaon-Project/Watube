@@ -213,17 +213,6 @@
                     android:background="?attr/colorOutlineVariant" />
 
                 <include
-                    android:id="@+id/row_features"
-                    layout="@layout/settings_category_row"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="?attr/colorOutlineVariant" />
-
-                <include
                     android:id="@+id/row_license"
                     layout="@layout/settings_category_row"
                     android:layout_width="match_parent"

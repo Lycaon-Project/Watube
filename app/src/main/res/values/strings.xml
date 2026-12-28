@@ -31,7 +31,7 @@
     <string name="import_from_yt">Import subscriptions</string>
     <string name="import_from_yt_summary">From YouTube or NewPipe</string>
     <string name="app_theme">Theme</string>
-    <string name="server_error">There seem to be a problem with the selected server. Try another instance.</string>
+    <string name="server_error">There seems to be a problem with the selected server. Try another instance.</string>
     <string name="unknown_error">Network error.</string>
     <string name="error">Something went wrong.</string>
     <string name="error_age_restricted">This video is age-restricted.</string>
@@ -42,12 +42,12 @@
     <string name="error_unavailable">This video is not available.</string>
     <string name="error_not_started">This video has not started yet: it can be watched once it airs.</string>
     <string name="error_youtube_limited">YouTube is limiting anonymous access. Try again in a few minutes.</string>
-    <string name="error_youtube_unreadable">The answer of YouTube could not be read. Try again later.</string>
+    <string name="error_youtube_unreadable">YouTube’s answer could not be read. Try again later.</string>
     <string name="error_server_answer">The server could not answer. Try again later.</string>
     <string name="error_playback_stream">The video stream could not be played.</string>
     <string name="error_playback_decoder">This device cannot decode this video.</string>
     <string name="error_playback_audio">The sound could not be played on this device.</string>
-    <string name="error_language_settings">The language settings of the system could not be opened.</string>
+    <string name="error_language_settings">The system’s language settings could not be opened.</string>
     <string name="empty">You have to enter a username and password.</string>
     <string name="notgmail">This is for a Piped account</string>
     <string name="defres">Video resolution</string>
@@ -107,14 +107,14 @@
     <string name="category_segments">Segments</string>
     <string name="category_sponsor">Sponsor</string>
     <string name="category_sponsor_summary">Paid promotion and paid referrals. Not self-promotion.</string>
-    <string name="category_selfpromo">Unpaid/Self Promotion</string>
-    <string name="category_selfpromo_summary">Unpaid or self promotion: merchandise, donations, collaborations.</string>
+    <string name="category_selfpromo">Unpaid/Self-Promotion</string>
+    <string name="category_selfpromo_summary">Unpaid or self-promotion: merchandise, donations, collaborations.</string>
     <string name="category_interaction">Interaction reminder</string>
     <string name="category_interaction_summary">A short reminder to like, subscribe or follow during the video.</string>
     <string name="category_intro">Intermission/Intro Animation</string>
     <string name="category_intro_summary">An interval without content: pause, still frame, repeated animation.</string>
     <string name="category_outro">End cards and credits</string>
-    <string name="category_outro_summary">Info following the ending. Not for conclusions with info</string>
+    <string name="category_outro_summary">End cards and credits. Not for conclusions with information.</string>
     <string name="category_filler">Filler Tangent/Jokes</string>
     <string name="category_filler_summary">Side or joke scenes not needed to follow the video.</string>
     <string name="category_music_offtopic">Music: Non-Music Section</string>
@@ -140,7 +140,7 @@
     <string name="update_available">Update available</string>
     <string name="appearance">Appearance</string>
     <string name="downloads">Downloads</string>
-    <string name="update_summary">Check for update</string>
+    <string name="update_summary">Check for updates</string>
     <string name="app_uptodate">Running the latest version.</string>
     <string name="no_release_available">No release published yet.</string>
     <string name="playback_speed">Playback speed</string>
@@ -162,7 +162,7 @@
     <string name="customInstance_summary">Add…</string>
     <string name="instance_name">Instance name</string>
     <string name="instance_api_url">URL to instance API</string>
-    <string name="addInstance">Add Instance</string>
+    <string name="addInstance">Add instance</string>
     <string name="empty_instance">Fill in the name and the API URL.</string>
     <string name="invalid_url">Please enter a URL that works</string>
     <string name="show_updates">Check updates automatically</string>
@@ -175,9 +175,9 @@
     <string name="update_interval_3_months">Every 3 months</string>
     <string name="update_interval_6_months">Every 6 months</string>
     <string name="related_streams">Related content</string>
-    <string name="related_streams_summary">Show similar streams alongside what you watch</string>
+    <string name="related_streams_summary">Show similar videos alongside what you watch</string>
     <string name="buffering_goal">Preloading</string>
-    <string name="buffering_goal_summary">Max. amount of seconds of video to buffer</string>
+    <string name="buffering_goal_summary">Maximum number of seconds of video to preload</string>
     <string name="no_audio">No audio</string>
     <string name="no_video">No video</string>
     <string name="no_subtitle">No subtitle</string>
@@ -238,7 +238,7 @@
     <string name="reset_watch_positions">Reset</string>
     <string name="system_caption_style">System caption style</string>
     <string name="rich_caption_rendering">Rich caption rendering</string>
-    <string name="rich_caption_rendering_summary">Render web captions for a more rich and customized experience</string>
+    <string name="rich_caption_rendering_summary">Render web captions for a richer and more customized experience</string>
     <string name="captions">Captions</string>
     <string name="none">None</string>
     <string name="caption_settings">Captions</string>
@@ -247,9 +247,9 @@
     <string name="best_quality">Best</string>
     <string name="default_subtitle_language">Subtitle language</string>
     <string name="notifications">Notifications</string>
-    <string name="notify_new_streams">Show notifications for new streams</string>
-    <string name="notify_new_streams_summary">Display notifications for new streams from creators you follow</string>
-    <string name="checking_frequency">Checking every …</string>
+    <string name="notify_new_streams">Show notifications for new videos</string>
+    <string name="notify_new_streams_summary">Display notifications for new videos from creators you follow</string>
+    <string name="checking_frequency">Check frequency</string>
     <string name="checking_frequency_15_minutes">15 minutes</string>
     <string name="checking_frequency_30_minutes">30 minutes</string>
     <string name="checking_frequency_60_minutes">60 minutes</string>
@@ -295,18 +295,16 @@
     <string name="player_resize_mode">Resize mode</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
     <string name="open_copied">Open</string>
-    <string name="device_info">Device Info</string>
+    <string name="device_info">Device info</string>
     <string name="open_source_licenses">Open-source licenses</string>
     <string name="open_source_licenses_message">Watube is released under the GPL-3.0 license. This app also bundles the following open-source libraries. Tap an entry to read its license.</string>
-    <string name="watube_features">Watube features</string>
-    <string name="watube_features_message">These features are specific to Watube and are not part of the upstream code base:\n\n• Privacy hub: a single screen that groups every anti-fingerprinting switch\n• Hardening enabled by default (privacy is opt-out, not opt-in)\n• Automatic rotation of the SponsorBlock id (12h / 24h / manual)\n• Neutral region: trending is requested for the United Kingdom, the same country for every user\n• One generic User-Agent for every request: API, thumbnails, downloads and third party services\n• No SIM or carrier based country leak\n• WebView hardening: no DOM cache, no third party cookies\n• One tap reset of identifiers (SponsorBlock id, WebView data)\n• Release builds only trust system certificates, user installed CAs are debug only\n• Local Return YouTube Dislike counter</string>
     <string name="delete">Delete from downloads</string>
     <string name="delete_all">All downloads will be deleted!</string>
     <string name="renamePlaylist">Rename playlist</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">Mobile data</string>
     <string name="new_videos_badge">Indicator for new videos</string>
-    <string name="new_videos_badge_summary">Show a badge with the amount of new videos if there are some</string>
+    <string name="new_videos_badge_summary">Show a badge with the number of new videos, if any</string>
     <string name="skip_segment">Skip segment</string>
     <string name="skip_segment_short">Skip</string>
     <string name="local_subscriptions">Local subscriptions</string>
@@ -316,13 +314,13 @@
     <string name="navigation_bar">Navigation bar</string>
     <string name="change_region">Trending seems to be unavailable for the current region. Please select another in the settings.</string>
     <string name="change_instance">Change instance</string>
-    <string name="suggest_change_instance">Loading is taking more than usual. Consider changing instance</string>
+    <string name="suggest_change_instance">Loading is taking longer than usual. Consider changing instance.</string>
     <string name="playback_pitch">Pitch</string>
     <string name="playback_pitch_semitone_error_input">Value must be between -%1$.1f (minimum) and %1$.1f (maximum)</string>
     <string name="time_code">Time code (seconds)</string>
     <string name="added_to_playlist">Added to playlist %1$s</string>
     <string name="queue">Queue</string>
-    <string name="sb_custom_colors_summary">Toggles custom color segments for SponsorBlock segments</string>
+    <string name="sb_custom_colors_summary">Use custom colors for SponsorBlock segments</string>
     <string name="sb_custom_colors">Custom segment colors</string>
     <string name="invalid_color">Invalid color value entered!</string>
     <string name="livestreams">Livestreams</string>
@@ -335,9 +333,9 @@
     <string name="start_time">Start time</string>
     <string name="end_time">End time</string>
     <string name="notification_time">Restrict notification time</string>
-    <string name="notification_time_summary">Limit the time span in which stream notifications are shown</string>
+    <string name="notification_time_summary">Limit the time span in which new video notifications are shown</string>
     <string name="layout">Layout</string>
-    <string name="audio_track">Audio channel</string>
+    <string name="audio_track">Audio track</string>
     <string name="translation">Translation</string>
     <string name="unsupported_file_format">Unsupported file format: %1$s</string>
     <string name="auto_quality">Auto</string>
@@ -400,7 +398,7 @@
     <string name="persistent_search_bar">Persistent search bar</string>
     <string name="persistent_search_bar_summary">Keeps the search bar and the filters at the top of the home screen while scrolling</string>
     <string name="alternative_pip_controls">Alternative PiP controls</string>
-    <string name="alternative_pip_controls_summary">Show audio only and skip controls in PiP instead of forward and rewind</string>
+    <string name="alternative_pip_controls_summary">Show audio-only and skip buttons in the small window instead of forward and rewind</string>
     <string name="audio_only_mode">Audio only mode</string>
     <string name="audio_only_mode_summary">Turn Watube into a music player</string>
     <string name="sleep_timer">Rest mode timer</string>
@@ -419,7 +417,7 @@
     <string name="help_q_sponsorblock">What is SponsorBlock?</string>
     <string name="help_a_sponsorblock">SponsorBlock automatically skips sponsored segments, intros and other interruptions, using a community database. You can configure it in Settings.</string>
     <string name="help_q_privacy">How does Watube protect my privacy?</string>
-    <string name="help_a_privacy">Watube sends no personal identifiers, rotates anonymous identifiers, can request a neutral region, and hardens its embedded WebView. See Settings → Privacy.</string>
+    <string name="help_a_privacy">Watube sends no personal identifiers, renews its anonymous ones, can request a neutral region, and runs no web page or script. See Settings → Privacy.</string>
     <string name="help_q_backup">Can I back up my data?</string>
     <string name="help_a_backup">Yes. Settings → Data &amp; maintenance → Backup lets you export and restore your subscriptions, playlists and history.</string>
     <string name="help_tip_search_title">Search</string>
@@ -454,7 +452,7 @@
     <string name="go_to_video">Go to video</string>
     <string name="duration">Duration</string>
     <string name="duration_reversed">Duration (reversed)</string>
-    <string name="shorts_notifications">Notifications for shorts</string>
+    <string name="shorts_notifications">Notifications for Shorts</string>
     <string name="creation_date">Creation date</string>
     <string name="creation_date_reversed">Creation date (reversed)</string>
     <string name="alphabetic">Alphabetic</string>
@@ -531,7 +529,7 @@
     <string name="segment_type">Segment type</string>
     <string name="sb_invalid_segment">Invalid segment start or end</string>
     <string name="contribute_to_sponsorblock">Contribute to SponsorBlock</string>
-    <string name="sponsorblock_user_id">SponsorBlock UserID</string>
+    <string name="sponsorblock_user_id">SponsorBlock user ID</string>
     <string name="successfully_removed_from_playlist">Successfully removed \"%1$s\" from the playlist.</string>
     <string name="no_segments_found">There are no segments for this video yet.</string>
     <string name="start_sleep_timer">Start rest mode timer</string>
@@ -554,10 +552,10 @@
     <string name="change">Change</string>
     <string name="gestures">Gestures</string>
     <string name="external_download_provider">External download provider</string>
-    <string name="external_download_provider_summary">Enter the package name of the app you want to use for downloading videos. Leave blank to use Watube\'s inbuilt downloader.</string>
+    <string name="external_download_provider_summary">Enter the package name of the app you want to use for downloading videos. Leave blank to use Watube’s built-in downloader.</string>
     <string name="local_stream_extraction">Local stream extraction</string>
     <string name="local_stream_extraction_summary">Videos straight from YouTube instead of through the instance: faster, but YouTube sees your IP address.</string>
-    <string name="local_ryd">Local Return Youtube Dislike extractor</string>
+    <string name="local_ryd">Local Return YouTube Dislike extractor</string>
     <string name="local_ryd_summary">Directly fetch dislike information from https://returnyoutubedislikeapi.com</string>
     <string name="dialog_play_offline_title">A local version of this video is available.</string>
     <string name="dialog_play_offline_body">Would you like to play the video from the download folder?</string>
@@ -579,20 +577,20 @@
     <string name="showing_results_for">Showing results for:</string>
     <string name="long_press_fast_forward">Fast forward on long press</string>
     <string name="long_press_fast_forward_summary">Play video with double speed while tapping and holding the screen.</string>
-    <string name="resume_all">Resume Downloads</string>
+    <string name="resume_all">Resume downloads</string>
 
     <!-- Notification channel strings -->
     <string name="download_channel_name">Download Service</string>
     <string name="download_channel_description">Shows a notification when downloading media.</string>
     <string name="push_channel_name">Notification Worker</string>
-    <string name="push_channel_description">Shows a notification when new streams are available.</string>
+    <string name="push_channel_description">Shows a notification when new videos are available.</string>
     <string name="unlimited_search_history">Unlimited search history</string>
     <string name="chapters_videoHighlight">Video Highlight</string>
     <string name="player_channel_name">Player Service</string>
     <string name="player_channel_description">Shows a notification when playing</string>
     <plurals name="channel_new_streams">
-        <item quantity="one">%d new stream</item>
-        <item quantity="other">%d new streams</item>
+        <item quantity="one">%d new video</item>
+        <item quantity="other">%d new videos</item>
     </plurals>
     <!--Tooltips -->
     <string name="tooltip_repeat">Repeat</string>
@@ -639,10 +637,10 @@
     <!-- Privacy settings -->
     <string name="privacy">Privacy</string>
     <string name="privacy_hardening">Privacy hardening</string>
-    <string name="privacy_hardening_summary">Blocks SIM, network and device fingerprinting: no telephony data, hardened WebView.</string>
+    <string name="privacy_hardening_summary">Blocks SIM, network and device fingerprinting: no telephony data, one generic identity for every request.</string>
     <string name="privacy_rotation_frequency">Rotation frequency</string>
     <string name="private_dns">Encrypted DNS</string>
-    <string name="private_dns_summary">Site names go encrypted to the resolver. If it does not answer, nothing goes in clear.</string>
+    <string name="private_dns_summary">Site names are sent encrypted to the resolver. If it does not answer, nothing is sent unencrypted.</string>
     <string name="private_dns_resolver">DNS resolver</string>
     <string name="private_dns_quad9">Quad9 · Switzerland, no logs</string>
     <string name="private_dns_mullvad">Mullvad · Sweden, no logs, no filtering</string>
@@ -664,9 +662,9 @@
     <string name="privacy_category_screen">Screen and lock</string>
     <string name="sb_colors_category">Segment colors</string>
     <string name="privacy_category_data">Browsing data</string>
-    <string name="reset_identifiers">Reset identifiers and WebView data</string>
-    <string name="reset_identifiers_summary">Clears the SponsorBlock ID, WebView cookies and storage, the HTTP cache.</string>
-    <string name="reset_identifiers_dialog_message">This resets your SponsorBlock submission ID, clears the WebView cookies and storage and the HTTP cache, and closes the open connections.</string>
+    <string name="reset_identifiers">Reset identifiers</string>
+    <string name="reset_identifiers_summary">Clears the SponsorBlock ID and the HTTP cache.</string>
+    <string name="reset_identifiers_dialog_message">This resets your SponsorBlock submission ID, clears the HTTP cache and closes the open connections.</string>
     <string name="sponsorblock_id_rotated">SponsorBlock ID reset</string>
     <string name="dialog_reset">Reset</string>
 
@@ -726,7 +724,7 @@
     <string name="player_chapter_chip">Ch. %1$d/%2$d</string>
     <string name="player_speed_chip" translatable="false">%1$s×</string>
     <string name="player_quality_chip" translatable="false">%1$dp</string>
-    <string name="about_code_source">Code source</string>
+    <string name="about_code_source">Source code</string>
     <string name="about_privacy">Privacy policy</string>
     <string name="about_report_issue">Report an issue</string>
     <string name="about_mission">Why Watube</string>
@@ -932,6 +930,7 @@
     <string name="external_link_secure">Encrypted connection (https)</string>
     <string name="external_link_unencrypted">Unencrypted link (http): what you send and receive there can be read on the network</string>
     <string name="external_link_lookalike">This name uses letters of other alphabets and may imitate a known site. It reads: %1$s</string>
+    <string name="external_link_unsafe">Dangerous site: reported for fake downloads, scams or malware</string>
     <string name="external_link_open">Open</string>
     <string name="external_link_copy">Copy link</string>
     <plurals name="external_link_trackers">

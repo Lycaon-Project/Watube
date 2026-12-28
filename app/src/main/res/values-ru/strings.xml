@@ -40,7 +40,7 @@
     <string name="addToPlaylist">Добавить в плейлист</string>
     <string name="success">Выполнено.</string>
     <string name="fail">Не удалось :(</string>
-    <string name="about">О LibreTube</string>
+    <string name="about">О Watube</string>
     <string name="subscriptions">Подписки</string>
     <string name="library">Библиотека</string>
     <string name="videos">Видео</string>
@@ -158,14 +158,14 @@
     <string name="require_restart_message">Перезапустите приложение для применения изменений.</string>
     <string name="never">Никогда</string>
     <string name="autoRotatePlayer">Авто-полноэкранный</string>
-    <string name="pure_theme">Чисто черная тема</string>
-    <string name="pure_theme_summary">Чисто белая/черная тема</string>
+    <string name="pure_theme">Глубокий чёрный (OLED)</string>
+    <string name="pure_theme_summary">Экономит заряд батареи на экранах OLED</string>
     <string name="data_saver_mode">Режим экономии трафика</string>
     <string name="search_history_summary">Запоминать историю поисков</string>
     <string name="watch_positions_title">Сохранённые позиции просмотра</string>
     <string name="system_caption_style">Системный стиль субтитров</string>
     <string name="none">Отсутствует</string>
-    <string name="autoRotatePlayer_summary">Полноэкранное воспроизведение при включении устройства</string>
+    <string name="autoRotatePlayer_summary">Полноэкранное воспроизведение при повороте устройства</string>
     <string name="always">Всегда</string>
     <string name="data_saver_mode_summary">Пропускать скачивание миниатюр и других изображений</string>
     <string name="reset_watch_positions">Сбросить позиции</string>
@@ -226,7 +226,7 @@
     <string name="play_next">Воспроизвести следующее</string>
     <string name="navigation_bar">Панель навигации</string>
     <string name="change_region">Похоже, что тренды не доступны в текущем регионе. Выберите другой регион в настройках.</string>
-    <string name="playback_pitch">Скорость</string>
+    <string name="playback_pitch">Высота тона</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
     <string name="time_code">Временной код (секунды)</string>
     <string name="queue">Очередь</string>
@@ -279,7 +279,7 @@
     <string name="rewind">Отмотать назад</string>
     <string name="forward">Отмотать вперед</string>
     <string name="alternative_pip_controls">Альтернативное управление КвК</string>
-    <string name="alternative_pip_controls_summary">Показывать только аудио и пропускать элементы управления в режиме PiP вместо перемотки вперед и назад</string>
+    <string name="alternative_pip_controls_summary">Показывать в PiP кнопки «только аудио» и перехода вместо перемотки вперёд и назад</string>
     <string name="pause">Пауза</string>
     <string name="add_to_bookmarks">Добавить в закладки</string>
     <string name="remove_bookmark">Удалить закладку</string>
@@ -290,7 +290,7 @@
     <string name="unknown">Неизвестно</string>
     <string name="resume">Продолжить</string>
     <string name="audio_only_mode">Режим только аудио</string>
-    <string name="audio_only_mode_summary">Превратите LibreTube в музыкальный проигрыватель</string>
+    <string name="audio_only_mode_summary">Превратите Watube в музыкальный проигрыватель</string>
     <string name="sleep_timer">Таймер сна</string>
     <string name="skip_silence">Пропускать тишину</string>
     <string name="help">Справка</string>
@@ -337,7 +337,7 @@
     <string name="change_playlist_description">Изменить описание плейлиста</string>
     <string name="playlist_description">Описание плейлиста</string>
     <string name="emptyPlaylistDescription">Описание плейлиста не может быть пустым</string>
-    <string name="show_search_suggestions">Подсказки при поиске</string>
+    <string name="show_search_suggestions">Подсказки при поиске (онлайн)</string>
     <string name="off">Отключено</string>
     <string name="manual">Вручную</string>
     <string name="automatic">Автоматически</string>
@@ -440,10 +440,10 @@
     <string name="import_temp_playlist_summary">Хотите создать новый плейлист «%1$s»? В этом плейлисте будет %2$d видео.</string>
     <string name="contribute_to_dearrow">Внести улучшение в DeArrow</string>
     <string name="title">Название</string>
-    <string name="thumbnail_time">Показывать время на миниатюре</string>
+    <string name="thumbnail_time">Момент миниатюры</string>
     <string name="best_quality">Наилучшее</string>
     <string name="external_download_provider">Внешний скачиватель</string>
-    <string name="external_download_provider_summary">Название пакета приложения, которое будет использоваться для скачивания видео. Оставьте пустым, чтобы скачивать через LibreTube.</string>
+    <string name="external_download_provider_summary">Название пакета приложения, которое будет использоваться для скачивания видео. Оставьте пустым, чтобы скачивать через Watube.</string>
     <string name="screenshot">Сохранить кадр</string>
     <string name="pip">КвК</string>
     <string name="local_stream_extraction">Локальное извлечение потока</string>
@@ -507,7 +507,7 @@
     </plurals>
     <string name="sort_channel">Название канала</string>
     <string name="sort_size">Размер</string>
-    <string name="show_updates_summary">Автоматически проверять наличие обновлений при каждом запуске приложения.</string>
+    <string name="show_updates_summary">Искать новую версию при запуске приложения с выбранной частотой.</string>
     <string name="ungrouped_channels">Без группы</string>
     <string name="ungrouped_channels_with_count">Без группы (%1$d)</string>
     <string name="long_press_fast_forward">Ускорение при долгом нажатии</string>

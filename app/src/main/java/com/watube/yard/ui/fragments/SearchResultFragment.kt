@@ -23,6 +23,7 @@ import com.watube.yard.databinding.FragmentSearchResultBinding
 import com.watube.yard.extensions.ceilHalf
 import com.watube.yard.ui.activities.MainActivity
 import com.watube.yard.ui.adapters.SearchResultsAdapter
+import com.watube.yard.ui.base.BottomBarOverlay
 import com.watube.yard.ui.base.DynamicLayoutManagerFragment
 import com.watube.yard.ui.base.RunsUnderTopBar
 import com.watube.yard.ui.extensions.setOnBackPressed
@@ -199,7 +200,7 @@ class SearchResultFragment :
 
     private fun fitUnderTopBar() {
         if (binding.searchHeader.paddingTop != topBar) binding.searchHeader.updatePadding(top = topBar)
-        binding.progress.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = topBar }
+        BottomBarOverlay.centerBelow(binding.progress, topBar)
     }
 
     /** Gives the results, and the empty state, the room the header takes over them. */

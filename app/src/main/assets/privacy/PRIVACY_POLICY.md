@@ -32,7 +32,7 @@ All of these calls are controlled from the app settings (SponsorBlock and DeArro
 * Nothing is sent to a cloud backup service. When you move to a new phone with Android's direct transfer, only your settings can follow, and you may have to choose your Piped instance again. Your library (history, subscriptions, playlists), your downloads and your account session stay on the old phone, because they are locked with a key that never leaves it. To take your library with you, use "Backup and restore" in the settings **before** erasing the old phone, then restore the file on the new one. Downloads are not part of that file.
 * No diagnostic data is kept: release versions write nothing to the system log and record no crash report; crash traces only exist in development (debug) builds.
 * The "Block screenshots" option (Settings -> Privacy, disabled by default) hides every screen of the app from screenshots, screen recordings and the recent apps preview.
-* The only web page the app shows is a bundled one: network loads are blocked in it, and the WebView's Safe Browsing checks and usage metrics are turned off.
+* The app contains no web browser: no web page and no script runs inside it.
 * Network connections use TLS 1.2 or 1.3 only; plain http is refused, apart from self-hosted instances running on the device itself and the video served to your TV while casting (see above).
 
 ### Instance list source

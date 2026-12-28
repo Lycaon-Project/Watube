@@ -209,7 +209,7 @@
     <string name="replies">Respostes</string>
     <string name="take_a_break">Hora de fer un descans</string>
     <string name="clonePlaylist">Clona la llista de reproducció</string>
-    <string name="autoRotatePlayer_summary">Reproducció a pantalla completa quan el dispositiu s\'encén</string>
+    <string name="autoRotatePlayer_summary">Reproducció a pantalla completa quan es gira el dispositiu</string>
     <string name="resize_mode_zoom">Escala</string>
     <string name="music_artists">Artistes de YT Music</string>
     <string name="data_saver_mode_summary">Omet les miniatures i altres imatges</string>
@@ -281,7 +281,7 @@
     <string name="comments_disabled">Els comentaris han estat desactivats pel pujador.</string>
     <string name="visibility_unlisted">Sense llistar</string>
     <string name="local_playlists">Llistes de reproducció locals</string>
-    <string name="pure_theme_summary">Tema purament blanc/negre</string>
+    <string name="pure_theme_summary">Estalvia bateria en pantalles OLED</string>
     <string name="play_automatically_summary">Comença a reproduir el vídeo automàticament quan sigui seleccionat</string>
     <string name="duration">Durada</string>
     <string name="seek_increment">Increment del salt</string>
@@ -298,7 +298,7 @@
     <string name="play_latest_videos">Reprodueix els vídeos més recents</string>
     <string name="nothing_selected">No hi ha res seleccionat</string>
     <string name="playlistUrl">URL de la llista de reproducció</string>
-    <string name="audio_only_mode_summary">Converteix LibreTube en un reproductor de música</string>
+    <string name="audio_only_mode_summary">Converteix Watube en un reproductor de música</string>
     <string name="sleep_timer">Temporitzador</string>
     <string name="skip_silence">Salta el silenci</string>
     <string name="help">Ajuda</string>
@@ -323,7 +323,7 @@
     <string name="undo">Desfés</string>
     <string name="export_subscriptions_to">Exporta subscripcions a</string>
     <string name="export_playlists_to">Exporta llistes de reproducció a</string>
-    <string name="show_search_suggestions">Mostra suggeriments de cerca</string>
+    <string name="show_search_suggestions">Mostra suggeriments de cerca (en línia)</string>
     <string name="unknown_audio_language">Idioma d\'àudio desconegut</string>
     <string name="screen_orientation">Orientació de la pantalla</string>
     <string name="resolution_limited">limitat</string>
@@ -335,7 +335,7 @@
     <string name="playlist_description">Descripció de la llista de reproducció</string>
     <string name="comments_count">Comentaris (%1$s)</string>
     <string name="category_highlight_summary">Podria ser el títol anunciat, la miniatura o la part més interessant del vídeo. Podeu saltar-hi fent clic sobre ell a la secció de capítols</string>
-    <string name="pure_theme">Tema Pur</string>
+    <string name="pure_theme">Negre profund (OLED)</string>
     <string name="delete">Suprimeix de les descàrregues</string>
     <string name="new_videos_badge">Indicador pels vídeos nous</string>
     <string name="skip_segment">Salta el segment</string>
@@ -439,7 +439,7 @@
     <string name="title">Títol</string>
     <string name="screenshot">Captura de pantalla</string>
     <string name="external_download_provider">Proveïdor extern de descàrregues</string>
-    <string name="external_download_provider_summary">Introduïu el nom del paquet de l\'app que vulgueu fer servir per a descarregar vídeos. Deixeu-ho en blanc per a fer servir el descarregador integrat de LibreTube.</string>
+    <string name="external_download_provider_summary">Introduïu el nom del paquet de l\'app que vulgueu fer servir per a descarregar vídeos. Deixeu-ho en blanc per a fer servir el descarregador integrat de Watube.</string>
     <string name="category_exclusive_access">Accés exclusiu</string>
     <string name="createNewPlaylist">Crea nova llista de reproducció</string>
     <string name="upcoming">Pròximament</string>
@@ -447,7 +447,7 @@
     <string name="export_playlist">Exporta llista de reproducció</string>
     <string name="import_watch_history">Importa l\'historial de visualitzacions</string>
     <string name="never_show_again">No mostrar mai més això</string>
-    <string name="update_information">Actualitza la informació</string>
+    <string name="update_information">Informació de l’actualització</string>
     <string name="mode_of_operation">Mode de funcionament</string>
     <string name="import_format_list_of_urls">Llista d\'URL o IDs de vídeo</string>
     <string name="local_stream_extraction">Extracció de retransmissió en local</string>
@@ -472,7 +472,7 @@
     <string name="import_temp_playlist">Importar la llista de reproducció temporal?</string>
     <string name="crashlog">Registre d\'errors</string>
     <string name="local_feed_extraction">Extracció local del canal</string>
-    <string name="show_updates_summary">Comprova si hi ha actualitzacions automàticament cada vegada que s\'inicia l\'aplicació.</string>
+    <string name="show_updates_summary">Cerca una versió nova en iniciar l’aplicació, amb la freqüència triada.</string>
     <string name="checking_frequency_15_minutes">15 minuts</string>
     <string name="checking_frequency_30_minutes">30 minuts</string>
     <string name="checking_frequency_60_minutes">60 minuts</string>

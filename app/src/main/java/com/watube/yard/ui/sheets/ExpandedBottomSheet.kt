@@ -6,24 +6,20 @@ import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.annotation.LayoutRes
-import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.activityViewModels
 import com.google.android.material.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetBehavior.PEEK_HEIGHT_AUTO
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.watube.yard.ui.activities.AbstractPlayerHostActivity
-import com.watube.yard.ui.extensions.toggleSystemBars
-import com.watube.yard.ui.models.CommonPlayerViewModel
+import com.watube.yard.ui.extensions.keepFullscreenBars
 import com.watube.yard.ui.views.Efecto
 
 // region UI Components
 open class ExpandedBottomSheet(@LayoutRes layoutResId: Int) :
     BottomSheetDialogFragment(layoutResId) {
     private val bottomSheet: FrameLayout? get() = dialog?.findViewById(R.id.design_bottom_sheet)
-    private val playerViewModel: CommonPlayerViewModel by activityViewModels()
 
     /**
      * Whether the sheet always opens expanded, without a collapsed step. A sheet whose content
@@ -50,12 +46,8 @@ open class ExpandedBottomSheet(@LayoutRes layoutResId: Int) :
     }
 
     override fun onStart() {
-        // Over the fullscreen player the sheet is a window of its own: unless it hides the
-        // system bars as well, taking the focus brings them back, and every inset change
-        // (bars shown, then hidden again by the player controller) shifts the sheet.
-        if (playerViewModel.isFullscreen.value == true) {
-            dialog?.window?.toggleSystemBars(WindowInsetsCompat.Type.systemBars(), showBars = false)
-        }
+        // every inset change (bars shown or hidden while it opens) shifts the sheet
+        dialog?.window?.keepFullscreenBars(activity)
         super.onStart()
         takePlayerGlass()
     }

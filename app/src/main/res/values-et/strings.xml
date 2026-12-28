@@ -241,7 +241,7 @@
     <string name="no_audio">Helita</string>
     <string name="no_video">Videota</string>
     <string name="backup_restore">Varundus ja taastamine</string>
-    <string name="pure_theme_summary">Puhas must-valge teema</string>
+    <string name="pure_theme_summary">Säästab OLED-ekraanidel akut</string>
     <string name="least_views">Kõige vähem vaatamisi</string>
     <string name="translate">Tõlge</string>
     <string name="network_wifi">Vaid WiFi</string>
@@ -270,7 +270,7 @@
     <string name="network_metered">Andmemahupõhine ühendus</string>
     <string name="navigation_bar">Navigatsiooniriba</string>
     <string name="most_recent">Uusim</string>
-    <string name="pure_theme">Puhas teema</string>
+    <string name="pure_theme">Sügavmust (OLED)</string>
     <string name="system_caption_style">Nutiseadme süsteemne subtiitrite stiil</string>
     <string name="most_views">Kõige rohkem vaatamisi</string>
     <string name="least_recent">Vanim</string>
@@ -298,7 +298,7 @@
     <string name="rewind">Keri tagasi</string>
     <string name="forward">Keri edasi</string>
     <string name="alternative_pip_controls">Täiendavad võimalused pilt-pildis vaate halduseks</string>
-    <string name="audio_only_mode_summary">Muuda LibreTube muusikamängijaks</string>
+    <string name="audio_only_mode_summary">Muuda Watube muusikamängijaks</string>
     <string name="sleep_timer">Unetaimer</string>
     <string name="skip_silence">Jäta vaikus vahele</string>
     <string name="mark_as_watched">Märgi vaadatuks</string>
@@ -322,7 +322,7 @@
     <string name="all_caught_up">Kõik ongi nüüd tehtud</string>
     <string name="all_caught_up_summary">Sa oled näinud kõiki videoid</string>
     <string name="hide_watched_from_feed">Peida juba vaadatud videod</string>
-    <string name="alternative_pip_controls_summary">Edasi- ja tagasikerimise nuppude asemel näita pilt-pildis vaates vaid helivalikuid</string>
+    <string name="alternative_pip_controls_summary">Näita pilt-pildis vaates edasi- ja tagasikerimise asemel nuppe „ainult heli“ ja „jäta vahele“</string>
     <string name="audio_only_mode">Vaid audiovoo esitus</string>
     <string name="help">Abiteave</string>
     <string name="category">Kategooria</string>
@@ -377,7 +377,7 @@
     <string name="external_player">Väline meediamängija</string>
     <string name="export_playlists_to">Vali rakendus, mille jaoks ekspordid esitusloendid</string>
     <string name="home_tab_content">Avalehe sisu</string>
-    <string name="show_search_suggestions">Näita otsingusoovitusi</string>
+    <string name="show_search_suggestions">Näita otsingusoovitusi (võrgus)</string>
     <string name="original_or_main_audio_track">Algne</string>
     <string name="unknown_or_no_audio">teadmata või heliriba puudub</string>
     <string name="continue_watching">Jätka vaatamist</string>
@@ -440,7 +440,7 @@
     <string name="export_subscriptions_to">Vali rakendus, mille jaoks ekspordid tellimused</string>
     <string name="tooltip_play">Esita</string>
     <string name="external_download_provider">Väline allalaadimisrakendus</string>
-    <string name="external_download_provider_summary">Sisesta välise allalaadimisrakenduse paketi nimi, mida soovid kasutada. Kui eelistad LibreTube\'i oma allalaadimislahendust, siis jäta tühjaks.</string>
+    <string name="external_download_provider_summary">Sisesta välise allalaadimisrakenduse paketi nimi, mida soovid kasutada. Kui eelistad Watube\'i oma allalaadimislahendust, siis jäta tühjaks.</string>
     <string name="screenshot">Ekraanitõmmis</string>
     <string name="local_stream_extraction">Töötle meediavoogu kohalikus seadmes</string>
     <string name="local_stream_extraction_summary">Kasuta YouTube\'i meediavoo töötlemiseks kohalikku seadet, mitte Pipedi teenust.</string>
@@ -499,7 +499,7 @@
     </plurals>
     <string name="sort_channel">Kanali nimi</string>
     <string name="sort_size">Suurus</string>
-    <string name="show_updates_summary">Igal rakenduse käivitamisel kontrolli automaatselt uuenduste olemasolu.</string>
+    <string name="show_updates_summary">Otsib rakenduse käivitamisel uut versiooni valitud sagedusega.</string>
     <string name="ungrouped_channels">Grupeerimata</string>
     <string name="ungrouped_channels_with_count">Grupeerimata (%1$d)</string>
     <string name="long_press_fast_forward">Pika puudutusega kerid edasi</string>

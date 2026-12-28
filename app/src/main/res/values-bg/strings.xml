@@ -83,7 +83,7 @@
     <string name="defaultIcon">По подразбиране</string>
     <string name="no_audio">Няма звук</string>
     <string name="no_video">Няма видео</string>
-    <string name="landscape">Пейзаж</string>
+    <string name="landscape">Хоризонтално</string>
     <string name="auto_rotation">Автоматично завъртане</string>
     <string name="aspect_ratio">Видео съотношение</string>
     <string name="fullscreen_orientation">Ориентация на цял екран</string>
@@ -146,13 +146,13 @@
     <string name="player_resize_mode">Режим на преоразмеряване</string>
     <string name="birdIcon">Подсилена птица</string>
     <string name="appearance_summary">Настройте приложението според вашите предпочитания</string>
-    <string name="pure_theme_summary">Чисто бяла/черна тема</string>
+    <string name="pure_theme_summary">Пести батерията при OLED екрани</string>
     <string name="normal_views">%1$s изгледи%2$s</string>
     <string name="tooltip_close">Затвори</string>
     <string name="playlist_description">Описание на плейлиста</string>
     <string name="vote_for_segment">Гласувай за сегмент</string>
     <string name="upvote">Горе</string>
-    <string name="pure_theme">Чиста тема</string>
+    <string name="pure_theme">Наситено черно (OLED)</string>
     <string name="trending">Набиращи популярност</string>
     <string name="end_time">Крайно време</string>
     <string name="unknown_or_no_audio">неизвестен или без звук</string>
@@ -178,7 +178,7 @@
     <string name="visibility">Видимост</string>
     <string name="continue_watching">Продължете да гледате</string>
     <string name="tooltip_options">Опции</string>
-    <string name="playback_pitch">Стъпка</string>
+    <string name="playback_pitch">Височина на тона</string>
     <string name="channel_groups">Групи канали</string>
     <string name="playing_next">Изпълни следващ в %1$s</string>
     <string name="app_backup">Архивиране на приложението</string>
@@ -216,7 +216,7 @@
     <string name="alphabetic">Азбучен</string>
     <string name="comments_disabled">Коментарите са деактивирани от качващия.</string>
     <string name="chapters">Епизоди</string>
-    <string name="no_fullscreen_resolution">Без резолюция на цял екран</string>
+    <string name="no_fullscreen_resolution">Резолюция извън цял екран</string>
     <string name="home_tab_content">Съдържание на началния раздел</string>
     <string name="alternative_pip_controls_summary">Покажи само аудио и контролите за прескачане в PiP вместо напред и назад</string>
     <string name="category_outro_summary">Информация след края. Не за изводи с инфо</string>
@@ -373,7 +373,7 @@
     <string name="category">Категории</string>
     <string name="flameIcon">Летящ пламък</string>
     <string name="play_automatically">Изпални автоматично</string>
-    <string name="audio_only_mode_summary">Превърнете LibreTube в музикален плейър</string>
+    <string name="audio_only_mode_summary">Превърнете Watube в музикален плейър</string>
     <string name="unknown_audio_language">Неизвестен аудио език</string>
     <string name="same_as_fullscreen">Същото като цял екран</string>
     <string name="category_interaction">Напомняне за взаимодействие</string>
@@ -389,10 +389,10 @@
     <string name="duration">Продължителност</string>
     <string name="tooltip_watch_position">Позиция на гледане</string>
     <string name="descriptive_audio_track">Аудио описание</string>
-    <string name="seek_increment">Търсене напред</string>
+    <string name="seek_increment">Стъпка на превъртане</string>
     <string name="downvote">Долу</string>
     <string name="privacy_alert">Сигнал за поверителност</string>
-    <string name="show_search_suggestions">Покажи предложения за търсене</string>
+    <string name="show_search_suggestions">Покажи предложения за търсене (онлайн)</string>
     <string name="trends">Набиращи популярност</string>
     <string name="customInstance">Потребителски</string>
     <string name="video_id">Видео ID</string>
@@ -441,7 +441,7 @@
     <string name="thumbnail_time">Време за миниатюри</string>
     <string name="best_quality">Най-добро</string>
     <string name="external_download_provider">Външен доставчик на изтегляне</string>
-    <string name="external_download_provider_summary">Въведи името на пакета на приложението, което искате да използвате за изтегляне на видеоклипове. Оставете празно, за да използвате вградената програма за изтегляне на LibreTube.</string>
+    <string name="external_download_provider_summary">Въведи името на пакета на приложението, което искате да използвате за изтегляне на видеоклипове. Оставете празно, за да използвате вградената програма за изтегляне на Watube.</string>
     <string name="screenshot">Екранна снимка</string>
     <string name="local_stream_extraction">Извличане на локален поток</string>
     <string name="local_stream_extraction_summary">Директно извличане на информация за възпроизвеждане на видео от YouTube, без да използвате Piped.</string>
@@ -460,7 +460,7 @@
     <string name="local_feed_extraction">Локално извличане на емисия</string>
     <string name="local_feed_extraction_summary">Директно извличане на емисията от YouTube. Това може да е значително по-бавно.</string>
     <string name="never_show_again">Никога не показвай това отново</string>
-    <string name="update_information">Актуализиране на информация</string>
+    <string name="update_information">Информация за актуализацията</string>
     <string name="show_upcoming_videos">Покажи предстоящи видеоклипове</string>
     <string name="updating_feed">Актуализиране на емисия …</string>
     <string name="full_local_mode">Пълен местен режим</string>
@@ -500,7 +500,7 @@
     </plurals>
     <string name="sort_channel">Име на канала</string>
     <string name="sort_size">Размер</string>
-    <string name="show_updates_summary">Проверявайте за актуализации автоматично всеки път, когато приложението се стартира.</string>
+    <string name="show_updates_summary">Търси нова версия при стартиране на приложението, с избраната честота.</string>
     <string name="ungrouped_channels">Разгрупирано</string>
     <string name="ungrouped_channels_with_count">Разгрупирано (%1$d)</string>
     <string name="long_press_fast_forward">Бързо превъртане напред с продължително натискане</string>

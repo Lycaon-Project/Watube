@@ -161,8 +161,8 @@
     <string name="never">أبداً</string>
     <string name="autoRotatePlayer">ملء الشاشة تلقائيا</string>
     <string name="autoRotatePlayer_summary">التشغيل بملء الشاشة عند تدوير الجهاز</string>
-    <string name="pure_theme">أمولید ديناميكي</string>
-    <string name="pure_theme_summary">أسود نقي</string>
+    <string name="pure_theme">أسود عميق (OLED)</string>
+    <string name="pure_theme_summary">يوفر طاقة البطارية على شاشات OLED</string>
     <string name="data_saver_mode">وضع توفير البيانات</string>
     <string name="search_history_summary">تذكر عمليات البحث</string>
     <string name="watch_history_summary">تتبع مقاطع الفيديو التي شاهدتها محليًا</string>
@@ -262,7 +262,7 @@
     <string name="double_tap_seek_summary">انقر مرتين على اليسار أو اليمين لترجيع موضع المشغل أو إعادة تقديمه</string>
     <string name="all_caught_up">كل شيء عُرِض</string>
     <string name="captions_size">حجم التسميات التوضيحية</string>
-    <string name="double_tap_seek">انقر نقرًا مزدوجًا للسعي</string>
+    <string name="double_tap_seek">انقر مرتين للتقديم أو الترجيع</string>
     <string name="all_caught_up_summary">لقد شاهدت جميع مقاطع الفيديو الجديدة</string>
     <string name="import_playlists">استيراد قوائم التشغيل</string>
     <string name="export_playlists">تصدير قوائم التشغيل</string>
@@ -285,9 +285,8 @@
     <string name="rewind">الترجيع</string>
     <string name="forward">التقديم</string>
     <string name="alternative_pip_controls">ضوابط الفيديوهات العائمة</string>
-    <string name="alternative_pip_controls_summary">إظهار الصوت فقط وتخطي ضوابط الفيديوهات العائمة بدلاً من التقديم والترجيع</string>
     <string name="audio_only_mode">وضع الصوت فقط</string>
-    <string name="audio_only_mode_summary">حول LibreTube إلى مشغل موسيقى</string>
+    <string name="audio_only_mode_summary">حول Watube إلى مشغل موسيقى</string>
     <string name="no_subtitle">لا توجد ترجمة</string>
     <string name="download_paused">إيقاف التنزيل مؤقتًا</string>
     <string name="download_completed">اكتمل التنزيل</string>
@@ -342,7 +341,7 @@
     <string name="emptyPlaylistDescription">لا يمكن أن يكون وصف قائمة التشغيل فارغا</string>
     <string name="playlist_description">وصف قائمة التشغيل</string>
     <string name="change_playlist_description">تغيير وصف قائمة التشغيل</string>
-    <string name="show_search_suggestions">عرض اقتراحات البحث</string>
+    <string name="show_search_suggestions">عرض اقتراحات البحث (عبر الإنترنت)</string>
     <string name="off">معطل</string>
     <string name="manual">يدوي</string>
     <string name="automatic">تلقائي</string>
@@ -403,7 +402,7 @@
     <string name="contribute_to_sponsorblock">المساهمة في حاجب الاعلانات</string>
     <string name="sponsorblock_user_id">معرّف مستخدم حاجب الاعلانات</string>
     <string name="music_artists">YT الموسيقى: الفنانين</string>
-    <string name="no_fullscreen_resolution">لا توجد دقة لملء الشاشة</string>
+    <string name="no_fullscreen_resolution">الدقة خارج وضع ملء الشاشة</string>
     <string name="same_as_fullscreen">مطابق لإعداد الشاشة الكاملة</string>
     <string name="vote_for_segment">التصويت للجزء</string>
     <string name="upvote">فوق</string>
@@ -448,7 +447,7 @@
     <string name="thumbnail_time">وقت الصورة المصغرة</string>
     <string name="best_quality">الأفضل</string>
     <string name="external_download_provider">مزود التحميل الخارجي</string>
-    <string name="external_download_provider_summary">أدخل اسم حزمة التطبيق الذي تريد استخدامه لتنزيل مقاطع الفيديو. اتركه فارغًا لاستخدام أداة التنزيل المدمجة في LibreTube.</string>
+    <string name="external_download_provider_summary">أدخل اسم حزمة التطبيق الذي تريد استخدامه لتنزيل مقاطع الفيديو. اتركه فارغًا لاستخدام أداة التنزيل المدمجة في Watube.</string>
     <string name="screenshot">لقطة شاشة</string>
     <string name="pip">فيديو عائم</string>
     <string name="local_stream_extraction_summary">جلب معلومات تشغيل الفيديو مباشرة من YouTube دون استخدام Piped.</string>
@@ -467,7 +466,7 @@
     <string name="import_format_list_of_urls">قائمة عناوين URL أو معرّفات الفيديو</string>
     <string name="local_feed_extraction">استخراج موجز المحلية</string>
     <string name="local_feed_extraction_summary">اجلب الخلاصة مباشرةً من YouTube قد يكون هذا أبطأ بشكل ملحوظ.</string>
-    <string name="update_information">تحديث المعلومات</string>
+    <string name="update_information">معلومات التحديث</string>
     <string name="never_show_again">لا تعرض هذا مجدداً</string>
     <string name="show_upcoming_videos">أظهِر الفيديوهات القادمة</string>
     <string name="full_local_mode">وضع الإتصال المحلي</string>
@@ -516,7 +515,7 @@
     </plurals>
     <string name="sort_channel">اسم القناة</string>
     <string name="sort_size">الحجم</string>
-    <string name="show_updates_summary">تحقق من التحديثات تلقائيًا كل مرة تبدء التطبيق.</string>
+    <string name="show_updates_summary">البحث عن إصدار جديد عند بدء التطبيق، حسب التكرار المختار.</string>
     <string name="ungrouped_channels">غير مُجمَّعة</string>
     <string name="ungrouped_channels_with_count">غير مُجمَّعة (%1$d)</string>
     <string name="long_press_fast_forward">تقديم سريع عند الضغط مطولاً</string>

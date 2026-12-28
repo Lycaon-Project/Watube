@@ -25,6 +25,9 @@ class SabrAttestationException : IOException(MESSAGE) {
 object SabrSessionRenewals {
     private const val MAX_RENEWALS = 3
 
+    /** Media a flagged session still serves (62 and 66 s measured), with some margin. */
+    private const val SERVED_BY_FLAGGED_SESSION_MS = 55_000L
+
     private var videoId: String? = null
     private var left = 0
 
@@ -37,6 +40,13 @@ object SabrSessionRenewals {
 
     @Synchronized
     fun canRenew(videoId: String) = videoId == this.videoId && left > 0
+
+    /**
+     * Whether a session of [videoId] just flagged should be replaced before it stops. A video
+     * short enough (most Shorts) plays to its end anyway: a new session would only delay it.
+     */
+    fun shouldRenewFlagged(videoId: String, durationMs: Long) =
+        durationMs !in 1..SERVED_BY_FLAGGED_SESSION_MS && canRenew(videoId)
 
     /** Takes one renewal and returns its rank (1 for the first), 0 when none is left for [videoId]. */
     @Synchronized

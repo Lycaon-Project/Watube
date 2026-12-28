@@ -14,17 +14,21 @@ import okhttp3.Response
  *
  * Every OkHttpClient of the app (API, images, raw downloads) must install it, otherwise
  * the missing client is exactly the one that fingerprints the app.
+ *
+ * The language is the one the extractor declares, the same for every user and never the one of
+ * the phone: a browser always sends one, so its absence set these requests apart.
  */
 class GenericUserAgentInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val original = chain.request()
-        if (original.header("User-Agent") != null) return chain.proceed(original)
+        val request = original.newBuilder()
+        if (original.header("User-Agent") == null) request.header("User-Agent", PrivacyHelper.userAgent)
+        if (original.header("Accept-Language") == null) request.header("Accept-Language", LANGUAGE)
+        return chain.proceed(request.build())
+    }
 
-        return chain.proceed(
-            original.newBuilder()
-                .header("User-Agent", PrivacyHelper.userAgent)
-                .build(),
-        )
+    private companion object {
+        const val LANGUAGE = "en-GB, en;q=0.9"
     }
 }
 // endregion

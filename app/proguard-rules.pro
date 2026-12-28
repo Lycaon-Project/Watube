@@ -21,10 +21,8 @@
 -dontwarn kotlin.Unit
 -dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
 
-# Rhino (JavaScript engine of the extractor) and its optional tools
+# Rhino, the JavaScript engine of the extractor: left out of the app (see build.gradle.kts)
 -dontwarn org.mozilla.javascript.**
--dontwarn javax.script.**
--dontwarn jdk.dynalink.**
 -dontwarn com.google.re2j.**
 
 # optional TLS / crypto providers
@@ -56,11 +54,10 @@
 # The timeago patterns (one class per language) are reached through PatternMap, not by
 # reflection: R8 shrinks and renames them like any other class.
 #
-# Rhino loads org.mozilla.javascript.Interpreter by reflection. It is left out on purpose, so a
-# release never runs JavaScript received from the network, and the APK is about 220 KB smaller.
+# Rhino is left out on purpose, so the app never runs JavaScript received from the network.
 # The streams come from a client whose URLs need none (checked on 2026-12-16: 190 formats, no
 # throttling parameter, no ciphered signature). If that changes, such formats are dropped, not
-# played: add this rule back then.
+# played: bring the library back then (exclude in build.gradle.kts), with this rule.
 #   -keep class org.mozilla.javascript.Interpreter { <init>(); }
 # endregion
 

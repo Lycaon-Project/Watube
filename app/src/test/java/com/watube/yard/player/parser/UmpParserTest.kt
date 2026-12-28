@@ -98,7 +98,7 @@ class ParserTest {
         // Le premier byte (20) correspond à MEDIA_HEADER dans l'enum
         assertEquals(UmpPartId.UMPPartId.MEDIA_HEADER.name, part?.type?.name)
 
-        assertArrayEquals(byteArrayOf(42), part?.data)
+        assertArrayEquals(byteArrayOf(42), part?.data?.readByteArray())
         assertTrue(parser.data().isEmpty())
     }
 }

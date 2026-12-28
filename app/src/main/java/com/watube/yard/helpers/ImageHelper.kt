@@ -178,7 +178,7 @@ object ImageHelper {
         target.tag = url
 
         // clear image to avoid loading issues at fast scrolling
-        target.setImageBitmap(null)
+        target.setImageDrawable(null)
 
         target.load(url) {
             listener(
@@ -204,7 +204,7 @@ object ImageHelper {
      */
     private fun clearImage(target: ImageView) {
         target.tag = null
-        target.setImageBitmap(null)
+        target.setImageDrawable(null)
     }
 
     /** Saves the image at [url] to [path]: encrypted when [path] names an encrypted file. */
@@ -300,7 +300,7 @@ object ImageHelper {
         runCatching { RetrofitInstance.clearHttpCache() }
             .onFailure { Log.e(TAG(), "Failed to clear the http cache", it) }
 
-        // remove what is left (webview cache, temp files) but keep the managed cache
+        // remove what is left (temp files) but keep the managed cache
         // directories alive so that Coil and OkHttp can keep using their instances
         val managedDirectories = setOf("coil", RetrofitInstance.HTTP_CACHE_DIR)
         applicationContext.cacheDir.listFiles()

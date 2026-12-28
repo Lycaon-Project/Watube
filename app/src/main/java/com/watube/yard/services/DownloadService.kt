@@ -315,6 +315,18 @@ class DownloadService : LifecycleService() {
         downloadFile(item, provider)
     }
 
+    /** A provider for [item] with the URLs of a new session, or null when there is none. */
+    private suspend fun renewedProviderFor(item: DownloadItem): DownloadProvider? {
+        cachedStreamsInfo.remove(item.videoId)
+        StreamsCache.remove(item.videoId)
+        return try {
+            loadStreamsInfo(item.videoId)?.let { downloadProviderFor(item, it) }
+        } catch (e: IOException) {
+            Log.e(TAG(), "no new session to download from: $e")
+            null
+        }
+    }
+
     private fun downloadProviderFor(item: DownloadItem, streams: Streams): DownloadProvider? {
         val url = if (item.type == FileType.SUBTITLE) {
             // subtitles are always plain files and don't use SABR
@@ -339,6 +351,8 @@ class DownloadService : LifecycleService() {
         item: DownloadItem,
         downloadProvider: DownloadProvider,
     ) {
+        var provider = downloadProvider
+        var renewalsLeft = MAX_STREAM_RENEWALS
         downloadQueue[item.id] = true
         val notificationBuilder = getNotificationBuilder(item, titleOf(item))
         setResumeNotification(notificationBuilder, item)
@@ -354,7 +368,7 @@ class DownloadService : LifecycleService() {
         var completed = false
         while (downloadQueue[item.id] && !item.isFinished) {
             try {
-                when (val result = downloadProvider.downloadNextChunk(item, sink)) {
+                when (val result = provider.downloadNextChunk(item, sink)) {
                     DownloadProgressResult.DownloadComplete -> {
                         // still counted as running until encrypted, which keeps the service up
                         completed = true
@@ -365,6 +379,15 @@ class DownloadService : LifecycleService() {
                             // try to download segment again after a short delay
                             delay(200)
                             numberOfTries++
+                        } else if (renewalsLeft > 0) {
+                            // YouTube serves some sessions for about a minute of media only: the
+                            // rest of the same file is asked to a new one
+                            renewalsLeft--
+                            numberOfTries = 0
+                            val renewed = renewedProviderFor(item)
+                            // no answer (offline...): the last tries, then the pause
+                            if (renewed == null) renewalsLeft = 0
+                            provider = renewed ?: provider
                         } else {
                             setPauseNotification(notificationBuilder, item, false)
                             pause(item.id)
@@ -842,6 +865,9 @@ class DownloadService : LifecycleService() {
             "com.watube.yard.services.DownloadService.ACTION_RESUME_ALL"
 
         private const val MAX_SEGMENT_RETRIES = 3
+
+        /** Sessions asked again during one download. */
+        private const val MAX_STREAM_RENEWALS = 3
 
         /** minimal delay between two progress notifications of the same download */
         private const val MIN_NOTIFICATION_UPDATE_INTERVAL = 500L

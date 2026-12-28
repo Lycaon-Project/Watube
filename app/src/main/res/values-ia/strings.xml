@@ -173,7 +173,7 @@
     <string name="flameIcon">Flamma volante</string>
     <string name="playerAudioQuality">Qualitate de audio</string>
     <string name="category_interaction">Rememoration de interaction</string>
-    <string name="seek_increment">Augmento in le recerca</string>
+    <string name="seek_increment">Passo de avantiamento</string>
     <string name="comments">Commentos</string>
     <string name="deleteAccount">Deler conto</string>
     <string name="pauseOnScreenOff_summary">Pausar le reproduction quando le schermo es extinguite</string>
@@ -182,9 +182,9 @@
     <string name="turnInternetOn">Activa le Wi-Fi o datos mobile pro connecter te al Internet.</string>
     <string name="player_resize_mode">Modo de redimension</string>
     <string name="renamePlaylist">Renominar lista de reproduction</string>
-    <string name="pure_theme_summary">Thema blanc/nigre pur</string>
+    <string name="pure_theme_summary">Economisa le batteria sur schermos OLED</string>
     <string name="copied_to_clipboard">Copiate al area de transferentia</string>
-    <string name="pure_theme">Thema pur</string>
+    <string name="pure_theme">Nigre profunde (OLED)</string>
     <string name="mobile_data">Datos mobile</string>
     <string name="auto_rotation">Rotation automatic</string>
     <string name="misc">Miscellanea</string>
@@ -256,7 +256,7 @@
     <string name="off">Disactivate</string>
     <string name="tooltip_unlocked">Disblocar reproductor</string>
     <string name="help">Adjuta</string>
-    <string name="double_tap_seek">Tocca duple pro recercar</string>
+    <string name="double_tap_seek">Tocca duple pro avantiar / rebobinar</string>
     <string name="mark_as_unwatched">Marcar como non reguardate</string>
     <string name="import_subscriptions_from">Importar subscriptiones ab</string>
     <string name="play_latest_videos">Reproducer le ultime videos</string>
@@ -311,7 +311,7 @@
     <string name="export_playlists_to">Exportar listas a</string>
     <string name="category">Categoria</string>
     <string name="play_automatically">Reproducer automaticamente</string>
-    <string name="audio_only_mode_summary">Converter LibreTube in un reproductor de musica</string>
+    <string name="audio_only_mode_summary">Converter Watube in un reproductor de musica</string>
     <string name="unknown_audio_language">Lingua de audio incognite</string>
     <string name="brightness">Luminositate</string>
     <string name="invalid_color">Valor de color invalide inserite!</string>
@@ -324,7 +324,7 @@
     <string name="tooltip_watch_position">Position de reguarda</string>
     <string name="descriptive_audio_track">descriptive</string>
     <string name="privacy_alert">Aviso de confidentialitate</string>
-    <string name="show_search_suggestions">Monstrar suggestiones de recerca</string>
+    <string name="show_search_suggestions">Monstrar suggestiones de recerca (online)</string>
     <string name="bookmarks">Marcapaginas</string>
     <string name="trends">Tendentias</string>
     <string name="video_id">ID del video</string>
@@ -380,7 +380,7 @@
     <string name="pinch_control">Controlo de pinciamento</string>
     <string name="change_region">Tendentias non pare esser disponibile pro le region actual. Selige altere in le parametros.</string>
     <string name="watch_history_summary">Mantener le controlo del videos reguardate localmente</string>
-    <string name="alternative_pip_controls_summary">Monstrar solmente audio e saltar controlos in Imagine-in-Imagine in vice de avantiar e rebobinar</string>
+    <string name="alternative_pip_controls_summary">Monstrar in Imagine-in-Imagine le buttones solo audio e saltar in loco de avantiar e rebobinar</string>
     <string name="swipe_controls_summary">Glissar pro adjustar le luminositate e volumine in modo de schermo plen</string>
     <string name="swipe_controls">Controlos de glissamento</string>
     <string name="tooltip_scroll_to_top">Rolar al alto</string>
@@ -423,7 +423,7 @@
     <string name="thumbnail_time">Tempore de miniatura</string>
     <string name="best_quality">Melior</string>
     <string name="external_download_provider">Fornitor de discarganentos externe</string>
-    <string name="external_download_provider_summary">Insere le nomine de pacchettos del app que tu vole usar pro discargar le videos. Lassa in blanc pro usar le discargator de LibreTube.</string>
+    <string name="external_download_provider_summary">Insere le nomine de pacchettos del app que tu vole usar pro discargar le videos. Lassa in blanc pro usar le discargator de Watube.</string>
     <string name="screenshot">Captura de schermo</string>
     <string name="local_stream_extraction_summary">Obtene directemente le information de reproduction de video ab YouTube sin usar Piped.</string>
     <string name="local_stream_extraction">Extraction de fluxo local</string>

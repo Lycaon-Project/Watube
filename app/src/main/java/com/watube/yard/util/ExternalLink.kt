@@ -81,7 +81,7 @@ data class ExternalLink(
 
             // the sheet shows the host of [link]: the cleaned link must open that very host, or
             // the link is opened as it is
-            val cleaned = (UrlPrivacy.removeTrackingParameters(link) ?: link)
+            val cleaned = LinkTrackers.remove(UrlPrivacy.removeTrackingParameters(link) ?: link, host)
                 .takeIf { sameAuthority(it, uri) } ?: link
             val removed = parameterNames(link) - parameterNames(cleaned).toSet()
             return ExternalLink(

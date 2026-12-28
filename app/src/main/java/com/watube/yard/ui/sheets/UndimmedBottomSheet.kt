@@ -4,12 +4,14 @@ import android.app.Dialog
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.annotation.LayoutRes
 import androidx.core.view.updateLayoutParams
+import com.watube.yard.ui.activities.AbstractPlayerHostActivity
 
 // region UI Components
 /**
@@ -42,7 +44,7 @@ abstract class UndimmedBottomSheet(@LayoutRes layoutResId: Int) : ExpandedBottom
             dialog.findViewById<View>(com.google.android.material.R.id.touch_outside)?.apply {
                 setOnTouchListener { v, event ->
                     event.setLocation(event.rawX - v.x, event.rawY - v.y)
-                    activity?.dispatchTouchEvent(event)
+                    dispatchUnderSheet(event)
                     v.performClick()
                     false
                 }
@@ -69,6 +71,17 @@ abstract class UndimmedBottomSheet(@LayoutRes layoutResId: Int) : ExpandedBottom
         }
 
         return dialog
+    }
+
+    /**
+     * Over the fullscreen video, the window under the sheet is the fullscreen one: sent to the
+     * activity, a swipe dragged the page hidden behind it, which asked for its own orientation
+     * and left the fullscreen video in an upright window.
+     */
+    private fun dispatchUnderSheet(event: MotionEvent) {
+        val taken = (activity as? AbstractPlayerHostActivity)
+            ?.runOnPlayerFragment { dispatchToFullscreen(event) } == true
+        if (!taken) activity?.dispatchTouchEvent(event)
     }
 
     abstract fun getSheetMaxHeightPx(): Int

@@ -66,7 +66,6 @@
     <string name="video">વિડિયો</string>
     <string name="player_autoplay">ઑટોપ્લે</string>
     <string name="behavior">વર્તણૂક</string>
-    <string name="seek_increment">વધારો મેળવો</string>
     <string name="reset">મૂળભૂતોને પુન:સંગ્રહો</string>
     <string name="reset_message">શું બધા સુયોજનોને પુન:સુયોજિત કરવા છે અને બહાર નીકળવા માંગો છો\?</string>
     <string name="restore">પુન:સંગ્રહ કરો</string>
@@ -75,8 +74,7 @@
     <string name="aspect_ratio">વિડિયો એસ્પેક્ટ રેશિયો</string>
     <string name="chapters">પ્રકરણો</string>
     <string name="require_restart">એપ્લિકેશન પુનઃપ્રારંભ જરૂરી</string>
-    <string name="pure_theme">શુદ્ધ થીમ</string>
-    <string name="pure_theme_summary">શુદ્ધ સફેદ/કાળી થીમ</string>
+    <string name="pure_theme">ઘેરો કાળો (OLED)</string>
     <string name="data_saver_mode">માહિતી-સંગ્રહકર્તા સ્થિતિ</string>
     <string name="data_saver_mode_summary">થમ્બનેઈલ અને બીજા ચિત્રો છોડો</string>
     <string name="search_history_summary">શોધો યાદ રાખો</string>
@@ -156,7 +154,7 @@
     <string name="unknown_error">નેટવર્ક ભૂલ.</string>
     <string name="error">કંઈક ખોટું થયું.</string>
     <string name="empty">તમારે વપરાશકર્તાનામ અને પાસવર્ડ દાખલ કરવો પડશે.</string>
-    <string name="notgmail">આ પાઇપ એકાઉન્ટ માટે છે</string>
+    <string name="notgmail">આ Piped એકાઉન્ટ માટે છે</string>
     <string name="grid">જાળી સ્તંભો</string>
     <string name="emptyList">અહીં કશું જ નથી.</string>
     <string name="deletePlaylist">પ્લેલીસ્ટ કાઢી નાંખો</string>
@@ -175,7 +173,6 @@
     <string name="darkTheme">અંધારું</string>
     <string name="pinch_control">પિંચ નિયંત્રણ</string>
     <string name="pinch_control_summary">ઝૂમ ઇન/આઉટ કરવા માટે પિન્ચ જેસ્ચરનો ઉપયોગ કરો</string>
-    <string name="double_tap_seek">શોધવા માટે બે વાર ટૅપ કરો</string>
     <string name="import_playlists">પ્લેલીસ્ટને આયાત કરો</string>
     <string name="export_playlists">પ્લેલીસ્ટોની નિકાસ કરો</string>
     <string name="app_backup">એપ્લિકેશન બેકઅપ</string>
@@ -238,7 +235,7 @@
     <string name="watch_positions_title">યાદ રાખેલ પ્લેબેક સ્થાનો</string>
     <string name="clonePlaylist">ક્લોન પ્લેલીસ્ટ</string>
     <string name="deleteAccount_summary">તમારું પાઇપ થયેલ ખાતું કાઢી નાંખો</string>
-    <string name="autoRotatePlayer_summary">જ્યારે ઉપકરણ ચાલુ થાય ત્યારે સંપૂર્ણસ્ક્રીન પ્લેબેક</string>
+    <string name="autoRotatePlayer_summary">ઉપકરણ ફેરવવા પર પૂર્ણસ્ક્રીન પ્લેબેક</string>
     <string name="default_subtitle_language">ઉપશીર્ષક ભાષા</string>
     <string name="irreversible">શું તમને ખાતરી છે\? આને પૂર્વવત્ કરી શકાતું નથી!</string>
     <string name="least_views">ઓછામાં ઓછા દૃશ્યો</string>

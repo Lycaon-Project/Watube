@@ -95,7 +95,7 @@
     <string name="legacyIcon">Verloren voormalig</string>
     <string name="gradientIcon">Glib gradiënt</string>
     <string name="fireIcon">Modieus vuur</string>
-    <string name="torchIcon">Trendy zaklamp</string>
+    <string name="torchIcon">Trendy fakkel</string>
     <string name="shapedIcon">Dwaas gevormd</string>
     <string name="invalid_url">Voer een URL in die werkt</string>
     <string name="category_filler">Opvulling/grappen</string>
@@ -113,7 +113,7 @@
     <string name="customInstance_summary">Voeg toe…</string>
     <string name="instance_name">Instantienaam</string>
     <string name="instance_api_url">URL naar instantie-API</string>
-    <string name="addInstance">Instantie Toevoegen</string>
+    <string name="addInstance">Instantie toevoegen</string>
     <string name="empty_instance">Vul de naam en de API-URL in.</string>
     <string name="related_streams">Verwante inhoud</string>
     <string name="category_filler_summary">Voor bijkomstige scènes die alleen als opvulling of ter vermaak zijn toegevoegd en niet noodzakelijk zijn om de hoofdinhoud van de video te begrijpen</string>
@@ -129,7 +129,7 @@
     <string name="instance_frontend_url">URL naar instantie-front-end (optioneel)</string>
     <string name="quality">Kwaliteit</string>
     <string name="behavior">Gedrag</string>
-    <string name="seek_increment">Zoek­stap</string>
+    <string name="seek_increment">Spoelstap</string>
     <string name="pauseOnScreenOff">Automatisch pauzeren</string>
     <string name="pauseOnScreenOff_summary">Pauzeer media wanneer het scherm wordt uitgeschakeld</string>
     <string name="clonePlaylist">Afspeellijst klonen</string>
@@ -138,11 +138,11 @@
     <string name="replies">Reacties</string>
     <string name="normal_views">%1$s weergaven%2$s</string>
     <string name="category_highlight">Videohoogtepunt laten zien</string>
-    <string name="category_highlight_summary">Kan de geadverteerde titel zijn, de thumbnail of het meest interessante deel van de video. Je kan het overslaan door er op te tikken in het hoofdstuk deel</string>
+    <string name="category_highlight_summary">Kan zijn wat de titel of miniatuur aankondigt, of het interessantste deel van de video. U kunt ernaartoe springen door erop te tikken in de hoofdstukken</string>
     <string name="download_completed">Download voltooid</string>
     <string name="download_paused">Download gepauzeerd</string>
     <string name="no_subtitle">Geen ondertiteling</string>
-    <string name="landscape">Landschap</string>
+    <string name="landscape">Liggend</string>
     <string name="least_recent">Oudste</string>
     <string name="most_recent">Nieuwste</string>
     <string name="translate">Vertaling</string>
@@ -154,7 +154,7 @@
     <string name="always">Altijd</string>
     <string name="worst_quality">Slechtst</string>
     <string name="restore">Herstellen</string>
-    <string name="portrait">Portret</string>
+    <string name="portrait">Staand</string>
     <string name="open">Openen…</string>
     <string name="network_all">Alles</string>
     <string name="wifi">Wifi</string>
@@ -203,7 +203,7 @@
     <string name="watch_history">Kijk­geschiedenis</string>
     <string name="auth_instance">Authenticatie-instantie</string>
     <string name="never">Nooit</string>
-    <string name="pure_theme">Puur thema</string>
+    <string name="pure_theme">Diepzwart (OLED)</string>
     <string name="fullscreen_orientation">Oriëntatie bij volledig scherm</string>
     <string name="data_saver_mode">Gegevens­besparings­modus</string>
     <string name="search_history_summary">Zoekopdrachten onthouden</string>
@@ -282,7 +282,7 @@
     <string name="group_name">Groepnaam</string>
     <string name="screen_orientation">Scherm­oriëntatie</string>
     <string name="deleteAccount_summary">Verwijder uw Piped-account</string>
-    <string name="pure_theme_summary">Puur wit/zwart thema</string>
+    <string name="pure_theme_summary">Bespaart batterij op OLED-schermen</string>
     <string name="checking_frequency">Elke … controleren</string>
     <string name="play_automatically">Automatisch afspelen</string>
     <string name="start_time">Starttijd</string>
@@ -291,7 +291,7 @@
     <string name="app_backup">App-back-up</string>
     <string name="alphabetic_reversed">Alfabetisch (omgekeerd)</string>
     <string name="chapters_videoHighlight">Video-hoogtepunt</string>
-    <string name="push_channel_name">Meldings­werker</string>
+    <string name="push_channel_name">Meldingsservice</string>
     <string name="tooltip_clear_queue">Wachtrij wissen</string>
     <string name="tooltip_locked">Speler vergrendelen</string>
     <string name="tooltip_unlocked">Speler ontgrendelen</string>
@@ -315,12 +315,12 @@
     <string name="irreversible">Weet u het zeker\? Dit kan niet ongedaan worden gemaakt!</string>
     <string name="unknown_audio_language">Onbekende audiotaal</string>
     <string name="fullscreen_gestures">Gebaren voor volledig scherm</string>
-    <string name="double_tap_seek">Dubbeltikken om te zoeken</string>
+    <string name="double_tap_seek">Dubbeltikken om te spoelen</string>
     <string name="alternative_pip_controls">Alternatieve PiP-bediening</string>
     <string name="turnInternetOn">Schakel wifi of mobiele data in om verbinding te maken met het internet.</string>
     <string name="autoRotatePlayer_summary">Speel af in volledig scherm wanneer het apparaat wordt gedraaid</string>
     <string name="import_subscriptions_from">Abonnementen importeren uit</string>
-    <string name="show_search_suggestions">Zoek­suggesties</string>
+    <string name="show_search_suggestions">Zoek­suggesties (online)</string>
     <string name="export_subscriptions_to">Abonnementen exporteren naar</string>
     <string name="default_or_unknown_audio_track">Standaard</string>
     <string name="unsupported_file_format">Niet-ondersteund bestands­formaat: %1$s</string>
@@ -345,7 +345,7 @@
     <string name="notify_new_streams_summary">Toon meldingen voor nieuwe streams van makers die u volgt</string>
     <string name="new_videos_badge">Indicator voor nieuwe video\'s</string>
     <string name="take_a_break">Tijd om een pauze te nemen</string>
-    <string name="new_videos_badge_summary">Toon een badge met het aantal nieuwe videos als deze er zijn</string>
+    <string name="new_videos_badge_summary">Toon een badge met het aantal nieuwe video’s als deze er zijn</string>
     <string name="sb_custom_colors_summary">Schakelt aangepaste kleuren voor SponsorBlock-segmenten in</string>
     <string name="all_caught_up_summary">U heeft alle nieuwe video\'s gezien</string>
     <string name="all_caught_up">Helemaal bĳ</string>
@@ -353,7 +353,7 @@
     <string name="playing_next">Volgende afspelen over %1$s</string>
     <string name="audio_only_mode">Enkel geluid</string>
     <string name="stats_for_nerds">Statistieken voor nerds</string>
-    <string name="audio_only_mode_summary">Verander LibreTube in een muziekspeler</string>
+    <string name="audio_only_mode_summary">Verander Watube in een muziekspeler</string>
     <string name="go_to_video">Naar video gaan</string>
     <string name="shorts_notifications">Meldingen voor Shorts</string>
     <string name="unknown_or_no_audio">onbekend of geen audio</string>
@@ -390,7 +390,7 @@
     <string name="contribute_to_sponsorblock">Bijdragen aan SponsorBlock</string>
     <string name="sponsorblock_user_id">SponsorBlock-gebruikers-ID</string>
     <string name="no_fullscreen_resolution">Resolutie in kleine speler</string>
-    <string name="music_artists">Youtube Music - Artiesten</string>
+    <string name="music_artists">YouTube Music - Artiesten</string>
     <string name="same_as_fullscreen">Zelfde als in volledig scherm</string>
     <string name="vote_for_segment">Stem voor segment</string>
     <string name="upvote">Omhoog</string>
@@ -409,7 +409,7 @@
     <string name="uptime">%.2f%% beschikbaar</string>
     <string name="grid_landscape">Raster­kolommen (landschap)</string>
     <string name="copy_tooltip">Kopiëren</string>
-    <string name="rich_caption_rendering">Rijke weergave van bijschriften</string>
+    <string name="rich_caption_rendering">Rijke weergave van ondertitels</string>
     <string name="rich_caption_rendering_summary">Geef web­bijschriften weer voor een rijkere en persoonlijkere ervaring</string>
     <string name="change_instance">Instantie wijzigen</string>
     <string name="suggest_change_instance">Laden duurt langer dan normaal; overweeg een andere instantie te gebruiken.</string>
@@ -422,7 +422,7 @@
     <string name="enqueue_playlist_description">Toont een melding bij het in wachtrij plaatsen van te downloaden video\'s van een afspeellijst.</string>
     <string name="enqueueing_playlist_download">In wachtrij plaatsen van video\'s om te downloaden van afspeellijst %1$s</string>
     <string name="gestures">Gebaren</string>
-    <string name="download_playlist_note">Selecteer de maximale audio/videokwaliteit om te downloaden. Bijschriften worden alleen gedownload als ze beschikbaar zijn.</string>
+    <string name="download_playlist_note">Selecteer de maximale audio-/videokwaliteit om te downloaden. Ondertitels worden alleen gedownload als ze beschikbaar zijn.</string>
     <string name="comments_count">Opmerkingen (%1$s)</string>
     <string name="external_player">Externe speler</string>
     <string name="show_updates">Automatisch op updates controleren</string>
@@ -432,7 +432,7 @@
     <string name="title">Titel</string>
     <string name="contribute_to_dearrow">Bĳdragen aan DeArrow</string>
     <string name="external_download_provider">Externe download­provider</string>
-    <string name="external_download_provider_summary">Voer de pakket­naam in van de app die u wilt gebruiken voor het downloaden van video\'s. Laat dit veld leeg om de ingebouwde downloader van LibreTube te gebruiken.</string>
+    <string name="external_download_provider_summary">Voer de pakket­naam in van de app die u wilt gebruiken voor het downloaden van video\'s. Laat dit veld leeg om de ingebouwde downloader van Watube te gebruiken.</string>
     <string name="screenshot">Scherm­afdruk</string>
     <string name="local_stream_extraction">Stream lokaal uitlezen</string>
     <string name="local_stream_extraction_summary">Haal recht­streeks video­weergave­informatie op van YouTube, zonder gebruik te maken van Piped.</string>
@@ -448,7 +448,7 @@
     <string name="update_information">Update-informatie</string>
     <string name="mode_of_operation">Werkings­wĳze</string>
     <string name="import_format_list_of_urls">Lijst met url\'s of video-id\'s</string>
-    <string name="local_ryd">Lokale extractor voor Return Youtube Dislike</string>
+    <string name="local_ryd">Lokale extractor voor Return YouTube Dislike</string>
     <string name="local_ryd_summary">Haal direct dislike-informatie op van https://returnyoutubedislikeapi.com</string>
     <string name="dialog_play_offline_title">Er is een lokale versie van deze video beschikbaar.</string>
     <string name="dialog_play_offline_body">Wilt u de video vanuit de download­map afspelen?</string>
@@ -475,7 +475,7 @@
     <string name="checking_frequency_2_hours">2 uur</string>
     <string name="checking_frequency_6_hours">6 uur</string>
     <string name="checking_frequency_12_hours">12 uur</string>
-    <string name="checking_frequency_1_day">24 uur</string>
+    <string name="checking_frequency_1_day">1 dag</string>
     <string name="backup_creation_success">Back-up succesvol gemaakt</string>
     <string name="backup_creation_failed">Back-up maken mislukt</string>
     <plurals name="minutes_left">
@@ -488,7 +488,7 @@
     </plurals>
     <string name="sort_channel">Kanaal­naam</string>
     <string name="sort_size">Grootte</string>
-    <string name="show_updates_summary">Controleer automatisch op updates elke keer dat de app wordt gestart.</string>
+    <string name="show_updates_summary">Zoekt bij het starten van de app naar een nieuwe versie, met de gekozen frequentie.</string>
     <string name="ungrouped_channels">Ongegroepeerd</string>
     <string name="ungrouped_channels_with_count">Ongegroepeerd (%1$d)</string>
     <string name="long_press_fast_forward">Snel vooruit­spoelen bij lang indrukken</string>

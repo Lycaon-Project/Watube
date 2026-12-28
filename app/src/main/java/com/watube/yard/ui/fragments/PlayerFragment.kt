@@ -21,6 +21,7 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.PixelCopy
 import android.view.Surface
 import android.view.SurfaceView
@@ -85,6 +86,7 @@ import com.watube.yard.cast.Stolm
 import com.watube.yard.cast.StolmPlayer.Companion.isRemote
 import com.watube.yard.databinding.StolmOverlayBinding
 import com.watube.yard.ui.sheets.StolmSheet
+import androidx.core.view.ViewCompat
 import com.watube.yard.enums.PlayerEvent
 import com.watube.yard.enums.SbSkipOptions
 import com.watube.yard.enums.ShareObjectType
@@ -617,9 +619,10 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 hideSkipButton()
 
                 val isTransitioning = playerController.currentTracks.isEmpty
-                // hasNext() includes the autoplay suggestion, when autoplay is on; a repeated
-                // video starts again on its own
-                if (PlayingQueue.hasNext() && autoPlayCountdownEnabled && !isTransitioning &&
+                // with autoplay off, nothing follows, even in a playlist; a repeated video starts
+                // again on its own
+                if (PlayingQueue.playsNextOnItsOwn() && PlayingQueue.hasNext() &&
+                    autoPlayCountdownEnabled && !isTransitioning &&
                     PlayingQueue.repeatMode != Player.REPEAT_MODE_ONE
                 ) {
                     showAutoPlayCountdown()
@@ -776,6 +779,11 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     /** The glass of this page for a sheet opened over it; null with Efecto off. */
     fun sheetPane() = ambience?.takeIf { Efecto.isOn }?.sheetPane()
+
+    /** The insets of the fullscreen window, with the bars it shows; null outside fullscreen. */
+    fun fullscreenInsets() = _binding?.player
+        ?.takeIf { commonPlayerViewModel.isFullscreen.value == true }
+        ?.let { ViewCompat.getRootWindowInsets(it) }
 
     /** The surface of the video while its moving picture is next to the page or a sheet. */
     private fun playingSurface(): SurfaceView? {
@@ -1728,6 +1736,13 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         }
     }
 
+    /** Hands [event], in screen pixels, to the fullscreen window; false when it is not open. */
+    fun dispatchToFullscreen(event: MotionEvent): Boolean {
+        if (commonPlayerViewModel.isFullscreen.value != true || !fullscreenDialog.isShowing) return false
+        fullscreenDialog.dispatchTouchEvent(event)
+        return true
+    }
+
     private fun openOrCloseFullscreenDialog(open: Boolean) {
         val playerView = binding.player
         (playerView.parent as ViewGroup).removeView(playerView)
@@ -2092,7 +2107,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 if (_binding == null) return
 
                 baseActivity.setPlayerContainerProgress(progress.absoluteValue)
-                ambience?.invalidateSelf()
+                ambience?.onPageMoved()
                 // once per transition, not on every frame (it restarts a fade animation)
                 if (binding.player.useController) disableController()
                 commonPlayerViewModel.setSheetExpand(false)
@@ -2139,9 +2154,12 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         commonPlayerViewModel.isMiniPlayerVisible.value = false
         binding.player.updateCurrentSubtitle(viewModel.currentCaptionId)
         binding.player.useController = true
-        commonPlayerViewModel.setSheetExpand(true)
         baseActivity.setPlayerContainerProgress(0f)
-        changeOrientationMode()
+        // the page settling behind the fullscreen window must not turn the screen back
+        if (commonPlayerViewModel.isFullscreen.value != true) {
+            commonPlayerViewModel.setSheetExpand(true)
+            changeOrientationMode()
+        }
         baseActivity.clearSearchViewFocus()
         updateMaxSheetHeight()
     }

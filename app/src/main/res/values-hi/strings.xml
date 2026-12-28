@@ -26,7 +26,7 @@
     <string name="server_error">चुने हुए सर्वर में समस्या लगती है। कोई और इंस्टेंस चुनकर प्रयास करें।</string>
     <string name="error">कुछ गलत हो गया।</string>
     <string name="empty">उपयोगकर्ता नाम और पासवर्ड खाली नहीं हो सकता।</string>
-    <string name="notgmail">यह एक पाइप्ड खाते के लिए है</string>
+    <string name="notgmail">यह Piped खाते के लिए है</string>
     <string name="defres">वीडियो रेजोल्यूशन</string>
     <string name="grid">ग्रिड कॉलम (पोर्ट्रेट)</string>
     <string name="emptyList">यहाँ कुछ भी नहीं है।</string>
@@ -252,14 +252,14 @@
     <string name="auto_rotation">ऑटो रोटेशन</string>
     <string name="landscape">लैंडस्केप</string>
     <string name="portrait">पोट्रेट</string>
-    <string name="pure_theme">शुद्ध थीम</string>
-    <string name="pure_theme_summary">शुद्ध सफेद / काला थीम</string>
+    <string name="pure_theme">गहरा काला (OLED)</string>
+    <string name="pure_theme_summary">OLED स्क्रीन पर बैटरी बचाता है</string>
     <string name="autoRotatePlayer">ऑटो-फुलस्क्रीन</string>
     <string name="playerAudioQuality">ऑडियो गुणवत्ता</string>
     <string name="worst_quality">न्यूनतम</string>
     <string name="no_comments_available">इस वीडियो पे कोई टिप्पणी नहीं है।</string>
     <string name="captions_size">कैप्शन का आकार</string>
-    <string name="double_tap_seek">तलाश के लिए दो बार टैप करें</string>
+    <string name="double_tap_seek">आगे / पीछे जाने के लिए दो बार टैप करें</string>
     <string name="double_tap_seek_summary">प्लेयर की स्थिति को रिवाइंड या फॉरवर्ड करने के लिए बाईं या दाईं ओर दो बार टैप करें</string>
     <string name="all_caught_up_summary">आपने सभी नए वीडियो देख लिए हैं</string>
     <string name="all_caught_up">आपने सब देख लिया है</string>
@@ -285,9 +285,8 @@
     <string name="forward">आगे करें</string>
     <string name="pause">रोकें</string>
     <string name="alternative_pip_controls">वैकल्पिक पीआईपी नियंत्रण</string>
-    <string name="alternative_pip_controls_summary">आगे और पीछे करने के बजाय केवल ऑडियो दिखाएं और PiP में नियंत्रण छोड़ें</string>
     <string name="audio_only_mode">ऑडियो केवल मोड</string>
-    <string name="audio_only_mode_summary">LibreTube को म्यूजिक प्लेयर में बदलें</string>
+    <string name="audio_only_mode_summary">Watube को म्यूजिक प्लेयर में बदलें</string>
     <string name="no_subtitle">कोई उपशीर्षक नहीं</string>
     <string name="download_paused">डाउनलोड रोका गया</string>
     <string name="download_completed">डाउनलोड पूरा हुआ</string>
@@ -348,7 +347,7 @@
     <string name="category_highlight">वीडियो हाइलाइट दिखाएँ</string>
     <string name="category_highlight_summary">या तो विज्ञापित शीर्षक, थंबनेल या वीडियो का सबसे दिलचस्प हिस्सा हो सकता है। आप अध्याय अनुभाग में इस पर टैप करके इसे छोड़ सकते हैं</string>
     <string name="invalid_color">अमान्य रंग मान दर्ज किया गया!</string>
-    <string name="show_search_suggestions">खोज सुझाव दिखाएं</string>
+    <string name="show_search_suggestions">खोज सुझाव दिखाएं (ऑनलाइन)</string>
     <string name="dearrow">डीएरो सक्षम करें</string>
     <string name="dearrow_summary">अधिक सटीक और कम सनसनीखेज शीर्षक और थंमनेल दिखाएँ। लोडिंग समय बढ़ाता है</string>
     <string name="continue_watching">देखना जारी रखें</string>
@@ -457,7 +456,7 @@
     <string name="export_playlist">प्लेलिस्ट को सेव करें</string>
     <string name="crashlog">क्रैश लॉग</string>
     <string name="never_show_again">यह दोबारा न दिखाएं</string>
-    <string name="update_information">जानकारी संशोधित करें</string>
+    <string name="update_information">अपडेट की जानकारी</string>
     <string name="mode_of_operation">संचालन विधि</string>
     <string name="import_format_list_of_urls">URL या वीडियो ID की सूची इम्पोर्ट करें</string>
     <string name="dialog_play_offline_title">यह वीडियो पहले से डाउनलोड है।</string>
@@ -473,7 +472,7 @@
     <string name="createNewPlaylist">नई प्लेलिस्ट बनाएँ</string>
     <string name="category_hook">हुक/अभिवादन</string>
     <string name="category_hook_summary">कहानी के ऐसे हुक जो दर्शकों का ध्यान खींचते हैं (अक्सर पहले सीन के तौर पर), जिसमें उसी वीडियो के बाद के हिस्सों या किसी सीरीज़ के आने वाले एपिसोड की घटनाओं की झलक दिखाई या बताई जाती है</string>
-    <string name="show_updates_summary">हर बार ऐप शुरू होने पर अपने-आप अपडेट्स की जाँच करें।</string>
+    <string name="show_updates_summary">ऐप शुरू होने पर, चुने गए अंतराल के अनुसार नया संस्करण खोजता है।</string>
     <string name="checking_frequency_15_minutes">15 मिनट</string>
     <string name="checking_frequency_30_minutes">30 मिनट</string>
     <string name="checking_frequency_60_minutes">60 मिनट</string>

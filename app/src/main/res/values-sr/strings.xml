@@ -125,8 +125,8 @@
     <string name="never">Никада</string>
     <string name="autoRotatePlayer">Аутоматски преко целог екрана</string>
     <string name="autoRotatePlayer_summary">Репродукција преко целог екрана, када се уређај окрене</string>
-    <string name="pure_theme">Чиста тема</string>
-    <string name="pure_theme_summary">Чиста бела/црна тема</string>
+    <string name="pure_theme">Дубока црна (OLED)</string>
+    <string name="pure_theme_summary">Штеди батерију на OLED екранима</string>
     <string name="data_saver_mode">Режим уштеде података</string>
     <string name="search_history_summary">Памћење претраге</string>
     <string name="watch_history_summary">Локално чувајте одгледане видео снимке</string>
@@ -281,7 +281,7 @@
     <string name="alternative_pip_controls">Алтернативне контроле слике у слици</string>
     <string name="alternative_pip_controls_summary">Прикажите само звук и контроле за прескакање у слици у слици уместо премотавања унапред и уназад</string>
     <string name="audio_only_mode">Режим плејера аудио снимка</string>
-    <string name="audio_only_mode_summary">Претворите LibreTube у музички плејер</string>
+    <string name="audio_only_mode_summary">Претворите Watube у музички плејер</string>
     <string name="concurrent_downloads_limit_reached">Достигнуто је ограничење максималног броја истовремених преузимања.</string>
     <string name="pinch_control_summary">Користите покрет штипања да бисте увећали/умањили приказ</string>
     <string name="unknown">Непознато</string>
@@ -345,7 +345,7 @@
     <string name="dubbed_audio_track">синхронизовано</string>
     <string name="change_playlist_description">Промени опис плејлисте</string>
     <string name="alphabetic">Абецедно</string>
-    <string name="no_fullscreen_resolution">Без резолуције преко целог екрана</string>
+    <string name="no_fullscreen_resolution">Резолуција ван целог екрана</string>
     <string name="home_tab_content">Садржај почетне картице</string>
     <string name="uploader_name">Име отпремаоца</string>
     <string name="tooltip_filter">Филтер</string>
@@ -396,7 +396,7 @@
     <string name="duration">Трајање</string>
     <string name="tooltip_watch_position">Позиција гледања</string>
     <string name="descriptive_audio_track">описно</string>
-    <string name="show_search_suggestions">Прикажи предлоге за претрагу</string>
+    <string name="show_search_suggestions">Прикажи предлоге за претрагу (онлајн)</string>
     <string name="duration_reversed">Трајање (обрнуто)</string>
     <string name="vote_for_segment">Гласај за сегмент</string>
     <string name="upvote">Гласај за</string>
@@ -441,7 +441,7 @@
     <string name="thumbnail_time">Време сличице</string>
     <string name="best_quality">Најбољи</string>
     <string name="external_download_provider">Пружалац спољног програма за преузимање</string>
-    <string name="external_download_provider_summary">Унесите назив пакета апликације коју желите да користите за преузимање видео записа. Оставите празно да бисте користили уграђени програм за преузимање LibreTube-а.</string>
+    <string name="external_download_provider_summary">Унесите назив пакета апликације коју желите да користите за преузимање видео записа. Оставите празно да бисте користили уграђени програм за преузимање Watube-а.</string>
     <string name="screenshot">Снимак екрана</string>
     <string name="local_stream_extraction_summary">Директно прикупљање информација о репродукцији видео снимака са YouTube-а без коришћења Piped-а.</string>
     <string name="local_stream_extraction">Прикупљање локалног стрима</string>

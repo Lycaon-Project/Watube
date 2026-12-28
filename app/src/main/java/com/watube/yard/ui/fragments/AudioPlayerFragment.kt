@@ -1,6 +1,7 @@
 package com.watube.yard.ui.fragments
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -36,7 +37,6 @@ import com.watube.yard.databinding.FragmentAudioPlayerBinding
 import com.watube.yard.enums.PlayerCommand
 import com.watube.yard.extensions.dpToPx
 import com.watube.yard.extensions.navigateVideo
-import com.watube.yard.extensions.normalize
 import com.watube.yard.extensions.seekBy
 import com.watube.yard.extensions.toID
 import com.watube.yard.extensions.togglePlayPauseState
@@ -66,8 +66,11 @@ import com.watube.yard.ui.sheets.PlayingQueueSheet
 import com.watube.yard.ui.sheets.SleepTimerSheet
 import com.watube.yard.ui.sheets.VideoOptionsBottomSheet
 import com.watube.yard.ui.tools.SleepTimer
+import com.watube.yard.ui.views.VolumeControl
 import com.watube.yard.util.DataSaverMode
 import com.watube.yard.util.PlayingQueue
+import com.watube.yard.util.liveDelayMs
+import com.watube.yard.util.returnToLive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -109,7 +112,8 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     }
 
     private fun updateChapterIndex() {
-        if (_binding == null) return
+        // nothing to follow without chapters: called again once the next metadata brings some
+        if (_binding == null || chaptersModel.chapters.isEmpty()) return
 
         scheduleChapterIndexUpdate(
             if (playerController?.isPlaying == true) CHAPTER_UPDATE_INTERVAL_PLAYING
@@ -129,6 +133,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     /** last values shown in the seek bar labels, used to skip redundant text layouts */
     private var lastDurationText: String? = null
     private var lastPositionText: String? = null
+    private var lastLiveState = false to false
 
     private var isPaused = !PlayerHelper.playAutomatically
 
@@ -143,7 +148,6 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        audioHelper = AudioHelper(requireContext())
 
         isOffline = requireArguments().getBoolean(IntentData.offlinePlayer)
 
@@ -286,10 +290,13 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             onLongTap()
         }
 
-        // update the currently shown volume
-        binding.volumeProgressBar.let { bar ->
-            bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
-        }
+        volumeControl = VolumeControl(
+            AudioHelper(requireContext()),
+            binding.volumeControls,
+            binding.volumeProgressBar,
+            binding.volumeImageView,
+            binding.volumeTextView
+        )
 
         if (!PlayerHelper.playAutomatically) updatePlayPauseButton()
 
@@ -493,7 +500,15 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     private fun initializeSeekBar() {
         listOf(binding.timeBar, binding.currentPosition, binding.duration).forEach { it.preferLowFrameRate() }
         binding.timeBar.addOnChangeListener { _, value, fromUser ->
-            if (fromUser) playerController?.seekTo(value.toLong() * 1000)
+            if (!fromUser) return@addOnChangeListener
+            val position = value.toLong() * 1000
+            playerController?.let {
+                val isLiveEdge = it.isCurrentMediaItemLive && it.liveDelayMs(position) == 0L
+                if (isLiveEdge) it.seekToDefaultPosition() else it.seekTo(position)
+            }
+        }
+        binding.currentPosition.setOnClickListener {
+            playerController?.takeIf { it.isCurrentMediaItemLive }?.returnToLive()
         }
         updateSeekBar()
     }
@@ -530,30 +545,32 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
      */
     private fun updateSeekBar() {
         val binding = _binding ?: return
+        val isLive = playerController?.isCurrentMediaItemLive == true
+        val liveDelay = if (isLive) playerController?.liveDelayMs() ?: 0 else 0
+        showLiveState(isLive, isBehind = liveDelay > 0)
+        if (isLive && liveDelay == 0L) {
+            // a live has no progress: the bar is full as long as playback follows it
+            binding.timeBar.value = binding.timeBar.valueTo
+            setTimeLabels(getString(R.string.live), "")
+            scheduleSeekBarUpdate(SEEK_BAR_UPDATE_INTERVAL_PAUSED)
+            return
+        }
         val duration = playerController?.duration?.takeIf { it > 0 } ?: let {
             // if there's no duration available, clear everything
             binding.timeBar.value = 0f
-            if (binding.duration.text.isNotEmpty()) {
-                binding.duration.text = ""
-                binding.currentPosition.text = ""
-                lastDurationText = null
-                lastPositionText = null
-            }
+            setTimeLabels("", "")
             scheduleSeekBarUpdate(SEEK_BAR_UPDATE_INTERVAL_PAUSED)
             return
         }
         val currentPosition = playerController?.currentPosition?.toFloat() ?: 0f
 
-        // only write the labels when they change to avoid a text layout every tick
-        val durationText = DateUtils.formatElapsedTime(duration / 1000)
-        if (durationText != lastDurationText) {
-            lastDurationText = durationText
-            binding.duration.text = durationText
-        }
-        val positionText = DateUtils.formatElapsedTime((currentPosition / 1000).toLong())
-        if (positionText != lastPositionText) {
-            lastPositionText = positionText
-            binding.currentPosition.text = positionText
+        if (isLive) {
+            setTimeLabels(getString(R.string.live), "-${DateUtils.formatElapsedTime(liveDelay / 1000)}")
+        } else {
+            setTimeLabels(
+                DateUtils.formatElapsedTime((currentPosition / 1000).toLong()),
+                DateUtils.formatElapsedTime(duration / 1000)
+            )
         }
 
         // update the time bar current value and maximum value
@@ -565,9 +582,54 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         )
 
         scheduleSeekBarUpdate(
-            if (playerController?.isPlaying == true) SEEK_BAR_UPDATE_INTERVAL_PLAYING
+            if (playerController?.isPlaying == true) nextSeekBarChange(currentPosition.toLong(), duration)
             else SEEK_BAR_UPDATE_INTERVAL_PAUSED
         )
+    }
+
+    /** Only writes the labels when they change, to avoid a text layout every tick. */
+    private fun setTimeLabels(position: String, duration: String) {
+        if (duration != lastDurationText) {
+            lastDurationText = duration
+            binding.duration.text = duration
+        }
+        if (position != lastPositionText) {
+            lastPositionText = position
+            binding.currentPosition.text = position
+        }
+    }
+
+    /** The mark of a live stream, as in the video player: a dot, faded once the user went back. */
+    private fun showLiveState(isLive: Boolean, isBehind: Boolean) {
+        val state = isLive to isBehind
+        if (state == lastLiveState) return
+        lastLiveState = state
+
+        val context = requireContext()
+        val dot = if (isLive) context.getDrawable(R.drawable.watube_live_dot)?.mutate() else null
+        if (isBehind) dot?.setTint(binding.duration.currentTextColor)
+        binding.currentPosition.compoundDrawablePadding = LIVE_DOT_GAP_DP.dpToPx()
+        binding.currentPosition.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null)
+
+        val color = if (isLive) {
+            context.getColor(R.color.watube_live)
+        } else {
+            ThemeHelper.getThemeColor(context, androidx.appcompat.R.attr.colorPrimary)
+        }
+        binding.timeBar.trackActiveTintList = ColorStateList.valueOf(color)
+        binding.timeBar.thumbTintList = ColorStateList.valueOf(color)
+    }
+
+    /**
+     * Battery: time until something changes on screen, the thumb moving by a pixel or the elapsed
+     * second, whichever comes first. An hour-long mix moves it by a pixel every few seconds.
+     */
+    private fun nextSeekBarChange(position: Long, duration: Long): Long {
+        val speed = playerController?.playbackParameters?.speed ?: 1f
+        val pixel = duration / binding.timeBar.trackWidth.coerceAtLeast(1)
+        val second = SECOND_MS - position % SECOND_MS
+        return (minOf(maxOf(pixel, SEEK_BAR_UPDATE_INTERVAL_PLAYING), second) / speed).toLong()
+            .coerceAtLeast(SEEK_BAR_MIN_DELAY)
     }
 
     private fun updatePlayPauseButton() {
@@ -609,6 +671,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
                         JsonHelper.json.decodeFromString(it)
                     }
                 chaptersModel.chaptersLiveData.value = chapters
+                updateChapterIndex()
             }
         })
         playerController?.mediaMetadata?.let { updateStreamInfo(it) }
@@ -619,6 +682,7 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             }
 
         updatePlayPauseButton()
+        updateChapterIndex()
         initializeSeekBar()
     }
 
@@ -626,6 +690,11 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         super.onDestroyView()
         // stop the seek bar and chapter polling loops
         handler.removeCallbacksAndMessages(null)
+        volumeControl = null
+        // a new view starts with neither
+        lastLiveState = false to false
+        lastDurationText = null
+        lastPositionText = null
         _binding = null
     }
 
@@ -644,55 +713,38 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     // endregion
 
     // region Player Gestures
-    private lateinit var audioHelper: AudioHelper
+    private var volumeControl: VolumeControl? = null
 
     override fun onSwipe(distanceY: Float) {
         if (!PlayerHelper.swipeGestureEnabled) return
 
-        binding.volumeControls.isVisible = true
-        updateVolume(distanceY)
+        volumeControl?.move(distanceY / VOLUME_SWIPE_LENGTH_PX)
     }
 
     override fun onSwipeEnd() {
         if (!PlayerHelper.swipeGestureEnabled) return
 
-        binding.volumeControls.isGone = true
-    }
-
-    private fun updateVolume(distance: Float) {
-        val bar = binding.volumeProgressBar
-        binding.volumeControls.apply {
-            if (isGone) {
-                isVisible = true
-                // Volume could be changed using other mediums, sync progress
-                // bar with new value.
-                bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
-            }
-        }
-
-        if (bar.progress == 0) {
-            binding.volumeImageView.setImageResource(
-                when {
-                    distance > 0 -> R.drawable.ic_volume_up
-                    else -> R.drawable.ic_volume_off
-                }
-            )
-        }
-        bar.incrementProgressBy(distance.toInt() / 3)
-        audioHelper.deviceVolume = bar.progress.toFloat() / bar.max
-
-        binding.volumeTextView.text = "${bar.progress.normalize(0, bar.max, 0, 100)}"
+        volumeControl?.hide()
     }
     // endregion
 
     companion object {
+        // region Player Gestures
+        private const val LIVE_DOT_GAP_DP = 4f
+
+        // Swipe that goes through the whole volume range
+        private const val VOLUME_SWIPE_LENGTH_PX = 300f
+        // endregion
+
         // region Background Playback
         private const val SEEK_BAR_UPDATE_INTERVAL_PLAYING = 200L
         private const val SEEK_BAR_UPDATE_INTERVAL_PAUSED = 500L
+        private const val SEEK_BAR_MIN_DELAY = 50L
+        private const val SECOND_MS = 1000L
         // endregion
 
         // region Chapters
-        private const val CHAPTER_UPDATE_INTERVAL_PLAYING = 200L
+        private const val CHAPTER_UPDATE_INTERVAL_PLAYING = 500L
         private const val CHAPTER_UPDATE_INTERVAL_PAUSED = 1000L
         // endregion
 

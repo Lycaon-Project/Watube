@@ -157,14 +157,14 @@
     <string name="never">Nikdy</string>
     <string name="autoRotatePlayer">Automaticky na celou obrazovku</string>
     <string name="autoRotatePlayer_summary">Při otočení přepnout přehrávání na celou obrazovku</string>
-    <string name="pure_theme">Čistý motiv</string>
-    <string name="pure_theme_summary">Čistě bílý/černý motiv</string>
+    <string name="pure_theme">Hluboká černá (OLED)</string>
+    <string name="pure_theme_summary">Šetří baterii na displejích OLED</string>
     <string name="data_saver_mode">Režim úspory dat</string>
     <string name="data_saver_mode_summary">Přeskočit miniatury a další obrázky</string>
     <string name="search_history_summary">Pamatovat si vyhledávání</string>
     <string name="system_caption_style">Systémový styl titulků</string>
     <string name="none">Žádné</string>
-    <string name="seek_increment">Násobek hledání</string>
+    <string name="seek_increment">Krok přetáčení</string>
     <string name="pauseOnScreenOff">Automatické pozastavení</string>
     <string name="pauseOnScreenOff_summary">Pozastavit přehrávání při vypnutí obrazovky</string>
     <string name="clonePlaylist">Duplikovat playlist</string>
@@ -250,7 +250,7 @@
     <string name="volume">Hlasitost</string>
     <string name="swipe_controls_summary">Přejeďte prstem pro upravení jasu a hlasitosti v režimu celé obrazovky</string>
     <string name="no_comments_available">Toto video nemá žádné komentáře.</string>
-    <string name="double_tap_seek">Dvojitým klepnutím vyhledáte</string>
+    <string name="double_tap_seek">Dvojité klepnutí pro přetočení</string>
     <string name="captions_size">Velikost titulků</string>
     <string name="comments_disabled">Komentáře jsou zakázány autorem videa.</string>
     <string name="double_tap_seek_summary">Klepnutím dvakrát vlevo nebo vpravo přetočíte pozici přehrávače zpět nebo dopředu</string>
@@ -285,7 +285,7 @@
     <string name="unknown">Neznámý</string>
     <string name="resume">Pokračovat</string>
     <string name="audio_only_mode">Režim pouze zvuku</string>
-    <string name="audio_only_mode_summary">Proměňte LibreTube v hudební přehrávač</string>
+    <string name="audio_only_mode_summary">Proměňte Watube v hudební přehrávač</string>
     <string name="sleep_timer">Časovač spánku</string>
     <string name="skip_silence">Přeskočit ticho</string>
     <string name="help">Nápověda</string>
@@ -331,7 +331,7 @@
     <string name="playlist_description">Popis playlistu</string>
     <string name="emptyPlaylistDescription">Popis playlistu nemůže být prázdný</string>
     <string name="change_playlist_description">Změnit popis playlistu</string>
-    <string name="show_search_suggestions">Zobrazit návrhy vyhledávání</string>
+    <string name="show_search_suggestions">Zobrazit návrhy vyhledávání (online)</string>
     <string name="off">Vypnuto</string>
     <string name="manual">Ruční</string>
     <string name="automatic">Automatické</string>
@@ -436,7 +436,7 @@
     <string name="thumbnail_time">Čas miniatury</string>
     <string name="best_quality">Nejlepší</string>
     <string name="external_download_provider">Externí poskytovatel stahování</string>
-    <string name="external_download_provider_summary">Zadejte název balíčku aplikace, kterou chcete použít pro stahování videí. Ponechte prázdné pro použití vestavěné služby stahování LibreTube.</string>
+    <string name="external_download_provider_summary">Zadejte název balíčku aplikace, kterou chcete použít pro stahování videí. Ponechte prázdné pro použití vestavěné služby stahování Watube.</string>
     <string name="screenshot">Snímek obrazovky</string>
     <string name="local_stream_extraction">Lokální extrakce streamu</string>
     <string name="local_stream_extraction_summary">Přímo načítá informace o přehrávání videa z YouTube bez použití služby Piped.</string>
@@ -499,7 +499,7 @@
     </plurals>
     <string name="sort_channel">Název kanálu</string>
     <string name="sort_size">Velikost</string>
-    <string name="show_updates_summary">Automaticky kontrolovat aktualizace po každém spuštění aplikace.</string>
+    <string name="show_updates_summary">Při spuštění aplikace hledá novou verzi, podle zvolené četnosti.</string>
     <string name="ungrouped_channels">Neseskupené</string>
     <string name="ungrouped_channels_with_count">Neseskupené (%1$d)</string>
     <string name="long_press_fast_forward">Rychlé přetočení vpřed při podržení</string>

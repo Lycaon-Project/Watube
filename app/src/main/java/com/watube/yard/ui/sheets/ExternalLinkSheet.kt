@@ -10,6 +10,7 @@ import androidx.core.text.buildSpannedString
 import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.setFragmentResult
+import androidx.lifecycle.lifecycleScope
 import com.watube.yard.R
 import com.watube.yard.constants.IntentData
 import com.watube.yard.databinding.ExternalLinkSheetBinding
@@ -18,13 +19,15 @@ import com.watube.yard.helpers.ClipboardHelper
 import com.watube.yard.helpers.ContextHelper
 import com.watube.yard.helpers.IntentHelper
 import com.watube.yard.util.ExternalLink
+import com.watube.yard.util.UnsafeSites
+import kotlinx.coroutines.launch
 
 // region Privacy
 /**
  * Asked before a link of a description or a comment leaves the app: the real destination, in
  * plain ASCII and with the registered name set apart, whether the link is encrypted, whether
- * its name imitates another, and the trackers taken out. Opening is the caller's job, through
- * [REQUEST_KEY], with the link cleaned of its trackers.
+ * its name imitates another or is a site reported as dangerous, and the trackers taken out.
+ * Opening is the caller's job, through [REQUEST_KEY], with the link cleaned of its trackers.
  */
 class ExternalLinkSheet : ExpandedBottomSheet(R.layout.external_link_sheet) {
 
@@ -39,6 +42,9 @@ class ExternalLinkSheet : ExpandedBottomSheet(R.layout.external_link_sheet) {
 
         showDestination(binding, link)
         showNotes(binding, link)
+        viewLifecycleOwner.lifecycleScope.launch {
+            binding.linkUnsafe.isVisible = UnsafeSites.contains(requireContext().applicationContext, link.host)
+        }
         binding.linkFull.text = link.url
 
         binding.linkOpen.setOnClickListener {

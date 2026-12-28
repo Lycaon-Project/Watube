@@ -24,12 +24,12 @@ android {
         minSdk = 31
         targetSdk = 37
 
-        // The express release after 26.11 carries the name of its mascot, VireoBoo: shown next to
-        // the version ("Watube 26.12 · Vireo", About and settings), never in versionName, which
-        // the in-app update check compares with the name of the latest GitHub release.
-        versionCode = 6212
-        versionName = "26.13"
-        buildConfigField("String", "RELEASE_NAME", "\"Vireo Fix\"")
+        // RELEASE_NAME is an optional nickname shown next to the version ("26.12 · Vireo", About
+        // and settings), empty for none. Never put it in versionName, which the in-app update
+        // check compares with the name of the latest GitHub release.
+        versionCode = 6300
+        versionName = "27.0"
+        buildConfigField("String", "RELEASE_NAME", "\"\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
@@ -72,7 +72,6 @@ android {
     }
 
     compileOptions {
-        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_25
         targetCompatibility = JavaVersion.VERSION_25
     }
@@ -96,9 +95,7 @@ android {
         // serve the full runtime / protoc), and DebugProbesKt.bin is only loaded by the
         // kotlinx-coroutines debug agent: none of them is used at runtime.
         resources.excludes += listOf(
-            // translations of Rhino's internal error messages (never shown, the English base
-            // stays) and of a BouncyCastle certificate path reviewer Watube does not use
-            "org/mozilla/javascript/resources/Messages_*.properties",
+            // translations of a BouncyCastle certificate path reviewer Watube does not use
             "org/bouncycastle/x509/CertPathReviewerMessages*.properties",
             "google/protobuf/*.proto",
             "src/google/protobuf/*.proto",
@@ -177,7 +174,6 @@ dependencies {
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.collection)
-    implementation(libs.androidx.media)
     implementation(libs.androidx.swiperefreshlayout)
 
     /* Android Lifecycle */
@@ -205,14 +201,15 @@ dependencies {
     implementation(libs.kotlinx.datetime)
     implementation(libs.converter.kotlinx.serialization)
     implementation(libs.google.protobuf.javalite)
-    implementation(libs.google.protobuf.kotlin.lite)
 
     /* NewPipe Extractor */
     // also the JSON code the app reads the player response with (org.schabi.newpipe.extractor.json)
-    implementation(libs.newpipeextractor)
+    implementation(libs.newpipeextractor) {
+        // its JavaScript engine: Watube never runs a script received from the network
+        exclude(group = "org.mozilla", module = "rhino")
+    }
 
     /* Coil */
-    coreLibraryDesugaring(libs.desugaring)
     implementation(libs.coil)
     implementation(libs.coil.network.okhttp)
 

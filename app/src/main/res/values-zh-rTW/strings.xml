@@ -194,7 +194,7 @@
     <string name="never">永不</string>
     <string name="always">總是</string>
     <string name="autoRotatePlayer">自動全螢幕</string>
-    <string name="pure_theme">純粹主題</string>
+    <string name="pure_theme">純黑（OLED）</string>
     <string name="autoRotatePlayer_summary">裝置旋轉後自動全螢幕</string>
     <string name="data_saver_mode_summary">跳過縮圖和其他圖片</string>
     <string name="data_saver_mode">數據節省模式</string>
@@ -218,7 +218,7 @@
     <string name="download_channel_name">下載服務</string>
     <string name="livestreams">直播</string>
     <string name="playback_pitch">音高</string>
-    <string name="pure_theme_summary">純粹白/黑主題</string>
+    <string name="pure_theme_summary">在 OLED 螢幕上更省電</string>
     <string name="watch_positions_title">記住播放位置</string>
     <string name="reset_watch_positions">重設</string>
     <string name="none">無</string>
@@ -274,7 +274,7 @@
     <string name="trends">熱門影片</string>
     <string name="featured">精選影片</string>
     <string name="audio_only_mode">純音訊模式</string>
-    <string name="audio_only_mode_summary">將LibreTube變成音樂播放器</string>
+    <string name="audio_only_mode_summary">將Watube變成音樂播放器</string>
     <string name="no_subtitle">無字幕</string>
     <string name="download_paused">下載暫停</string>
     <string name="layout">版面</string>
@@ -294,7 +294,7 @@
     <string name="seek_increment">快轉幅度</string>
     <string name="import_playlists">匯入播放清單</string>
     <string name="alternative_pip_controls">另一種畫中畫控制模式</string>
-    <string name="alternative_pip_controls_summary">只顯示音訊，跳過畫中畫的前進後退控制</string>
+    <string name="alternative_pip_controls_summary">在畫中畫中顯示僅音訊與跳過按鈕，取代快轉與倒轉</string>
     <string name="all_caught_up_summary">您已經看完了所有影片</string>
     <string name="mark_as_watched">標記為已觀看</string>
     <string name="normal_views">%1$s 次觀看%2$s</string>
@@ -336,7 +336,7 @@
     <string name="playlist_description">播放清單描述</string>
     <string name="change_playlist_description">變更播放清單描述</string>
     <string name="emptyPlaylistDescription">播放清單描述不能為空</string>
-    <string name="show_search_suggestions">顯示搜尋建議</string>
+    <string name="show_search_suggestions">顯示搜尋建議（線上）</string>
     <string name="off">關閉</string>
     <string name="manual">手動</string>
     <string name="automatic">自動</string>
@@ -442,7 +442,7 @@
     <string name="thumbnail_time">縮圖時間</string>
     <string name="best_quality">最佳</string>
     <string name="external_download_provider">外部下載提供者</string>
-    <string name="external_download_provider_summary">輸入您要用於下載影片的應用程式軟體包名稱。留空以使用 LibreTube 的內建下載程式。</string>
+    <string name="external_download_provider_summary">輸入您要用於下載影片的應用程式軟體包名稱。留空以使用 Watube 的內建下載程式。</string>
     <string name="screenshot">螢幕截圖</string>
     <string name="pip">畫中畫</string>
     <string name="local_stream_extraction">本機串流擷取</string>
@@ -498,7 +498,7 @@
     <plurals name="sleep_timer_chip_minutes">
         <item quantity="other">%d 分鐘</item>
     </plurals>
-    <string name="show_updates_summary">每次啟動應用程式時自動檢查更新。</string>
+    <string name="show_updates_summary">依所選頻率，在應用程式啟動時檢查新版本。</string>
     <string name="sort_channel">頻道名稱</string>
     <string name="sort_size">大小</string>
     <string name="ungrouped_channels">未分組</string>

@@ -156,7 +156,6 @@
     <string name="instance_frontend_url">ইনষ্টেন্স ফ্ৰন্টএণ্ডৰ URL (ঐচ্ছিক)</string>
     <string name="quality">গুণমান</string>
     <string name="behavior">আচৰণ</string>
-    <string name="seek_increment">সন্ধানৰ বৃদ্ধি</string>
     <string name="pauseOnScreenOff">স্বয়ংক্ৰিয় ৰখা</string>
     <string name="pauseOnScreenOff_summary">পৰ্দা বন্ধ হ’লে প্লেবেক ৰখক</string>
     <string name="clonePlaylist">প্লেলিষ্ট ক্ল’ন কৰক</string>
@@ -184,8 +183,7 @@
     <string name="never">কেতিয়াও নহয়</string>
     <string name="autoRotatePlayer">স্বয়ংক্ৰিয় পূৰ্ণপৰ্দা</string>
     <string name="autoRotatePlayer_summary">ডিভাইচ ঘূৰালে পূৰ্ণপৰ্দাত প্লেবেক</string>
-    <string name="pure_theme">পিউৰ থীম</string>
-    <string name="pure_theme_summary">পিউৰ বগা/ক’লা থীম</string>
+    <string name="pure_theme">গাঢ় ক’লা (OLED)</string>
     <string name="data_saver_mode">ডেটা-ছেভাৰ মোড</string>
     <string name="data_saver_mode_summary">থাম্বনেইল আৰু অন্য চিত্ৰ এৰাই চলক</string>
     <string name="search_history_summary">সন্ধান মনত ৰাখক</string>
@@ -293,7 +291,6 @@
     <string name="comments_disabled">আপলোডাৰে মন্তব্য নিষ্ক্ৰিয় কৰিছে।</string>
     <string name="no_comments_available">এই ভিডিঅ’ত কোনো মন্তব্য নাই।</string>
     <string name="captions_size">কেপচনৰ আকাৰ</string>
-    <string name="double_tap_seek">দ্বি-টেপৰ জৰিয়তে সন্ধান</string>
     <string name="double_tap_seek_summary">প্লেয়াৰৰ অৱস্থান পিছুৱাই বা আগুৱাই যাবলৈ বাওঁ বা সোঁফালে দুবাৰ টেপ কৰক</string>
     <string name="all_caught_up">সকলো চোৱা শেষ</string>
     <string name="all_caught_up_summary">আপুনি সকলো নতুন ভিডিঅ’ চাইছে</string>
@@ -317,7 +314,6 @@
     <string name="rewind">পিছুৱাওক</string>
     <string name="forward">আগুৱাওক</string>
     <string name="alternative_pip_controls">বিকল্প পিআইপি নিয়ন্ত্ৰণ</string>
-    <string name="alternative_pip_controls_summary">আগুৱাওক আৰু পিছুৱাওকৰ সলনি পিআইপিত কেৱল অডিঅ’ আৰু এৰাই যোৱা নিয়ন্ত্ৰণ দেখুৱাওক</string>
     <string name="audio_only_mode">কেৱল অডিঅ’ মোড</string>
     <string name="audio_only_mode_summary">লিব্ৰেটিউবক মিউজিক প্লেয়াৰলৈ পৰিণত কৰক</string>
     <string name="sleep_timer">ঘুমৰ টাইমাৰ</string>
@@ -368,7 +364,6 @@
     <string name="uploader_name">আপলোডাৰৰ নাম</string>
     <string name="duration_span">সময়কাল: %1$s</string>
     <string name="remove_watched_videos">চোৱা ভিডিঅ’ আঁতৰাওক</string>
-    <string name="no_fullscreen_resolution">পূৰ্ণপৰ্দা গুণমান নাই</string>
     <string name="same_as_fullscreen">পূৰ্ণপৰ্দাৰ দৰে</string>
     <string name="segment_submitted">খণ্ড জমা দিয়া হৈছে</string>
     <string name="vote_for_segment">খণ্ডৰ বাবে ভোট দিয়ক</string>
@@ -394,7 +389,7 @@
     <string name="export_playlists_to">প্লেলিষ্ট এক্সপ’ৰ্টৰ গন্তব্য</string>
     <string name="import_format_list_of_urls">URL বা ভিডিঅ’ আইডিৰ তালিকা</string>
     <string name="home_tab_content">মুখ্যপৃষ্ঠাৰ টেবৰ সামগ্ৰী</string>
-    <string name="show_search_suggestions">সন্ধানৰ পৰামৰ্শ দেখুৱাওক</string>
+    <string name="show_search_suggestions">সন্ধানৰ পৰামৰ্শ দেখুৱাওক (অনলাইন)</string>
     <string name="unknown_audio_language">অজ্ঞাত অডিঅ’ ভাষা</string>
     <string name="unknown_audio_track_type">অজ্ঞাত অডিঅ’ ট্ৰেকৰ প্ৰকাৰ</string>
     <string name="original_or_main_audio_track">মূল বা প্ৰধান</string>

@@ -130,7 +130,7 @@
     <string name="quality">Kalite</string>
     <string name="behavior">Davranış</string>
     <string name="instance_frontend_url">Sunucu ön ucunun internet adresi (isteğe bağlı)</string>
-    <string name="seek_increment">Arama artışı</string>
+    <string name="seek_increment">Sarma adımı</string>
     <string name="pauseOnScreenOff">Otomatik duraklatma</string>
     <string name="pauseOnScreenOff_summary">Ekran kapatılınca oynatmayı duraklat</string>
     <string name="clonePlaylist">Oynatma listesini kopyala</string>
@@ -163,8 +163,8 @@
     <string name="never">Hiçbir zaman</string>
     <string name="autoRotatePlayer">Otomatik tam ekran</string>
     <string name="autoRotatePlayer_summary">Cihaz yan döndürüldüğünde tam ekran oynat</string>
-    <string name="pure_theme">Saf tema</string>
-    <string name="pure_theme_summary">Saf beyaz/siyah tema</string>
+    <string name="pure_theme">Derin siyah (OLED)</string>
+    <string name="pure_theme_summary">OLED ekranlarda pil tasarrufu sağlar</string>
     <string name="data_saver_mode">Veri tasarrufu modu</string>
     <string name="search_history_summary">Kaydedilen aramalar</string>
     <string name="watch_history_summary">İzlenen videoları yerel olarak takip edin</string>
@@ -256,7 +256,7 @@
     <string name="no_comments_available">Bu videoda hiç yorum yok.</string>
     <string name="all_caught_up_summary">Tüm yeni videoları gördünüz</string>
     <string name="captions_size">Altyazı boyutu</string>
-    <string name="double_tap_seek">Aramak için iki kez dokun</string>
+    <string name="double_tap_seek">İleri / geri sarmak için iki kez dokun</string>
     <string name="double_tap_seek_summary">Oynatıcı konumunu ileri veya geri sarmak için sola veya sağa iki kez dokun</string>
     <string name="all_caught_up">Hepsi görüldü</string>
     <string name="import_playlists">Oynatma listelerini içe aktar</string>
@@ -274,7 +274,7 @@
     <string name="add_to_bookmarks">Yer imlerine ekle</string>
     <string name="pause">Duraklat</string>
     <string name="rewind">Geri sar</string>
-    <string name="alternative_pip_controls_summary">Resim içinde resim modundayken ileri ve geri sarmak yerine yalnızca sesi oynat ve denetimleri atla</string>
+    <string name="alternative_pip_controls_summary">Resim içinde resim modunda ileri ve geri sarma yerine yalnızca ses ve atlama düğmelerini göster</string>
     <string name="unknown">Bilinmeyen</string>
     <string name="concurrent_downloads_limit_reached">Aynı anda maksimum indirme sınırına ulaşıldı.</string>
     <string name="resume">Devam</string>
@@ -283,7 +283,7 @@
     <string name="alternative_pip_controls">Alternatif PiP (RiR) denetimleri</string>
     <string name="pinch_control">Kıstırma denetimi</string>
     <string name="audio_only_mode">Sadece ses modu</string>
-    <string name="audio_only_mode_summary">LibreTube uygulamasını bir müzik çalara dönüştürün</string>
+    <string name="audio_only_mode_summary">Watube uygulamasını bir müzik çalara dönüştürün</string>
     <string name="no_subtitle">Alt yazı yok</string>
     <string name="download_paused">İndirme duraklatıldı</string>
     <string name="download_completed">İndirme tamamlandı</string>
@@ -339,7 +339,7 @@
     <string name="emptyPlaylistDescription">Oynatma listesi açıklaması boş bırakılamaz</string>
     <string name="shorts_notifications">Kısa videolar için bildirimler</string>
     <string name="sb_custom_colors_summary">SponsorBlock kısımları için özel renkler özelliğini açar veya kapatır</string>
-    <string name="show_search_suggestions">Arama önerilerini göster</string>
+    <string name="show_search_suggestions">Arama önerilerini göster (online)</string>
     <string name="category_highlight_summary">Video başlığı, küçük resim veya videonun en ilginç kısmı. Bölümler kısmında üzerine dokunarak ilgili bölüme gidebilirsiniz</string>
     <string name="change_playlist_description">Oynatma listesi açıklamasını değiştir</string>
     <string name="screen_orientation">Ekran yönü</string>
@@ -407,7 +407,7 @@
     <string name="same_as_fullscreen">Tam ekran ile aynı</string>
     <string name="vote_for_segment">Bölüm için oy ver</string>
     <string name="upvote">Olumlu</string>
-    <string name="no_fullscreen_resolution">Tam ekran çözünürlüğü yok</string>
+    <string name="no_fullscreen_resolution">Tam ekran dışındaki çözünürlük</string>
     <string name="segment_submitted">Bölüm gönderildi</string>
     <string name="downvote">Olumsuz</string>
     <string name="add_to_group">Gruba ekle</string>
@@ -439,7 +439,7 @@
     <string name="thumbnail_time">Küçük resim zamanı</string>
     <string name="best_quality">En iyi</string>
     <string name="external_download_provider">Harici indirme sağlayıcısı</string>
-    <string name="external_download_provider_summary">Video indirmek için kullanmak istediğiniz uygulamanın paket adını girin. LibreTube\'un dahili indiricisini kullanmak için boş bırakın.</string>
+    <string name="external_download_provider_summary">Video indirmek için kullanmak istediğiniz uygulamanın paket adını girin. Watube\'un dahili indiricisini kullanmak için boş bırakın.</string>
     <string name="screenshot">Ekran Görüntüsü</string>
     <string name="pip">RiR</string>
     <string name="local_stream_extraction">Yerel akış çıkarımı</string>
@@ -450,7 +450,7 @@
     <string name="view_count">%1$s görüntüleme</string>
     <string name="dialog_play_offline_body">Videoyu indirme klasöründen oynatmak ister misiniz?</string>
     <string name="never_show_again">Bunu bir daha gösterme</string>
-    <string name="update_information">Güncellleme Bilgisi</string>
+    <string name="update_information">Güncelleme bilgisi</string>
     <string name="local_feed_extraction">Yerel akışı aktar</string>
     <string name="local_feed_extraction_summary">Akışı doğrudan YouTube\'dan alın. Bu önemli ölçüde daha yavaş olabilir.</string>
     <string name="upcoming">Yakında</string>
@@ -489,7 +489,7 @@
     <string name="backup_creation_failed">Yedekleme oluşturulamadı</string>
     <string name="category_hook">Giriş/Karşılama</string>
     <string name="category_hook_summary">İzleyicinin dikkatini çeken görüntüler için (genellikle ilk sahne olarak), aynı videonun ilerleyen bölümlerinden veya bir dizinin sonraki bölümlerinden ipuçları vererek</string>
-    <string name="show_updates_summary">Uygulama her başlatıldığında güncellemeleri otomatik olarak denetle.</string>
+    <string name="show_updates_summary">Uygulama açıldığında, seçilen sıklıkta yeni sürüm arar.</string>
     <string name="sort_channel">Kanal adı</string>
     <string name="sort_size">Boyut</string>
     <plurals name="minutes_left">
