@@ -179,8 +179,8 @@
     <string name="auth_instance">Instansi otentikasi</string>
     <string name="auth_instance_summary">Gunakan instansi yang lain untuk panggilan terotentikasi</string>
     <string name="chapters">Bab</string>
-    <string name="pure_theme">Tema murni</string>
-    <string name="pure_theme_summary">Tema putih/hitam murni</string>
+    <string name="pure_theme">Hitam pekat (OLED)</string>
+    <string name="pure_theme_summary">Menghemat baterai di layar OLED</string>
     <string name="data_saver_mode">Mode penghemat data</string>
     <string name="watch_history_summary">Simpan riwayat video yang ditonton secara lokal</string>
     <string name="system_caption_style">Gaya takarir sistem</string>
@@ -252,7 +252,7 @@
     <string name="no_comments_available">Video ini tidak memiliki komentar.</string>
     <string name="comments_disabled">Komentar dinonaktifkan oleh pengunggah.</string>
     <string name="captions_size">Ukuran takarir</string>
-    <string name="double_tap_seek">Ketuk dua kali untuk seek</string>
+    <string name="double_tap_seek">Ketuk dua kali untuk maju / mundur</string>
     <string name="double_tap_seek_summary">Ketuk dua kali pada sisi kiri atau kanan untuk mundur atau maju posisi pemain</string>
     <string name="all_caught_up_summary">Anda telah melihat semua video baru</string>
     <string name="all_caught_up">Sudah semuanya</string>
@@ -277,8 +277,8 @@
     <string name="forward">Maju</string>
     <string name="pause">Jeda</string>
     <string name="alternative_pip_controls">Kontrol gambar dalam gambar alternatif</string>
-    <string name="alternative_pip_controls_summary">Hanya tampilkan audio dan kontrol lewati dalam mode gambar dalam gambar daripada maju dan mundur</string>
-    <string name="audio_only_mode_summary">Jadikan LibreTube menjadi pemutar musik</string>
+    <string name="alternative_pip_controls_summary">Tampilkan tombol khusus audio dan lewati dalam gambar-dalam-gambar sebagai ganti maju dan mundur</string>
+    <string name="audio_only_mode_summary">Jadikan Watube menjadi pemutar musik</string>
     <string name="audio_only_mode">Mode hanya audio</string>
     <string name="no_subtitle">Tidak ada takarir</string>
     <string name="download_paused">Unduhan dijeda</string>
@@ -329,7 +329,7 @@
     <string name="playlist_description">Deskripsi daftar putar</string>
     <string name="emptyPlaylistDescription">Deskripsi daftar putar tidak bisa kosong</string>
     <string name="change_playlist_description">Ubah deskripsi daftar putar</string>
-    <string name="show_search_suggestions">Tampilkan saran pencarian</string>
+    <string name="show_search_suggestions">Tampilkan saran pencarian (online)</string>
     <string name="off">Mati</string>
     <string name="automatic">Otomatis</string>
     <string name="sb_custom_colors_summary">Mengaktifkan segmen warna kustom untuk segmen pemblokiran sponsor</string>
@@ -434,7 +434,7 @@
     <string name="title">Judul</string>
     <string name="best_quality">Terbaik</string>
     <string name="external_download_provider">Penyedia unduhan eksternal</string>
-    <string name="external_download_provider_summary">Masukkan nama paket apli yang Anda ingin gunakan untuk mengunduh video. Biarkan kosong untuk menggunakan pengunduh bawaan LibreTube.</string>
+    <string name="external_download_provider_summary">Masukkan nama paket apli yang Anda ingin gunakan untuk mengunduh video. Biarkan kosong untuk menggunakan pengunduh bawaan Watube.</string>
     <string name="import_watch_history">Impor riwayat tontonan</string>
     <string name="local_ryd">Pengekstrak Return YouTube Dislikes lokal</string>
     <string name="local_ryd_summary">Dapatkan informasi tidak suka secara langsung dari https://returnyoutubedislikeapi.com</string>
@@ -472,7 +472,7 @@
     <string name="include_timestamp_in_filename">Sertakan stempel waktu dalam nama berkas</string>
     <string name="category_hook">Pembuka / Salam Pembuka</string>
     <string name="category_hook_summary">Hook naratif untuk menarik perhatian penonton dengan menampilkan cuplikan atau petunjuk kejadian yang akan muncul di video ini atau episode berikutnya</string>
-    <string name="show_updates_summary">Periksa update secara otomatis setiap kali aplikasi dibuka.</string>
+    <string name="show_updates_summary">Mencari versi baru saat aplikasi dibuka, sesuai frekuensi yang dipilih.</string>
     <string name="checking_frequency_15_minutes">15 menit</string>
     <string name="checking_frequency_30_minutes">30 menit</string>
     <string name="checking_frequency_60_minutes">60 menit</string>

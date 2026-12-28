@@ -28,7 +28,7 @@
   <p>
     <a href="https://www.gnu.org/licenses/gpl-3.0.en.html"><img src="https://img.shields.io/badge/License-GPL_v3-1FD47E?style=for-the-badge&labelColor=15181C&logo=gnu&logoColor=white" alt="GPL-v3"></a>
     <a href="https://github.com/Lycaon-Project/Watube"><img src="https://img.shields.io/badge/Lycaon--Project-Watube-15181C?style=for-the-badge&labelColor=0E1013&logo=github&logoColor=white" alt="GitHub Lycaon-Project"></a>
-    <a href="https://github.com/Lycaon-Project/Watube/releases/latest"><img src="https://img.shields.io/badge/Release-26.12-1FD47E?style=for-the-badge&labelColor=15181C&logo=github&logoColor=white" alt="Latest release 26.11"></a>
+    <a href="https://github.com/Lycaon-Project/Watube/releases/latest"><img src="https://img.shields.io/badge/Release-27.0-1FD47E?style=for-the-badge&labelColor=15181C&logo=github&logoColor=white" alt="Latest release 27.0"></a>
   </p>
 
   <br>
@@ -128,9 +128,9 @@ The freshest work landing in Watube. **Watube 26.12** is about **battery life**,
 | 🪶 **Lighter app** | One 64-bit APK under 9 MB (it was 15.5 MB): only the code for today's phones is shipped, nothing is removed from the app itself. |
 | 🔎 **Spelling suggestions** | Tapping *Did you mean* or *Showing results for* now runs the search with the corrected spelling (it used to do nothing), and going back skips the misspelled results. |
 | ⏭️ **Quieter SponsorBlock button** | The skip button is a small *Skip* pill on the side, clear of the play button: it shows for a few seconds when a segment starts, then only with the player controls. |
-| 📦 **Up-to-date libraries** | Media3 1.11, current AndroidX, OkHttp 5.5, Coil 3.6 and protobuf 4.36; NewPipeExtractor built from Watube's own fork with the latest caption-track names and the jsoup security fix (CVE-2026-75140). Code and resources left over from Android 11 and older are removed. |
+| 📦 **Up-to-date libraries** | Media3 1.11, current AndroidX, OkHttp 5.5, Coil 3.7 and protobuf 4.37; NewPipeExtractor built from Watube's own fork with the latest caption-track names and the jsoup security fix (CVE-2026-75140). Unused libraries are gone, the extractor's JavaScript engine included, as well as what was left over from Android 11 and older. |
 | 🚫 **No proprietary Google code** | Google Play Services and its Cast SDK are **removed**: nothing in Watube talks to Play Services any more, and the build **refuses** them, even as an indirect dependency. Casting uses **Stolm**, Watube's own client written from the open Cast protocol: it only talks to devices that prove they are genuine, and the video reaches the TV through your phone, never from YouTube directly. |
-| 🔒 **Privacy by default** | Search suggestions come from your own history, on the device; online suggestions are an opt-in and never sent for a link, an e-mail address or a number. Nothing goes to a cloud backup. Connections use TLS 1.2/1.3 only. An option hides the app from screenshots and recordings. |
+| 🔒 **Privacy by default** | Search suggestions come from your own history, on the device; online suggestions are an opt-in and never sent for a link, an e-mail address or a number. Nothing goes to a cloud backup. Connections use TLS 1.2/1.3 only. Links lose their trackers before they open, and a dangerous site is pointed out first. An option hides the app from screenshots and recordings. |
 | 🎬 **Player polish** | In fullscreen landscape the seek bar sits back at the bottom edge, and the top buttons show their press ripple above the video instead of behind it. |
 | 📱 **Android 12 or newer** | Watube now requires **Android 12** (API 31); older versions are no longer supported. |
 | 🛡️ **Telemetry deleted, not disabled** | The platform playback metrics of Media3 are **cut out of the release build**, and the build **fails** if they come back. |
@@ -217,10 +217,10 @@ Watube isn't a reskin. Its differentiator is **engineering**: deep rendering and
 
 | | |
 | :--- | :--- |
-| **Language** | Kotlin 2.4.21 — 100% Kotlin, 0 Java |
+| **Language** | Kotlin 2.5.0 — 100% Kotlin, 0 Java |
 | **UI** | Material 3 Expressive, View system |
 | **Playback** | AndroidX Media3 / ExoPlayer |
-| **Build** | Gradle 9.9.2 · AGP 9.5.2 · JDK 25 |
+| **Build** | Gradle 9.9.4 · AGP 9.5.3 · JDK 25 |
 | **SDK** | minSdk 31 (Android 12) · compile/target SDK 37 (Android 17) |
 
 </details>
@@ -267,25 +267,28 @@ Think of it as the same promise, tuned for *daily comfort*.
 Ideas, bug reports, design, code cleanup or deep changes — all welcome. Read the **[contribution guide](CONTRIBUTING.md)** before you start. Every feature's code is marked with its name: the **[feature index](FEATURES.md)** tells you what to search for (`region Share`, `region Stolm`…).
 
 > [!IMPORTANT]
-> **🤖 AI policy — AI-assisted contributions are accepted.**
-> - ✅ **Recommended models:** **Claude Opus 5.5** (Anthropic) and **MiMo-V2.6-Flash** (Xiaomi, with [OpenCode](https://opencode.ai)).
-> - ⚠️ **Any other model:** not recommended.
-> - 🧑‍💻 **A human stays in charge:** read, understand and test everything the AI wrote, and state in your pull request which model you used.
+> **🤖 AI policy: checked by a human, or refused.**
+> - ⛔ **Raw AI output** is refused without review.
+> - ✅ **Useful contributions** that were checked, verified and tested are studied, then tested by the maintainers before any decision.
+> - 🧑‍💻 **Manual checks, proofreading and, where needed, rewriting by hand** are essential, and any use of AI is stated in the pull request.
 >
-> Why, and how the maintainer works with AI: **[AI policy](CONTRIBUTING.md#ai-policy)**.
+> Full text: **[AI policy](CONTRIBUTING.md#ai-policy)**.
 
 ```text
 1.  Open an issue        → discuss before you build
 2.  Fork & branch        → git checkout -b feature/your-feature-name
 3.  Follow the style     → Kotlin conventions, code in its feature region (FEATURES.md)
 4.  Test thoroughly      → make sure it actually works
-5.  Open a pull request  → clear description + AI model used, if any
+5.  Open a pull request  → clear description + how AI was used and checked, if at all
 ```
 
 **Commit style** — [conventional commits](https://www.conventionalcommits.org/) (`feat`, `fix`, `refactor`, `ci`, `chore`), e.g. `feat: add support for 120Hz displays`. Code follows the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html).
 
 > [!WARNING]
 > Issues that bypass the template are closed.
+
+> [!CAUTION]
+> **No prospecting.** Harvesting, profiling or contacting the people of this project for commercial purposes is refused: **[No Unsolicited Outreach Policy](NO_UNSOLICITED_OUTREACH_POLICY.md)**.
 
 <br>
 
@@ -361,7 +364,7 @@ Watube is **[Free Software](https://en.wikipedia.org/wiki/Free_software)** — u
 <summary><b>📜 Credits & acknowledgments</b></summary>
 <br>
 
-
+**Foundations**
 Watube is built on the original **LibreTube** project by the libre-tube team. We're grateful for their foundational work on a privacy-focused YouTube client and their contributions to open source.
 
 > **Important:** Watube is an independent project by Lycaon-Project. It is **not** affiliated with, endorsed by, or connected to the original LibreTube developers.

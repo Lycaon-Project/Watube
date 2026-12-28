@@ -105,12 +105,11 @@
     <string name="birdIcon">បក្សីដែលបានជំរុញ</string>
     <string name="appearance_summary">កែតម្រូវកម្មវិធីតាមការចូលចិត្តរបស់អ្នក</string>
     <string name="no_audio">គ្មានភ្លេង</string>
-    <string name="pure_theme_summary">ស្បែកស/ខ្មៅសុទ្ធ</string>
     <string name="network_wifi">មានតែនៅលើ Wi-Fi ប៉ុណ្ណោះ</string>
     <string name="normal_views">%1$s ទស្សនា%2$s</string>
     <string name="reset">ស្ដារបុរេជម្រើសឡើងវិញ</string>
     <string name="error_occurred">កំហុស</string>
-    <string name="pure_theme">ស្បែកសុទ្ធ</string>
+    <string name="pure_theme">ខ្មៅដិត (OLED)</string>
     <string name="default_subtitle_language">ភាសាអក្សររត់</string>
     <string name="network_metered">ម៉ែត្រ</string>
     <string name="instance_api_url">URL ទៅ API ឧបមា</string>
@@ -195,7 +194,6 @@
     <string name="addInstance">បន្ថែមឧបមា</string>
     <string name="flameIcon">អណ្តាតភ្លើងហោះ</string>
     <string name="playerAudioQuality">គុណភាពអូឌីយោ</string>
-    <string name="seek_increment">ការបង្កើនស្វែងរក</string>
     <string name="audio">អូឌីយោ</string>
     <string name="deleteAccount">លុបគណនី</string>
     <string name="pauseOnScreenOff_summary">ផ្អាកការចាក់សារថ្មី ខណៈអេក្រង់រលត់បិទ</string>

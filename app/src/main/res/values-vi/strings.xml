@@ -168,8 +168,8 @@
     <string name="auto_rotation">Tự động xoay</string>
     <string name="portrait">Dọc</string>
     <string name="chapters">Phân đoạn</string>
-    <string name="pure_theme">Theme thuần túy</string>
-    <string name="pure_theme_summary">Theme trắng/đen thuần túy</string>
+    <string name="pure_theme">Đen sâu (OLED)</string>
+    <string name="pure_theme_summary">Tiết kiệm pin trên màn hình OLED</string>
     <string name="data_saver_mode">Chế độ tiết kiệm dữ liệu</string>
     <string name="data_saver_mode_summary">Bỏ qua hình thu nhỏ và các hình ảnh khác</string>
     <string name="search_history_summary">Nhớ hoạt động tìm kiếm</string>
@@ -275,16 +275,16 @@
     <string name="double_tap_seek">Nhấn đúp để tua</string>
     <string name="double_tap_seek_summary">Nhấn hai lần vào bên trái hoặc bên phải để tua lại hoặc tua tới vị trí của trình phát</string>
     <string name="auto_fullscreen_shorts">Tự động phóng to khi mở đoạn phim ngắn</string>
-    <string name="show_search_suggestions">Hiển thị gợi ý tìm kiếm</string>
+    <string name="show_search_suggestions">Hiển thị gợi ý tìm kiếm (online)</string>
     <string name="chapters_videoHighlight">Đoạn phim nổi bật</string>
     <string name="automatic">Tự động</string>
     <string name="play_automatically_summary">Bắt đầu phát đoạn phim tự động khi chọn</string>
     <string name="invalid_color">Đã nhập giá trị màu không hợp lệ!</string>
     <string name="off">Tắt</string>
     <string name="fullscreen_gestures">Cử chỉ vào/thoát toàn màn hình</string>
-    <string name="alternative_pip_controls_summary">Chỉ hiển thị âm thanh và bỏ qua các điều khiển trong HtH thay vì tua đi và tua lại</string>
+    <string name="alternative_pip_controls_summary">Hiển thị nút chỉ âm thanh và nút bỏ qua trong HtH thay cho tua tới và tua lùi</string>
     <string name="home_tab_content">Nội dung thẻ trang chủ</string>
-    <string name="audio_only_mode_summary">Biến LibreTube thành một trình phát nhạc</string>
+    <string name="audio_only_mode_summary">Biến Watube thành một trình phát nhạc</string>
     <string name="sb_custom_colors">Tùy chỉnh màu phân đoạn</string>
     <string name="app_backup">Sao lưu ứng dụng</string>
     <string name="sleep_timer">Hẹn giờ ngủ</string>
@@ -368,7 +368,7 @@
     <string name="tooltip_locked">Khóa trình phát</string>
     <string name="remove_watched_videos">Xóa đoạn phim đã xem</string>
     <string name="tooltip_play">Phát</string>
-    <string name="no_fullscreen_resolution">Không có độ phân giải toàn màn hình</string>
+    <string name="no_fullscreen_resolution">Độ phân giải khi không toàn màn hình</string>
     <string name="uploader_name">Tên người tải lên</string>
     <string name="tooltip_filter">Lọc</string>
     <string name="tooltip_unlocked">Mở khóa trình phát</string>
@@ -449,7 +449,7 @@
     <string name="category_exclusive_access">Nội dung độc quyền</string>
     <string name="category_hook">Lời câu đẫn/Lời chào</string>
     <string name="upcoming">Sắp công chiếu</string>
-    <string name="show_updates_summary">Kiểm tra cập nhật mỗi khi mở ứng dụng.</string>
+    <string name="show_updates_summary">Tìm phiên bản mới khi mở ứng dụng, theo tần suất đã chọn.</string>
     <string name="checking_frequency_15_minutes">15 phút</string>
     <string name="checking_frequency_30_minutes">30 phút</string>
     <string name="checking_frequency_60_minutes">60 phút</string>
@@ -468,7 +468,7 @@
     <string name="import_watch_history">Nhập lịch sử xem</string>
     <string name="screenshot_saved">Đã lưu ảnh chụp màn hình</string>
     <string name="never_show_again">Không hiện lại</string>
-    <string name="update_information">Cập nhật thông tin</string>
+    <string name="update_information">Thông tin cập nhật</string>
     <string name="mode_of_operation">Chế độ vận hành</string>
     <string name="delete_playlist_include_vidoes">Đồng thời xóa tất cả đoạn phim từ danh sách phát?</string>
     <string name="import_format_list_of_urls">Danh sách các đường dẫn hoặc mã ID của đoạn phim</string>
@@ -479,7 +479,7 @@
         <item quantity="other">%d phút</item>
     </plurals>
     <string name="external_download_provider">Dịch vụ tải đoạn phim bên ngoài</string>
-    <string name="external_download_provider_summary">Điền id ứng dụng mà bạn muốn dùng để tải đoạn phim. Bỏ trống để dùng dịch vụ tải đoạn phim có sẵn của LibreTube.</string>
+    <string name="external_download_provider_summary">Điền id ứng dụng mà bạn muốn dùng để tải đoạn phim. Bỏ trống để dùng dịch vụ tải đoạn phim có sẵn của Watube.</string>
     <string name="local_stream_extraction">Trính xuất đoạn phim từ nguồn</string>
     <string name="local_stream_extraction_summary">Trực tiếp trích xuất thông tin phát lại của đoạn phim từ YouTube mà không dùng đến Piped.</string>
     <string name="local_ryd">Trích xuất từ Return Youtube Dislike</string>

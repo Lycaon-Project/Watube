@@ -148,7 +148,7 @@
     <string name="fullscreen_orientation">Προσανατολισμός πλήρους οθόνης</string>
     <string name="aspect_ratio">Αναλογία διαστάσεων βίντεο</string>
     <string name="auto_rotation">Αυτόματη περιστροφή</string>
-    <string name="landscape">Τοπίο</string>
+    <string name="landscape">Οριζόντια</string>
     <string name="portrait">Πορτρέτο</string>
     <string name="system_caption_style">Στυλ λεζάντας συστήματος</string>
     <string name="always">Πάντα</string>
@@ -156,7 +156,7 @@
     <string name="data_saver_mode">Λειτουργία εξοικονόμησης δεδομένων</string>
     <string name="repeat_mode_none">Κανένα</string>
     <string name="repeat_mode_current">Τρέχον</string>
-    <string name="pure_theme_summary">Καθαρό λευκό/μαύρο θέμα</string>
+    <string name="pure_theme_summary">Εξοικονομεί μπαταρία σε οθόνες OLED</string>
     <string name="data_saver_mode_summary">Παράλειψη μικρογραφιών και άλλων εικόνων</string>
     <string name="reset_watch_positions">Επαναφορά</string>
     <string name="captions">Λεζάντες</string>
@@ -206,7 +206,7 @@
     <string name="autoRotatePlayer_summary">Αναπαραγωγή πλήρους οθόνης όταν η συσκευή γυρίζει</string>
     <string name="search_history_summary">Αποθήκευση αναζητήσεων</string>
     <string name="watch_history_summary">Αποθήκευση των βίντεο που παρακολουθήσατε τοπικά</string>
-    <string name="pure_theme">Καθαρό θέμα</string>
+    <string name="pure_theme">Βαθύ μαύρο (OLED)</string>
     <string name="playerAudioQuality">Ποιότητα ήχου</string>
     <string name="local_playlists">Τοπικές λίστες αναπαραγωγής</string>
     <string name="play_all">Αναπαραγωγή όλων</string>
@@ -240,7 +240,7 @@
     <string name="remove_bookmark">Αφαίρεση σελιδοδείκτη</string>
     <string name="forward">Εμπρός</string>
     <string name="alternative_pip_controls">Εναλλακτικά στοιχεία ελέγχου PiP</string>
-    <string name="alternative_pip_controls_summary">Εμφάνιση μόνο ήχου και παράβλεψη στοιχείων ελέγχου στο PiP αντί για εμπρός και πίσω</string>
+    <string name="alternative_pip_controls_summary">Εμφάνιση κουμπιών «μόνο ήχος» και παράλειψης στο PiP αντί για κίνηση εμπρός και πίσω</string>
     <string name="audio_only_mode">Λειτουργία μόνο ήχου</string>
     <string name="sleep_timer">Χρονοδιακόπτης ύπνου</string>
     <string name="skip_silence">Παράλειψη σιωπής</string>
@@ -252,7 +252,7 @@
     <string name="captions_size">Μέγεθος υπότιτλων</string>
     <string name="pause">Παύση</string>
     <string name="rewind">Πίσω</string>
-    <string name="double_tap_seek">Πατήστε δύο φορές για αναζήτηση</string>
+    <string name="double_tap_seek">Διπλό πάτημα για μετάβαση εμπρός / πίσω</string>
     <string name="all_caught_up_summary">Έχετε δει όλα τα νέα βίντεο</string>
     <string name="hide_watched_from_feed">Απόκρυψη βίντεο που παρακολουθήσατε από τη ροή</string>
     <string name="local_subscriptions">Τοπικές συνδρομές</string>
@@ -279,7 +279,7 @@
     <string name="queue">Ουρά</string>
     <string name="livestreams">Ζωντανές Ροές</string>
     <string name="replies">Απαντήσεις</string>
-    <string name="audio_only_mode_summary">Μετατρέψτε το LibreTube σε πρόγραμμα αναπαραγωγής μουσικής</string>
+    <string name="audio_only_mode_summary">Μετατρέψτε το Watube σε πρόγραμμα αναπαραγωγής μουσικής</string>
     <string name="concurrent_downloads_limit_reached">Το μέγιστο όριο ταυτόχρονων λήψεων έχει συμπληρωθεί</string>
     <string name="unknown">Άγνωστος</string>
     <string name="resume">Συνέχιση</string>
@@ -334,7 +334,7 @@
     <string name="push_channel_name">Εργάτης ειδοποίησης</string>
     <string name="export_playlists_to">Εξαγωγή playlists σε</string>
     <string name="import_playlists_from">Εισαγωγή playlists από</string>
-    <string name="show_search_suggestions">Προβολή προτάσεων αναζήτησης</string>
+    <string name="show_search_suggestions">Προβολή προτάσεων αναζήτησης (online)</string>
 
     <!-- TODO: translate (Watube privacy settings) -->
 

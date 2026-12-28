@@ -138,7 +138,7 @@
     <string name="buffering_goal_summary">Maks. antal sekunder af video som buffer</string>
     <string name="fullscreen_orientation">Fuldskærmsorientering</string>
     <string name="aspect_ratio">Videobilledformat</string>
-    <string name="landscape">Landskab</string>
+    <string name="landscape">Liggende</string>
     <string name="portrait">Portræt</string>
     <string name="downloading">Henter…</string>
     <string name="no_audio">Ingen lyd</string>
@@ -149,8 +149,8 @@
     <string name="never">Aldrig</string>
     <string name="autoRotatePlayer">Auto-fuldskærm</string>
     <string name="autoRotatePlayer_summary">Afspilning i fuld skærm, når enheden vendes</string>
-    <string name="pure_theme">Rent tema</string>
-    <string name="pure_theme_summary">Rent sort/hvid tema</string>
+    <string name="pure_theme">Dyb sort (OLED)</string>
+    <string name="pure_theme_summary">Sparer på batteriet på OLED-skærme</string>
     <string name="data_saver_mode">Databesparende tilstand</string>
     <string name="data_saver_mode_summary">Spring over miniaturebilleder og andre billeder</string>
     <string name="search_history_summary">Husk søgninger</string>
@@ -206,7 +206,7 @@
     <string name="change_playlist_description">Ændr playlistebeskrivelse</string>
     <string name="mark_as_unwatched">Markér som ikke set</string>
     <string name="app_backup">App-sikkerhedskopiering</string>
-    <string name="audio_only_mode_summary">Gør LibreTube til en musikafspiller</string>
+    <string name="audio_only_mode_summary">Gør Watube til en musikafspiller</string>
     <string name="manual">Manuelt</string>
     <string name="fullscreen_gestures">Gå ind i/ud af fuldskærms-bevægelser</string>
     <string name="sort_by">Sortér efter</string>
@@ -303,7 +303,7 @@
     <string name="uploaderAndVideoCount">%1$s • %2$d videoer</string>
     <string name="privacy_alert">Privatlivsadvarsel</string>
     <string name="dubbed_audio_track">oversat</string>
-    <string name="show_search_suggestions">Vis søgeforslag</string>
+    <string name="show_search_suggestions">Vis søgeforslag (online)</string>
     <string name="unknown_audio_track_type">Ukendt lydsporstype</string>
     <string name="proceed">Fortsæt</string>
     <string name="autoplay_countdown_summary">Vis en 5s nedtælling før automatisk afspilning af den næste video</string>
@@ -327,7 +327,7 @@
     <string name="preferences">Præferencer</string>
     <string name="pinch_control">Knibeindstillinger</string>
     <string name="alternative_pip_controls">Alternative BiB-indstillinger</string>
-    <string name="alternative_pip_controls_summary">Vis kun lyd og spring over kontrol i BiB i stedet for spol frem og tilbage</string>
+    <string name="alternative_pip_controls_summary">Vis knapper til kun lyd og spring i BiB i stedet for frem- og tilbagespoling</string>
     <string name="audio_only_mode">Kun lyd-tilstand</string>
     <string name="sleep_timer">Søvntimer</string>
     <string name="skip_silence">Spring stilhed over</string>
@@ -422,7 +422,7 @@
     <string name="import_temp_playlist_summary">Ønsker du at oprette en ny playliste kaldet \'%1$s\'? Playlisten indeholder %2$d videoer.</string>
     <string name="thumbnail_time">Miniaturebillede tid</string>
     <string name="external_download_provider">Ekstern downloadleverandør</string>
-    <string name="external_download_provider_summary">Indtast pakkenavnet på den app, du vil bruge til at hente videoer. Lad det være tomt for at bruge LibreTubes indbyggede downloader.</string>
+    <string name="external_download_provider_summary">Indtast pakkenavnet på den app, du vil bruge til at hente videoer. Lad det være tomt for at bruge Watubes indbyggede downloader.</string>
     <string name="import_watch_history">Importér visningshistorik</string>
     <string name="screenshot">Skærmbillede</string>
     <string name="pip">BiB</string>

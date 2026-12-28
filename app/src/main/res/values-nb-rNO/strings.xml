@@ -153,9 +153,9 @@
     <string name="portrait">Stående</string>
     <string name="none">Ingen</string>
     <string name="always">Alltid</string>
-    <string name="pure_theme_summary">Ren svarthvitt-drakt</string>
+    <string name="pure_theme_summary">Sparer batteri på OLED-skjermer</string>
     <string name="never">Aldri</string>
-    <string name="pure_theme">Ren drakt</string>
+    <string name="pure_theme">Dyp svart (OLED)</string>
     <string name="autoRotatePlayer">Automatisk fullskjerm</string>
     <string name="data_saver_mode">Datasparingsmodus</string>
     <string name="search_history_summary">Husk søk</string>
@@ -251,7 +251,7 @@
     <string name="volume">Lydstyrke</string>
     <string name="no_comments_available">Videoen har ingen tilgjengelige kommentarer.</string>
     <string name="comments_disabled">Kommentarer er avskrudd av opplasteren.</string>
-    <string name="double_tap_seek">Dobbelttrykk for å blafre</string>
+    <string name="double_tap_seek">Dobbelttrykk for å spole</string>
     <string name="double_tap_seek_summary">Trykk to ganger til venstre eller høyre for å spole frem eller tilbake avspillingen</string>
     <string name="all_caught_up">Du er oppdatert</string>
     <string name="all_caught_up_summary">Du har sett alle nye videoer</string>
@@ -273,7 +273,7 @@
     <string name="shuffle">Stokk om</string>
     <string name="rewind">Spol tilbake</string>
     <string name="alternative_pip_controls">Alternative BiB-kontroller</string>
-    <string name="alternative_pip_controls_summary">Vis kun lyd og hopp over kontroller i PiP istedenfor spoling tilbake og forover</string>
+    <string name="alternative_pip_controls_summary">Vis knapper for kun lyd og hopp i PiP i stedet for spoling fram og tilbake</string>
     <string name="audio_only_mode">Modus for kun lyd</string>
     <string name="no_subtitle">Ingen undertekst</string>
     <string name="download_paused">Nedlasting pauset</string>
@@ -282,7 +282,7 @@
     <string name="unknown">Ukjent</string>
     <string name="resume">Fortsett</string>
     <string name="forward">Spol forover</string>
-    <string name="audio_only_mode_summary">Gjør LibreTube til en musikkspiller</string>
+    <string name="audio_only_mode_summary">Gjør Watube til en musikkspiller</string>
     <string name="sleep_timer">Søvntidsur</string>
     <string name="skip_silence">Hopp over stillhet</string>
     <string name="help">Hjelp</string>
@@ -329,7 +329,7 @@
     <string name="import_playlists_from">Importer spillelister fra</string>
     <string name="export_playlists_to">Eksporter spillelister til</string>
     <string name="unlimited_search_history">Ubegrenset søkehistorikk</string>
-    <string name="show_search_suggestions">Vis søkeforslag</string>
+    <string name="show_search_suggestions">Vis søkeforslag (online)</string>
     <string name="stop">Stopp</string>
     <string name="sb_custom_colors_summary">Veksler egendefinerte fargesegmenter for SponsorBlock-segmenter</string>
     <string name="sb_custom_colors">Egendefinerte segmentfarger</string>
@@ -429,7 +429,7 @@
     <string name="external_player">Ekstern avspiller</string>
     <string name="external_download_provider">Ekstern nedlastingstilbyder</string>
     <string name="enqueue_playlist_description">Viser en merknad når du legger til videoer i en spilleliste som skal lastes ned.</string>
-    <string name="external_download_provider_summary">Skriv inn pakkenavnet på programmet du ønsker å bruke til å laste ned videoer. La stå tomt for å bruke LibreTubes forvalgte nedlaster.</string>
+    <string name="external_download_provider_summary">Skriv inn pakkenavnet på programmet du ønsker å bruke til å laste ned videoer. La stå tomt for å bruke Watubes forvalgte nedlaster.</string>
     <string name="also_clear_watch_positions">Tøm også huskede posisjoner</string>
     <string name="import_temp_playlist_summary">Opprett ny spilleliste som heter «%1$s» inneholdende %2$d videoer?</string>
     <string name="enqueueing_playlist_download">Legger til videoer som skal lastes ned i spillelisten «%1$s»</string>

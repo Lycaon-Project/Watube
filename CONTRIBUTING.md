@@ -2,28 +2,22 @@
 
 Thanks for wanting to help! Ideas, bug reports, design, code cleanup or deep changes are all welcome. The rules below keep Watube private, stable and easy to review.
 
-> 🇫🇷 La politique IA et l'avis du mainteneur existent aussi [en français](#version-française).
+> 🇫🇷 La politique IA existe aussi [en français](#version-française).
 
 ## AI policy
 
-AI-assisted contributions are **accepted**, under these rules:
+AI is a tool here, never an author who vouches for itself. What counts is the work a person puts in behind it.
 
 | | |
 | :--- | :--- |
-| ✅ **Recommended models** | **Claude Opus 5.5** (Anthropic) · **MiMo-V2.6-Flash** (Xiaomi) — with MiMo, use [OpenCode](https://opencode.ai). |
-| ⚠️ **Other models** | **Not recommended.** |
-| 🧑‍💻 **Human in charge** | You read, understand and test everything the AI produced. You answer for it, not the tool. |
-| 🏷️ **Disclosure** | State in the pull request whether an AI was used, and which model. |
+| ⛔ **Refused without review** | Raw AI output: code, issues, documentation or reports that nobody has checked, that describe a bug or an API that does not exist, or that their author cannot explain. |
+| ✅ **Examined** | A useful contribution that has been checked, verified and tested, and that meets our quality criteria and the rules of this guide. The maintainers study it and test it themselves before they decide. |
+| 🧑‍💻 **Expected from you** | Check by hand, proofread every line, and rewrite by hand whatever is unclear, wrong or needlessly long. You answer for the result, not the tool. |
+| 🏷️ **Said openly** | State in the pull request whether an AI was used, for what, and how you checked its work. |
 
-These rules cover code, documentation, issues and pull requests alike. Documentation with the prompt I use for AI audits and advanced fixes will be added to the repository soon.
+**Why so strict?** An AI can write something that looks right and does not work. Human checks and proofreading are what guarantee the quality of the final product, and that it really works on people's phones.
 
-### The maintainer's view on AI
-
-Generative AI is interesting. This is a personal opinion: some will disagree, and I understand that. I find it very useful in many situations where doing things by hand would take a very long time to get concrete results, with a much higher risk of mistakes. Picture doing the same task all day for months: it wears down your morale and, even if you love the project, the repetition may make you tired of it. That is why I allow AI for contributions.
-
-But it must not replace the human factor, which remains essential: a human checks that audits, especially AI-assisted ones, are relevant and have not broken the project through lack of oversight.
-
-My method: when changes pile up, for example more than 20 fixes for a major update, I delegate part of the work to the AI and keep the inspection for myself. It changes the parts I asked for, following a very precise prompt that makes it document exactly which files it touched, changed or replaced, which greatly cuts my review time. This prompt will be made available if you are interested, to make contributing easier. Minor updates, such as a bug fix, are made and inspected by hand. Audits, however, are always carried out with AI, using a prompt of more than 47,000 lines that sets out a whole procedure. Hence the importance of using the models I recommend: in my experience, they are the only ones that have proven relevant and that respect the prompts they are given.
+Passing the review does not mean being merged: the final decision always comes after testing. These rules cover code, documentation, translations, issues and pull requests alike.
 
 ## Before you start
 
@@ -51,6 +45,10 @@ Test thoroughly, on a real device, before opening a pull request, and describe h
 
 Watube shares its string catalogue with the upstream LibreTube project on [Weblate](https://hosted.weblate.org/projects/libretube/#languages).
 
+## No unsolicited outreach
+
+Contributing here is not an invitation to be contacted. Harvesting, profiling or prospecting contributors is refused, and promotional issues or pull requests are closed: see the [No Unsolicited Outreach Policy](NO_UNSOLICITED_OUTREACH_POLICY.md).
+
 ## Code of conduct
 
 By taking part, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -61,23 +59,17 @@ By taking part, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ### Politique IA
 
-Les contributions assistées par IA sont **acceptées**, avec ces règles :
+Ici, l'IA est un outil, jamais un auteur qui se porte garant de lui-même. Ce qui compte, c'est le travail humain derrière.
 
 | | |
 | :--- | :--- |
-| ✅ **Modèles recommandés** | **Claude Opus 5.5** (Anthropic) · **MiMo-V2.6-Flash** (Xiaomi) — avec MiMo, utilisez [OpenCode](https://opencode.ai). |
-| ⚠️ **Autres modèles** | **Non recommandés.** |
-| 🧑‍💻 **L'humain décide** | Vous relisez, comprenez et testez tout ce que l'IA a produit. C'est vous qui en répondez, pas l'outil. |
-| 🏷️ **Transparence** | Indiquez dans la pull request si une IA a été utilisée, et laquelle. |
+| ⛔ **Refusé sans examen** | Le contenu généré brut : code, issues, documentation ou rapports que personne n'a contrôlés, qui décrivent un bug ou une API qui n'existe pas, ou que leur auteur ne sait pas expliquer. |
+| ✅ **Étudié** | Une contribution utile, contrôlée, vérifiée et testée, qui respecte nos critères de qualité et les règles de ce guide. Les mainteneurs l'étudient et la testent eux-mêmes avant de décider. |
+| 🧑‍💻 **Attendu de vous** | Contrôlez à la main, relisez chaque ligne et réécrivez à la main ce qui est confus, faux ou inutilement long. C'est vous qui répondez du résultat, pas l'outil. |
+| 🏷️ **Dit clairement** | Indiquez dans la pull request si une IA a été utilisée, pour quoi, et comment vous avez contrôlé son travail. |
 
-Ces règles valent pour le code, la documentation, les issues et les pull requests. Une documentation avec le prompt que j'utilise pour les audits et les corrections avancées par IA sera bientôt ajoutée au dépôt.
+**Pourquoi cette exigence ?** Une IA peut produire un texte ou un code qui semble juste et ne fonctionne pas. Le contrôle et la relecture par une personne garantissent la qualité du produit final et son bon fonctionnement sur de vrais téléphones.
 
-### Mon avis sur l'IA et pourquoi je l'autorise
+Être étudié ne veut pas dire être fusionné : la décision finale vient toujours après les tests. Ces règles valent pour le code, la documentation, les traductions, les issues et les pull requests.
 
-L'IA générative est intéressante. C'est un avis personnel : certains ne seront pas d'accord, et je le comprends. Je la trouve très utile dans beaucoup de situations où, à la main, il faudrait très longtemps pour obtenir des résultats concrets, avec bien plus de risques d'erreur. Imaginez faire la même tâche toute la journée pendant des mois : cela pèse sur le moral et, même si vous aimez le projet, la répétition risque de vous en lasser. C'est pourquoi j'autorise l'IA pour les contributions.
-
-Mais elle ne doit pas remplacer le facteur humain, qui reste capital : c'est l'humain qui vérifie que les audits, notamment ceux faits avec l'IA, sont pertinents et n'ont pas cassé le projet faute de contrôle.
-
-Ma méthode : quand les modifications s'accumulent, par exemple plus de 20 correctifs pour une mise à jour majeure, je délègue une partie du travail à l'IA et je garde l'inspection pour moi. Elle modifie les parties que je lui ai demandées en suivant un prompt très précis, qui l'oblige à documenter exactement les fichiers qu'elle a touchés, modifiés ou remplacés : mon temps de vérification s'en trouve fortement réduit. Ce prompt sera mis à disposition si cela vous intéresse, pour faciliter vos contributions. Les mises à jour mineures, comme une correction de bug, sont faites et inspectées à la main. Les audits, eux, sont toujours réalisés avec l'IA, à l'aide d'un prompt de plus de 47 000 lignes qui impose toute une procédure. D'où l'importance d'utiliser les modèles que je recommande : d'après mon expérience, ce sont les seuls à s'être montrés pertinents et à respecter les prompts qui leur sont confiés.
-
-Les autres règles (issue d'abord, conventions Kotlin, zéro avertissement, confidentialité d'abord, tests sur un vrai appareil, Conventional Commits) sont détaillées en anglais plus haut.
+Les autres règles (issue d'abord, conventions Kotlin, zéro avertissement, confidentialité d'abord, tests sur un vrai appareil, Conventional Commits) sont détaillées en anglais plus haut. La prospection et la collecte de données sur les contributeurs sont refusées : voir la [politique dédiée](NO_UNSOLICITED_OUTREACH_POLICY.md#politique-contre-la-prospection-non-sollicitée).

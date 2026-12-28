@@ -212,8 +212,8 @@
     <string name="buffering_goal_summary">Didžiausias užkrauto vaizdo įrašo sekundžių skaičius atmintyje</string>
     <string name="seek_increment">Prasukimo žingsnio dydis</string>
     <string name="fullscreen_orientation">Viso ekrano padėtis</string>
-    <string name="pure_theme">Juodai balta tema</string>
-    <string name="pure_theme_summary">Sodri juodai balta tema</string>
+    <string name="pure_theme">Sodri juoda (OLED)</string>
+    <string name="pure_theme_summary">Taupo bateriją OLED ekranuose</string>
     <string name="watch_positions_title">Įsimintos paskutinės peržiūros vietos</string>
     <string name="none">Jokie</string>
     <string name="caption_settings">Subtitrai</string>
@@ -290,7 +290,7 @@
     <string name="upcoming">Artėjantys</string>
     <string name="normal_views">%1$s peržiūros%2$s</string>
     <string name="show_updates">Automatiškai tikrinti atnaujinimus</string>
-    <string name="show_updates_summary">Tikrinti atnaujinimus automatiškai, kiekvieną kartą kai atsidaroma programa</string>
+    <string name="show_updates_summary">Paleidus programą pasirinktu dažnumu ieško naujos versijos.</string>
     <string name="no_subtitle">Subtitrų nėra</string>
     <string name="download_paused">Atsisiuntimas sustabdytas</string>
     <string name="download_completed">Atsisiuntimas baigtas</string>
@@ -336,7 +336,7 @@
     <string name="alternative_pip_controls">Alternatyvūs PiP valdymo elementai</string>
     <string name="alternative_pip_controls_summary">PiP režime rodyti tik garso ir peršokimo valdiklius vietoj perėjimo į priekį ir atgal</string>
     <string name="audio_only_mode">Tik garso režimas</string>
-    <string name="audio_only_mode_summary">Paversti „LibreTube“ į muzikos grotuvą</string>
+    <string name="audio_only_mode_summary">Paversti „Watube“ į muzikos grotuvą</string>
     <string name="sleep_timer">Miego laikmatis</string>
     <string name="skip_silence">Pereiti prie garso</string>
     <string name="help">Pagalba</string>
@@ -345,7 +345,7 @@
     <string name="stats_for_nerds">Statistikos pažengusiems</string>
     <string name="video_id">Vaizdo irašo ID</string>
     <string name="copy_tooltip">Kopijuoti</string>
-    <string name="autoplay_countdown">"Automatinio paleidimo  skaičiavimas"</string>
+    <string name="autoplay_countdown">Automatinio paleidimo skaičiavimas</string>
     <string name="autoplay_countdown_summary">Rodyti 5s laikmetį prieš paleidžiant kitą vaizdo irašą</string>
     <string name="playing_next">Kitas bus leidžiamas po %1$s</string>
     <string name="auto_fullscreen_shorts">Automatiškai leisti trumpus vaizdo įrašus pilno ekrano režime</string>
@@ -384,7 +384,7 @@
     <string name="sort_by">Rūšiuoti pagal</string>
     <string name="uploader_name">Įkėlėjo vardas</string>
     <string name="remove_watched_videos">Pašalinti peržiūrėtus vaizdo įrašus</string>
-    <string name="no_fullscreen_resolution">Nekeisti raiškos visame ekrane</string>
+    <string name="no_fullscreen_resolution">Raiška ne visame ekrane</string>
     <string name="same_as_fullscreen">Tokia pati, kaip visame ekrane</string>
     <string name="segment_submitted">Segmentas pateiktas</string>
     <string name="vote_for_segment">Balsuoti už segmentą</string>
@@ -412,7 +412,7 @@
     <string name="export_playlists_to">Eksportuoti grojaraščius į</string>
     <string name="import_format_list_of_urls">Importuoti formatu: URL sąrašas</string>
     <string name="home_tab_content">Pagrindinio skirtuko turinys</string>
-    <string name="show_search_suggestions">Rodyti paieškos pasiūlymus</string>
+    <string name="show_search_suggestions">Rodyti paieškos pasiūlymus (online)</string>
     <string name="unknown_audio_language">Nežinoma garso kalba</string>
     <string name="unknown_audio_track_type">Nežinomas garso takelio tipas</string>
     <string name="original_or_main_audio_track">Originalus arba pagrindinis garso takelis</string>
@@ -433,20 +433,8 @@
     <string name="no_segments_found">Segmentų nerasta</string>
     <string name="start_sleep_timer">Paleisti miego laikmatį</string>
     <string name="disable_sleep_timer">Išjungti miego laikmatį</string>
-    <plurals name="minutes_left">
-        <item quantity="one">Liko minučių</item>
-        <item quantity="few"/>
-        <item quantity="many"/>
-        <item quantity="other"/>
-    </plurals>
     <string name="time_in_minutes">Laikas minutėmis</string>
     <string name="invalid_input">Neteisinga įvestis</string>
-    <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">%1$d min.</item>
-        <item quantity="few"/>
-        <item quantity="many"/>
-        <item quantity="other"/>
-    </plurals>
     <string name="add_to_group">Pridėti į grupę</string>
     <string name="change">Pakeisti</string>
     <string name="gestures">Gestai</string>
@@ -456,7 +444,7 @@
     <string name="local_stream_extraction_summary">Išgauti vaizdo įrašų srautus vietoje, aplenkiant „Piped“ serverį</string>
     <string name="local_ryd">Vietinis „Return YouTube Dislike“</string>
     <string name="local_ryd_summary">Gauti nepatiktukų skaičių vietoje, tiesiogiai per RYD API</string>
-    <string name="dialog_play_offline_title">Žiūrėti neprisijungus</string>
+    <string name="dialog_play_offline_title">Yra vietinė šio vaizdo įrašo versija.</string>
     <string name="dialog_play_offline_body">Ar norite paleisti atsisiųstą šio vaizdo įrašo versiją?</string>
     <string name="view_count">%1$s peržiūrų</string>
     <string name="delete_only_watched_videos">Ištrinti tik peržiūrėtus vaizdo įrašus</string>
@@ -478,12 +466,6 @@
     <string name="chapters_videoHighlight">Svarbiausias momentas</string>
     <string name="player_channel_name">Grotuvo kanalo pavadinimas</string>
     <string name="player_channel_description">Kanalas, naudojamas grotuvo pranešimams</string>
-    <plurals name="channel_new_streams">
-        <item quantity="one">Naujos transliacijos</item>
-        <item quantity="few"/>
-        <item quantity="many"/>
-        <item quantity="other"/>
-    </plurals>
     <string name="tooltip_repeat">Kartoti</string>
     <string name="tooltip_reverse">Atvirkščiai</string>
     <string name="tooltip_sort">Rūšiuoti</string>

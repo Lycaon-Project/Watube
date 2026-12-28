@@ -172,6 +172,7 @@ open class OnlinePlayerService : AbstractPlayerService() {
         fetchVideoInfoJob?.cancelAndJoin()
 
         SabrSessionRenewals.start(videoId)
+        hlsFallbackVideoId = null
 
         // start loading the video info while keeping a reference to the job
         // so that it can be canceled once a different video is loaded
@@ -485,10 +486,10 @@ open class OnlinePlayerService : AbstractPlayerService() {
      * in that case. The title and thumbnail shown are kept, so DeArrow is not asked again.
      */
     override fun recoverFromPlayerError(error: PlaybackException): Boolean {
-        val current = streams
-        if (error.cause !is SabrAttestationException || current == null) return false
+        val current = streams ?: return false
+        if (error.cause !is SabrAttestationException) return playFromHls(current)
         val attempt = SabrSessionRenewals.consume(videoId)
-        if (attempt == 0) return false
+        if (attempt == 0) return playFromHls(current)
 
         val position = exoPlayer?.currentPosition ?: 0L
         Log.i(TAG(), "renewing the streaming session (attempt $attempt) at $position ms")
@@ -505,8 +506,9 @@ open class OnlinePlayerService : AbstractPlayerService() {
                 }
             }.onFailure { Log.e(TAG(), "streaming session renewal failed", it) }.getOrNull()
             if (renewed == null) {
-                // nothing left to try: the message the error would have shown
-                toastFromMainDispatcher(ErrorMessages.of(error))
+                // the message the error would have shown, when nothing is left to try
+                val isRecovered = withContext(Dispatchers.Main) { playFromHls(current) }
+                if (!isRecovered) toastFromMainDispatcher(ErrorMessages.of(error))
                 return@launch
             }
             withContext(Dispatchers.Main) {
@@ -516,6 +518,30 @@ open class OnlinePlayerService : AbstractPlayerService() {
                 exoPlayer?.prepare()
             }
         }
+        return true
+    }
+
+    /** The video SABR failed for, played from its HLS manifest instead. */
+    private var hlsFallbackVideoId: String? = null
+
+    /** Whether [streams] are played through SABR (see [setStreamSource]). */
+    private fun usesSabr(streams: Streams): Boolean =
+        !streams.isLive && !ProxyHelper.hidesFromGoogle && hlsFallbackVideoId != videoId &&
+            streams.serverAbrStreamingUrl != null && streams.videoPlaybackUstreamerConfig != null &&
+            SabrClient.isTrustedStreamUrl(streams.serverAbrStreamingUrl)
+
+    /**
+     * Main thread. Plays [current] on from its HLS manifest, which YouTube serves in full even to
+     * the sessions it stops serving through SABR. Tried once per video; false when it cannot be.
+     */
+    private fun playFromHls(current: Streams): Boolean {
+        if (!usesSabr(current) || current.hls.isNullOrBlank()) return false
+        Log.i(TAG(), "SABR failed, playing from the HLS manifest")
+        val position = exoPlayer?.currentPosition ?: 0L
+        hlsFallbackVideoId = videoId
+        setStreamSource()
+        exoPlayer?.seekTo(position)
+        exoPlayer?.prepare()
         return true
     }
     // endregion
@@ -561,14 +587,12 @@ open class OnlinePlayerService : AbstractPlayerService() {
             // URL outside YouTube's servers (a Piped instance supplies it): the other streams
             // are used instead of sending the requests, and the user's IP, anywhere else
             // nor in the pure Piped mode, where Google must not see the user's IP
-            !streams.isLive && !ProxyHelper.hidesFromGoogle && streams.serverAbrStreamingUrl != null &&
-                streams.videoPlaybackUstreamerConfig != null &&
-                SabrClient.isTrustedStreamUrl(streams.serverAbrStreamingUrl) -> {
+            usesSabr(streams) -> {
                 val sabrMediaSourceFactory = SabrMediaSource.Factory(
                     SabrManifest(videoId, streams)
                 )
                 val mediaItem = createMediaItem(
-                    streams.serverAbrStreamingUrl.toUri(),
+                    streams.serverAbrStreamingUrl.orEmpty().toUri(),
                     "application/vnd.yt-ump",
                     streams
                 )
@@ -624,7 +648,8 @@ open class OnlinePlayerService : AbstractPlayerService() {
 
             // LIVE : HLS en priorité. Les manifests ne passent PAS par le proxy d'images
             // de l'instance (il ne relaie ni playlist ni MPD -> le live ne démarrait pas).
-            streams.isLive && hlsUrl != null -> {
+            // De même pour une vidéo que le SABR n'a pas pu lire (voir playFromHls).
+            (streams.isLive || hlsFallbackVideoId == videoId) && hlsUrl != null -> {
                 val hlsMediaSourceFactory = HlsMediaSource.Factory(PlayerHelper.mediaDataSourceFactory(this))
                     .setPlaylistParserFactory(YoutubeHlsPlaylistParser.Factory())
 

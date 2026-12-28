@@ -1,5 +1,6 @@
 package com.watube.yard.util
 
+import androidx.media3.common.Player
 import com.watube.yard.api.obj.StreamItem
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -32,6 +33,14 @@ class PlayingQueueTest {
         // a video opened on its own: the queue only holds it, the next button used to stay off
         val queue = listOf(video("a"))
         assertEquals("s", nextVideoId(queue, 0, repeatAll = false, autoplay = video("s")))
+    }
+
+    @Test
+    fun aPlaylistStopsAtTheEndOfTheVideoWithAutoplayOff() {
+        assertFalse(playsNextOnItsOwn(Player.REPEAT_MODE_OFF, autoplay = false))
+        assertTrue(playsNextOnItsOwn(Player.REPEAT_MODE_OFF, autoplay = true))
+        // repeating the whole queue is a choice of its own
+        assertTrue(playsNextOnItsOwn(Player.REPEAT_MODE_ALL, autoplay = false))
     }
 
     @Test

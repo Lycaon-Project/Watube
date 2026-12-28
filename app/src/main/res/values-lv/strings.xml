@@ -157,7 +157,7 @@
     <string name="always">Vienmēr</string>
     <string name="never">Nekad</string>
     <string name="autoRotatePlayer_summary">Automātiski atskaņot pilnekrāna režīmā, kad pagriež ierīci</string>
-    <string name="pure_theme_summary">Tīri melnbalts motīvs</string>
+    <string name="pure_theme_summary">Taupa akumulatoru OLED ekrānos</string>
     <string name="data_saver_mode_summary">Izlaist sīktēlu un citu attēlu lejupielādi, lai ietaupītu datus</string>
     <string name="watch_history_summary">Uzglabāt skatīšanās vēsturi ierīcē</string>
     <string name="search_history_summary">Atcerēties meklēšanas vēsturi</string>
@@ -167,7 +167,7 @@
     <string name="none">Nav</string>
     <string name="data_saver_mode">Datu taupīšanas režīms</string>
     <string name="autoRotatePlayer">Automātiski pāriet pilnekrāna režīmā</string>
-    <string name="pure_theme">Tīrais motīvs</string>
+    <string name="pure_theme">Dziļi melns (OLED)</string>
     <string name="system_caption_style">Sistēmas subtitru dizains</string>
     <string name="caption_settings">Subtitri</string>
     <string name="playerAudioQuality">Audio kvalitāte</string>
@@ -232,7 +232,7 @@
     <string name="swipe_controls">Žestu kontroles</string>
     <string name="swipe_controls_summary">Izmantot vilkšanas žestu, lai pielāgotu spilgtumu un skaļumu pilnekrāna režīmā</string>
     <string name="volume">Skaļums</string>
-    <string name="audio_only_mode_summary">Pārvērst LibreTube par mūzikas atskaņotāju</string>
+    <string name="audio_only_mode_summary">Pārvērst Watube par mūzikas atskaņotāju</string>
     <string name="skip_silence">Izlaist klusumu</string>
     <string name="all_caught_up_summary">Jūs esat redzējuši visus jaunos video</string>
     <string name="all_caught_up">Viss skatīts</string>
@@ -300,7 +300,7 @@
     <string name="uploaderAndVideoCount">%1$s • %2$d videoklipi</string>
     <string name="subscriberAndVideoCounts">%1$s abonenti • %2$d videoklipi</string>
     <string name="audio_track">Audio celiņš</string>
-    <string name="alternative_pip_controls_summary">Rādīt tikai audio un izlaist vadīklas attēlā attēlā, nevis uz priekšu un atpakaļ</string>
+    <string name="alternative_pip_controls_summary">Attēlā attēlā rādīt pogas „tikai audio“ un „izlaist“, nevis patīšanu uz priekšu un atpakaļ</string>
     <string name="autoplay_countdown">Automātiskās atskaņošanas atpakaļskaitīšana</string>
     <string name="featured">Piedāvātie</string>
     <string name="alternative_pip_controls">Alternatīvas PiP vadīklas</string>
@@ -332,7 +332,7 @@
     <string name="manual">Manuāli</string>
     <string name="automatic">Automātiski</string>
     <string name="import_playlists_from">Ievietot atskaņošanas sarakstus no</string>
-    <string name="show_search_suggestions">Rādīt meklēšanas ieteikumus</string>
+    <string name="show_search_suggestions">Rādīt meklēšanas ieteikumus (online)</string>
     <string name="change_playlist_description">Mainīt atskaņošanas saraksta aprakstu</string>
     <string name="playlist_description">Atskaņošanas saraksta apraksts</string>
     <string name="emptyPlaylistDescription">Atskaņošanas saraksta apraksts nevar būt tukšs</string>
@@ -417,7 +417,7 @@
     <string name="sort_size">Izmēra</string>
     <string name="sort_channel">Kanāla nosaukuma</string>
     <string name="createNewPlaylist">Izveidot jaunu atskaņošanas sarakstu</string>
-    <string name="show_updates_summary">Automātiski pārbauda atjauninājumus katru reizi, kad palaiž lietotni.</string>
+    <string name="show_updates_summary">Palaižot lietotni, ar izvēlēto biežumu meklē jaunu versiju.</string>
     <string name="checking_frequency_15_minutes">15 minūtēm</string>
     <string name="checking_frequency_30_minutes">30 minūtēm</string>
     <string name="checking_frequency_60_minutes">60 minūtēm</string>
@@ -451,7 +451,7 @@
     <string name="no_fullscreen_resolution">Nepilnekrāna izšķirtspēja</string>
     <string name="segment_submitted">Segments iesniegts</string>
     <string name="invalid_input">Nederīga ievade</string>
-    <string name="thumbnail_time">Rādīt laiku sīkattēlā</string>
+    <string name="thumbnail_time">Sīkattēla laiks</string>
     <string name="update_information">Atjauninājuma informācija</string>
     <string name="screenshot_saved">Ekrānuzņēmums saglabāts</string>
     <plurals name="sleep_timer_chip_minutes">

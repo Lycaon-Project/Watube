@@ -39,7 +39,7 @@
     <string name="unknown_error">ਨੈੱਟਵਰਕ ਤਰੁੱਟੀ।</string>
     <string name="error">ਕੁਝ ਤਰੁੱਟੀ ਹੋਈ ਹੈ।</string>
     <string name="empty">ਤੁਹਾਨੂੰ ਇੱਕ ਉਪਭੋਗਤਾ ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰਨਾ ਹੋਵੇਗਾ।</string>
-    <string name="notgmail">ਇਹ ਪਾਈਪ ਖਾਤੇ ਲਈ ਹੈ</string>
+    <string name="notgmail">ਇਹ Piped ਖਾਤੇ ਲਈ ਹੈ</string>
     <string name="emptyList">ਇੱਥੇ ਕੁਝ ਨਹੀਂ।</string>
     <string name="deletePlaylist">ਪਲੇਲਿਸਟ ਮਿਟਾਓ</string>
     <string name="areYouSure">ਕੀ ਪਲੇਲਿਸਟ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ\?</string>
@@ -161,9 +161,9 @@
     <string name="always">ਹਮੇਸ਼ਾ</string>
     <string name="never">ਕਦੇ ਨਹੀਂ</string>
     <string name="autoRotatePlayer">ਆਟੋ-ਫੁਲਸਕ੍ਰੀਨ</string>
-    <string name="autoRotatePlayer_summary">ਜਦੋਂ ਡਿਵਾਈਸ ਚਾਲੂ ਹੋ ਜਾਂਦੀ ਹੈ ਤਾਂ ਪੂਰੀ ਸਕ੍ਰੀਨ ਪਲੇਬੈਕ</string>
-    <string name="pure_theme">ਸ਼ੁੱਧ ਥੀਮ</string>
-    <string name="pure_theme_summary">ਸ਼ੁੱਧ ਚਿੱਟਾ/ਕਾਲ੍ਹਾ ਥੀਮ</string>
+    <string name="autoRotatePlayer_summary">ਡਿਵਾਈਸ ਘੁਮਾਉਣ \'ਤੇ ਪੂਰੀ ਸਕ੍ਰੀਨ ਪਲੇਬੈਕ</string>
+    <string name="pure_theme">ਗੂੜ੍ਹਾ ਕਾਲਾ (OLED)</string>
+    <string name="pure_theme_summary">OLED ਸਕ੍ਰੀਨਾਂ \'ਤੇ ਬੈਟਰੀ ਬਚਾਉਂਦਾ ਹੈ</string>
     <string name="data_saver_mode">ਡਾਟਾ-ਸੇਵਰ ਮੋਡ</string>
     <string name="data_saver_mode_summary">ਥੰਮਨੇਲ ਅਤੇ ਹੋਰ ਚਿੱਤਰ ਸਕਿਪ ਕਰੋ</string>
     <string name="search_history_summary">ਖੋਜਾਂ ਯਾਦ ਰੱਖੋ</string>
@@ -284,10 +284,9 @@
     <string name="rewind">ਪਿੱਛੇ ਮੋੜੋ</string>
     <string name="forward">ਅੱਗੇ ਕਰੋ</string>
     <string name="pause">ਰੋਕੋ</string>
-    <string name="alternative_pip_controls_summary">ਸਿਰਫ਼ ਆਡੀਓ ਦਿਖਾਓ ਅਤੇ ਅੱਗੇ ਅਤੇ ਪਿੱਛੇ ਦੀ ਬਜਾਏ PiP ਵਿੱਚ ਕੰਟਰੋਲ ਛੱਡੋ</string>
     <string name="alternative_pip_controls">ਵਿਕਲਪਿਕ PiP ਨਿਯੰਤਰਣ</string>
     <string name="audio_only_mode">ਸਿਰਫ ਆਡੀਓ ਮੋਡ</string>
-    <string name="audio_only_mode_summary">LibreTube ਨੂੰ ਇੱਕ ਸੰਗੀਤ ਪਲੇਅਰ ਵਿੱਚ ਬਦਲੋ</string>
+    <string name="audio_only_mode_summary">Watube ਨੂੰ ਇੱਕ ਸੰਗੀਤ ਪਲੇਅਰ ਵਿੱਚ ਬਦਲੋ</string>
     <string name="no_subtitle">ਕੋਈ ਉਪਸਿਰਲੇਖ ਨਹੀਂ</string>
     <string name="unknown">ਅਗਿਆਤ</string>
     <string name="download_paused">ਡਾਊਨਲੋਡ ਰੋਕਿਆ ਗਿਆ</string>
@@ -344,7 +343,7 @@
     <string name="off">ਆਫ</string>
     <string name="manual">ਮੈਨੂਅਲ</string>
     <string name="automatic">ਆਟੋਮੈਟਿਕ</string>
-    <string name="show_search_suggestions">ਖੋਜ ਸੁਝਾਅ ਵਿਖਾਓ</string>
+    <string name="show_search_suggestions">ਖੋਜ ਸੁਝਾਅ ਵਿਖਾਓ (ਔਨਲਾਈਨ)</string>
     <string name="chapters_videoHighlight">ਵੀਡੀਓ ਹਾਈਲਾਈਟ</string>
     <string name="stop">ਰੁਕੋ</string>
     <string name="category_highlight">ਵੀਡੀਓ ਹਾਈਲਾਈਟ ਵੇਖੋ</string>
@@ -452,7 +451,7 @@
     <string name="local_ryd_summary">ਡਿਸਲਾਈਕ ਜਾਣਕਾਰੀ ਸਿੱਧੀ https://returnyoutubedislikeapi.com ਤੋਂ ਪ੍ਰਾਪਤ ਕਰੋ</string>
     <string name="import_watch_history">ਵੇਖਣ ਦਾ ਇਤਿਹਾਸ ਆਯਾਤ ਕਰੋ</string>
     <string name="view_count">%1$s ਵਿਊਜ਼</string>
-    <string name="update_information">ਜਾਣਕਾਰੀ ਅੱਪਡੇਟ ਕਰੋ</string>
+    <string name="update_information">ਅੱਪਡੇਟ ਦੀ ਜਾਣਕਾਰੀ</string>
     <string name="never_show_again">ਇਸਨੂੰ ਦੁਬਾਰਾ ਕਦੇ ਨਾ ਵਿਖਾਓ</string>
     <string name="category_exclusive_access">ਵਿਸ਼ੇਸ਼ ਪਹੁੰਚ</string>
     <string name="upcoming">ਆਗਾਮੀ</string>
@@ -472,7 +471,6 @@
     <string name="show_upcoming_videos">ਆਗਾਮੀ ਵੀਡੀਓ ਵਿਖਾਓ</string>
     <string name="createNewPlaylist">ਨਵੀਂ ਪਲੇਲਿਸਟ ਬਣਾਓ</string>
     <string name="category_hook">ਹੁੱਕ/ਸ਼ੁਭਕਾਮਨਾਵਾਂ</string>
-    <string name="show_updates_summary">ਹਰ ਵਾਰ ਐਪ ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
     <string name="checking_frequency_15_minutes">15 ਮਿੰਟ</string>
     <string name="checking_frequency_30_minutes">30 ਮਿੰਟ</string>
     <string name="checking_frequency_60_minutes">60 ਮਿੰਟ</string>

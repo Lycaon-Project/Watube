@@ -123,7 +123,7 @@
     <string name="deleteAccount_summary">तुमचे Piped खाते हटवा</string>
     <string name="watch_history">वॉच इतिहास पहा</string>
     <string name="open">उघडा…</string>
-    <string name="pure_theme">शुद्ध थीम</string>
+    <string name="pure_theme">गडद काळा (OLED)</string>
     <string name="autoRotatePlayer_summary">डिव्हाइस फिरवल्यास पूर्णस्क्रीन प्लेबॅक</string>
     <string name="watch_positions_title">लक्षात ठेवलेल्या प्लेबॅक पोझिशन्स</string>
     <string name="defaultIcon">डीफॉल्ट</string>
@@ -158,7 +158,7 @@
     <string name="always">नेहमी</string>
     <string name="never">कधीच नाही</string>
     <string name="autoRotatePlayer">ऑटो-फुलस्क्रीन</string>
-    <string name="pure_theme_summary">शुद्ध पांढरी/काळी थीम</string>
+    <string name="pure_theme_summary">OLED स्क्रीनवर बॅटरी वाचवते</string>
     <string name="caption_settings">मथळे</string>
     <string name="checking_frequency">प्रत्येक तपासत आहे…</string>
     <string name="most_views">सर्वाधिक जास्त पाहीलेला</string>
@@ -266,7 +266,7 @@
     <string name="swipe_controls_summary">ब्राइटनेस आणि आवाज समायोजित करण्यासाठी स्वाइप जेश्चर वापरा</string>
     <string name="pinch_control_summary">झूम इन/आउट करण्यासाठी पिंच जेश्चर वापरा.</string>
     <string name="comments_disabled">अपलोडरद्वारे टिप्पण्या अक्षम केल्या आहेत.</string>
-    <string name="double_tap_seek">शोधण्यासाठी दोनदा टॅप करा</string>
+    <string name="double_tap_seek">पुढे / मागे जाण्यासाठी दोनदा टॅप करा</string>
     <string name="double_tap_seek_summary">प्लेअरची स्थिती रिवाइंड करण्यासाठी किंवा फॉरवर्ड करण्यासाठी डावीकडे किंवा उजवीकडे दोनदा टॅप करा</string>
     <string name="all_caught_up">आता पूर्ण झाले</string>
     <string name="all_caught_up_summary">तुम्ही सर्व नवीन व्हिडिओ पाहिले आहेत</string>
@@ -279,9 +279,8 @@
     <string name="remove_bookmark">बुकमार्क काढून टाका</string>
     <string name="rewind">रिवाइंड करा</string>
     <string name="forward">पुढे</string>
-    <string name="alternative_pip_controls_summary">फॉरवर्ड आणि रिवाइंड ऐवजी फक्त ऑडिओ दाखवा आणि PiP मध्ये नियंत्रणे वगळा</string>
     <string name="audio_only_mode">फक्त ऑडिओ मोड</string>
-    <string name="audio_only_mode_summary">LibreTube ला म्युझिक प्लेअरमध्ये बदला</string>
+    <string name="audio_only_mode_summary">Watube ला म्युझिक प्लेअरमध्ये बदला</string>
     <string name="skip_silence">मौन वगळा</string>
     <string name="autoplay_countdown">ऑटोप्ले काउंटडाउन</string>
     <string name="autoplay_countdown_summary">पुढील व्हिडिओ ऑटो-प्ले करण्यापूर्वी 5 सेकंदचा काउंटडाउन दर्शवा</string>

@@ -50,7 +50,7 @@
     <string name="addToPlaylist">Додати до списку відтворення</string>
     <string name="success">Виконано.</string>
     <string name="fail">Не вдалося :(</string>
-    <string name="about">Про LibreTube</string>
+    <string name="about">Про Watube</string>
     <string name="changeLanguage">Мова</string>
     <string name="systemDefault">Як у системі</string>
     <string name="lightTheme">Світла</string>
@@ -152,13 +152,13 @@
     <string name="chapters">Епізоди</string>
     <string name="no_audio">Немає аудіо</string>
     <string name="audio">Аудіо</string>
-    <string name="autoRotatePlayer_summary">Повноекранне відтворення при ввімкненні пристрою</string>
+    <string name="autoRotatePlayer_summary">Повноекранне відтворення при повороті пристрою</string>
     <string name="require_restart">Потрібен перезапуск застосунку</string>
     <string name="always">Завжди</string>
     <string name="never">Ніколи</string>
     <string name="autoRotatePlayer">Авто-повноекранний</string>
-    <string name="pure_theme">Чисто чорна тема</string>
-    <string name="pure_theme_summary">Чисто біла/чорна тема</string>
+    <string name="pure_theme">Глибокий чорний (OLED)</string>
+    <string name="pure_theme_summary">Заощаджує заряд акумулятора на екранах OLED</string>
     <string name="seek_increment">Крок перемотки</string>
     <string name="clonePlaylist">Клонувати список відтворення</string>
     <string name="copied">Скопійовано</string>
@@ -185,7 +185,7 @@
     <string name="local_subscriptions">Локальні підписки</string>
     <string name="preferences">Налаштування</string>
     <string name="backup_customInstances">Користувацькі налаштування</string>
-    <string name="playback_pitch">Швидкість</string>
+    <string name="playback_pitch">Висота тону</string>
     <string name="play_next">Відтворити наступне</string>
     <string name="download_channel_name">Служба завантаження</string>
     <string name="download_channel_description">Показує сповіщення під час завантаження медіа.</string>
@@ -255,7 +255,7 @@
     <string name="swipe_controls">Керування посуваннями</string>
     <string name="swipe_controls_summary">Проведіть по екрану, щоб відрегулювати яскравість і гучність у повноекранному режимі</string>
     <string name="volume">Гучність</string>
-    <string name="double_tap_seek">Двічі торкніться, щоб шукати</string>
+    <string name="double_tap_seek">Подвійне торкання для перемотування</string>
     <string name="double_tap_seek_summary">Двічі торкніться ліворуч або праворуч, щоб перемотати назад або вперед</string>
     <string name="no_comments_available">До цього відео немає коментарів.</string>
     <string name="comments_disabled">Коментарі вимкнені завантажувачем.</string>
@@ -283,9 +283,9 @@
     <string name="forward">Уперед</string>
     <string name="pause">Призупинити</string>
     <string name="alternative_pip_controls">Альтернативні елементи керування PiP</string>
-    <string name="alternative_pip_controls_summary">Показувати лише аудіо та пропускати елементи керування в PiP замість перемотування вперед та назад</string>
+    <string name="alternative_pip_controls_summary">Показувати в PiP кнопки «лише аудіо» та переходу замість перемотування вперед і назад</string>
     <string name="audio_only_mode">Режим лише аудіо</string>
-    <string name="audio_only_mode_summary">Перетворіть LibreTube на музичний програвач</string>
+    <string name="audio_only_mode_summary">Перетворіть Watube на музичний програвач</string>
     <string name="no_subtitle">Немає субтитрів</string>
     <string name="download_paused">Завантаження призупинено</string>
     <string name="concurrent_downloads_limit_reached">Досягнуто максимальної кількості одночасних завантажень.</string>
@@ -338,7 +338,7 @@
     <string name="change_playlist_description">Змінити опис добірки</string>
     <string name="emptyPlaylistDescription">Опис добірки обов\'язковий</string>
     <string name="playlist_description">Опис добірки</string>
-    <string name="show_search_suggestions">Показати пропозиції пошуку</string>
+    <string name="show_search_suggestions">Показати пропозиції пошуку (онлайн)</string>
     <string name="manual">Вручну</string>
     <string name="off">Вимкнено</string>
     <string name="automatic">Автоматично</string>
@@ -442,10 +442,10 @@
     <string name="import_temp_playlist_summary">Бажаєте створити новий список відтворення під назвою \"%1$s\"? Список відтворення міститиме %2$d відео.</string>
     <string name="title">Заголовок</string>
     <string name="contribute_to_dearrow">Внести покращення у DeArrow</string>
-    <string name="thumbnail_time">Показувати час на мініатюрі</string>
+    <string name="thumbnail_time">Момент мініатюри</string>
     <string name="best_quality">Найвища</string>
     <string name="external_download_provider">Зовнішній постачальник завантажень</string>
-    <string name="external_download_provider_summary">Введіть назву пакету застосунку, який потрібно використовувати для завантаження відео. Залиште порожнім, щоб використовувати вбудований завантажувач LibreTube.</string>
+    <string name="external_download_provider_summary">Введіть назву пакету застосунку, який потрібно використовувати для завантаження відео. Залиште порожнім, щоб використовувати вбудований завантажувач Watube.</string>
     <string name="screenshot">Знімок екрана</string>
     <string name="local_stream_extraction">Видобування локального потоку</string>
     <string name="local_stream_extraction_summary">Безпосередньо отримувати інформацію про відтворення відео з YouTube без використання Piped.</string>
@@ -464,7 +464,7 @@
     <string name="local_feed_extraction">Видобування локального джерела</string>
     <string name="local_feed_extraction_summary">Безпосередньо отримати стрічку з YouTube. Це може бути значно повільніше.</string>
     <string name="never_show_again">Ніколи більше не показувати</string>
-    <string name="update_information">Оновити інформацію</string>
+    <string name="update_information">Інформація про оновлення</string>
     <string name="show_upcoming_videos">Показати наступні відео</string>
     <string name="updating_feed">Оновлення стрічки …</string>
     <string name="full_local_mode_desc">Безпосередньо завантажувати все з YouTube, не використовуючи Piped.</string>
@@ -508,7 +508,7 @@
         <item quantity="many">%d хвилин</item>
         <item quantity="other">%d хвилин</item>
     </plurals>
-    <string name="show_updates_summary">Автоматично перевіряти наявність оновлень під час кожного запуску застосунку.</string>
+    <string name="show_updates_summary">Шукати нову версію під час запуску застосунку з вибраною частотою.</string>
     <string name="ungrouped_channels">Без групи</string>
     <string name="ungrouped_channels_with_count">Без групи (%1$d)</string>
     <string name="long_press_fast_forward">Перемотування вперед довгим натисканням</string>

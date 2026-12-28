@@ -55,6 +55,23 @@ class ReleaseVersionTest {
     }
 
     @Test
+    fun `a year may open with a zero`() {
+        assertEquals(270000, ReleaseVersion.code("27.0"))
+        assertTrue(ReleaseVersion.code("27.0")!! > ReleaseVersion.code("26.13")!!)
+        assertTrue(ReleaseVersion.code("27.0.1")!! > ReleaseVersion.code("27.0")!!)
+        assertTrue(ReleaseVersion.code("27.1")!! > ReleaseVersion.code("27.0.1")!!)
+    }
+
+    @Test
+    fun `the title of 27_0 is an update for 26_13 only`() {
+        val title = "Watube 27.0 (26.14)"
+        assertEquals(ReleaseVersion.code("27.0"), ReleaseVersion.code("Watube_27", title))
+        // how 26.13, already installed, reads versions
+        val readBy2613 = Regex("""(?<!\d)(?:(\d{2})\.(\d{2})|(?<=[A-Za-z_])(\d{2})(\d{2}))(?:\.(\d{1,3}))?(?!\d)""")
+        assertEquals(listOf("26.14"), readBy2613.findAll("Watube_27 $title").map { it.value }.toList())
+    }
+
+    @Test
     fun `the version this app is built with can be read`() {
         assertNotNull(ReleaseVersion.code(BuildConfig.VERSION_NAME))
     }
@@ -70,7 +87,7 @@ class ReleaseVersionTest {
     fun `no version, no number`() {
         assertNull(ReleaseVersion.code("android", "Your update is ready"))
         assertNull(ReleaseVersion.code(null, ""))
-        // a lone number, a year inside a longer number, a release number that does not exist
-        assertNull(ReleaseVersion.code("Watube 2613", "build 202611", "26.00"))
+        // a lone number, a year inside a longer number
+        assertNull(ReleaseVersion.code("Watube 2613", "build 202611"))
     }
 }

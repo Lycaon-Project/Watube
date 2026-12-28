@@ -131,7 +131,7 @@
         <item quantity="other">%d ný streymi</item>
     </plurals>
     <string name="show_updates">Leita sjálfkrafa að uppfærslum</string>
-    <string name="audio_only_mode_summary">Breyttu LibreTube í tónlistarspilara</string>
+    <string name="audio_only_mode_summary">Breyttu Watube í tónlistarspilara</string>
     <string name="skip_silence">Sleppa þögnum</string>
     <string name="external_download_provider">Utanaðkomandi niðurhalsveita</string>
     <string name="download_channel_name">Niðurhalsþjónusta</string>
@@ -203,7 +203,7 @@
     <string name="auth_instances">Veldu auðkenningarþjón</string>
     <string name="always">Alltaf</string>
     <string name="notify_new_streams">Birta tilkynningar fyrir ný streymi</string>
-    <string name="pure_theme">Hreint þema</string>
+    <string name="pure_theme">Djúpsvart (OLED)</string>
     <string name="reset_watch_positions">Endurstilla</string>
     <string name="default_subtitle_language">Tungumál skjátexta</string>
     <string name="notify_new_streams_summary">Birta tilkynningar um ný streymi fráframleiðendum efnis sem þú fylgist með</string>
@@ -225,7 +225,7 @@
     <string name="undo">Afturkalla</string>
     <string name="segment">Bútur</string>
     <string name="download_playlist">Sækja spilunarlista</string>
-    <string name="show_search_suggestions">Birta uppástungur í leit</string>
+    <string name="show_search_suggestions">Birta uppástungur í leit (á netinu)</string>
     <string name="chapters_videoHighlight">Hápunktur myndskeiðs</string>
     <string name="change">Breyta</string>
     <string name="tooltip_play">Spila</string>
@@ -255,7 +255,7 @@
     <string name="chapters">Kaflar</string>
     <string name="require_restart">Endurræsing forrits er nauðsynleg</string>
     <string name="require_restart_message">Til að breytingarnar verði virkar, þarf að endurræsa forritið.</string>
-    <string name="pure_theme_summary">Hreint hvítt/svart þema</string>
+    <string name="pure_theme_summary">Sparar rafhlöðuna á OLED-skjám</string>
     <string name="caption_settings">Skýringartexti</string>
     <string name="worst_quality">Verst</string>
     <string name="notifications">Tilkynningar</string>
@@ -352,7 +352,7 @@
     <string name="shorts_notifications">Tilkynningar fyrir uppréttar símamyndir</string>
     <string name="change_playlist_description">Breyta lýsingu á spilunarlista</string>
     <string name="emptyPlaylistDescription">Lýsing á spilunarlista má ekki vera auð</string>
-    <string name="no_fullscreen_resolution">Engin upplausn fyrir skjáfylli</string>
+    <string name="no_fullscreen_resolution">Upplausn utan skjáfyllis</string>
     <string name="same_as_fullscreen">Sama og í skjáfylli</string>
     <string name="upvote">Upp</string>
     <string name="export_subscriptions_to">Flytja áskriftir út í</string>
@@ -406,7 +406,7 @@
     <string name="unsubscribe">Segja upp áskrift</string>
     <string name="uploader_name">Nafn þess sem sendi inn</string>
     <string name="play_next">Spila næst</string>
-    <string name="alternative_pip_controls_summary">Birta aðeins hljóð og sleppa stýringum í mynd-í-mynd í stað spóla áfram/afturábak-hnappa</string>
+    <string name="alternative_pip_controls_summary">Birta hnappa fyrir aðeins hljóð og stökk í mynd-í-mynd í stað þess að spóla</string>
     <string name="time_in_minutes">Tími í mínútum</string>
     <string name="app_theme">Þema</string>
     <string name="server_error">Það virðist vera vandamál með valinn netþjón. Prófaðu annað tilvik.</string>
@@ -423,7 +423,7 @@
     <string name="category_outro">Lokaskjáir og kreditlistar</string>
     <string name="trends">Tilhneiging</string>
     <string name="screen_orientation">Stefna skjás</string>
-    <string name="external_download_provider_summary">Settu inn nafn forritspakkans sem þú vilt að sé notaður til að sækja myndskeið. Skildu þetta eftir autt til að nota innbyggða niðurhalarann í LibreTube.</string>
+    <string name="external_download_provider_summary">Settu inn nafn forritspakkans sem þú vilt að sé notaður til að sækja myndskeið. Skildu þetta eftir autt til að nota innbyggða niðurhalarann í Watube.</string>
     <string name="player_channel_name">Spilaraþjónusta</string>
     <string name="player_channel_description">Birtir tilkynningu við afspilun</string>
     <string name="download_channel_description">Birtir tilkynningu við niðurhal efnis.</string>
@@ -462,7 +462,7 @@
     <string name="local_feed_extraction_summary">Sækja streymið beint frá YouTube. Þetta gæti verið umtalsvert hægvirkara.</string>
     <string name="local_feed_extraction">Afþjöppun á staðværu streymi</string>
     <string name="never_show_again">Aldrei birta þetta framar</string>
-    <string name="update_information">Uppfærðar upplýsingar</string>
+    <string name="update_information">Upplýsingar um uppfærslu</string>
     <string name="show_upcoming_videos">Sýna væntanleg myndskeið</string>
     <string name="updating_feed">Uppfæri streymi…</string>
     <string name="mode_of_operation">Vinnsluhamur</string>
@@ -502,7 +502,7 @@
     </plurals>
     <string name="sort_channel">Heiti rásar</string>
     <string name="sort_size">Stærð</string>
-    <string name="show_updates_summary">Leitar sjálfkrafa að uppfærslum í hvert skipti sem forritið er ræst.</string>
+    <string name="show_updates_summary">Leitar að nýrri útgáfu þegar forritið er ræst, með valinni tíðni.</string>
     <string name="ungrouped_channels">Ekki hópað</string>
     <string name="ungrouped_channels_with_count">Ekki hópað (%1$d)</string>
     <string name="long_press_fast_forward">Spóla áfram með því að ýta lengi</string>

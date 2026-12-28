@@ -11,7 +11,7 @@ Closes #
 ## AI assistance
 
 - [ ] No AI was used.
-- [ ] AI was used. Model(s): <!-- recommended: Claude Opus 5.5, MiMo-V2.6-Flash (with OpenCode) -->
+- [ ] AI was used. For what, and how I checked it: <!-- unchecked AI output is refused without review -->
 - [ ] I have read, understood and tested every line of this pull request myself.
 
 ## Privacy

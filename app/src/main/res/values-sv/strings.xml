@@ -125,12 +125,12 @@
     <string name="notify_new_streams">Avisera om nya videor</string>
     <string name="least_views">Minst visningar</string>
     <string name="no_audio">Inget ljud</string>
-    <string name="pure_theme_summary">Helt vitt eller svart tema</string>
+    <string name="pure_theme_summary">Sparar batteri på OLED-skärmar</string>
     <string name="network_wifi">Endast Wi-Fi</string>
     <string name="normal_views">%1$s visningar%2$s</string>
     <string name="reset">Återställ standardvärden</string>
     <string name="error_occurred">Fel</string>
-    <string name="pure_theme">Stilrent tema</string>
+    <string name="pure_theme">Djupsvart (OLED)</string>
     <string name="default_subtitle_language">Språk för undertexter</string>
     <string name="network_metered">Mobildata</string>
     <plurals name="channel_new_streams">
@@ -256,7 +256,7 @@
     <string name="alphabetic">Alfabetisk</string>
     <string name="open_copied">Öppna</string>
     <string name="comments_disabled">Kommentarer är inaktiverade av uppladdaren.</string>
-    <string name="no_fullscreen_resolution">Ingen fullskärmsupplösning</string>
+    <string name="no_fullscreen_resolution">Upplösning utanför fullskärm</string>
     <string name="home_tab_content">Innehåll i fliken Hem</string>
     <string name="alternative_pip_controls_summary">Visa knappar för ”endast ljud” och ”nästa/föregående” i bild-i-bild-läget i stället för knappar för att spola framåt eller bakåt.</string>
     <string name="preferences">Inställningar</string>
@@ -335,7 +335,7 @@
     <string name="duration_span">Längd: %1$s</string>
     <string name="category">Kategori</string>
     <string name="play_automatically">Spela upp automatiskt</string>
-    <string name="audio_only_mode_summary">Gör LibreTube till en musikspelare</string>
+    <string name="audio_only_mode_summary">Gör Watube till en musikspelare</string>
     <string name="unknown_audio_language">Okänt språk för ljudet</string>
     <string name="brightness">Ljusstyrka</string>
     <string name="same_as_fullscreen">Samma som fullskärm</string>
@@ -345,7 +345,7 @@
     <string name="duration">Längd</string>
     <string name="descriptive_audio_track">syntolkat</string>
     <string name="privacy_alert">Integritetsvarning</string>
-    <string name="show_search_suggestions">Visa sökförslag</string>
+    <string name="show_search_suggestions">Visa sökförslag (online)</string>
     <string name="bookmarks">Bokmärken</string>
     <string name="play_next">Spela upp nästa</string>
     <string name="trends">Trender</string>
@@ -424,7 +424,7 @@
     <string name="external_player">Extern spelare</string>
     <string name="show_updates">Sök automatiskt efter uppdateringar</string>
     <string name="albums">Album</string>
-    <string name="external_download_provider_summary">Ange paketnamnet för appen som ska användas för att ladda ner videor. Lämna fältet tomt för att använda LibreTubes inbyggda nedladdningsfunktion.</string>
+    <string name="external_download_provider_summary">Ange paketnamnet för appen som ska användas för att ladda ner videor. Lämna fältet tomt för att använda Watubes inbyggda nedladdningsfunktion.</string>
     <string name="import_temp_playlist_summary">Vill du skapa en ny spellista med namnet \'%1$s\'? Spellistan kommer att innehålla %2$d videor.</string>
     <string name="best_quality">Bästa</string>
     <string name="contribute_to_dearrow">Bidra till DeArrow</string>

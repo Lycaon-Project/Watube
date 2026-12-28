@@ -218,8 +218,8 @@
     <string name="never">Aslo</string>
     <string name="autoRotatePlayer">Avtomatik to‘liq ekran</string>
     <string name="autoRotatePlayer_summary">Qurilma burilganda video ijrosini to‘liq ekranga o‘tkazish</string>
-    <string name="pure_theme">Sof mavzu</string>
-    <string name="pure_theme_summary">Sof oq/qora mavzu</string>
+    <string name="pure_theme">To‘q qora (OLED)</string>
+    <string name="pure_theme_summary">OLED ekranlarda batareyani tejaydi</string>
     <string name="data_saver_mode">Trafik tejash rejimi</string>
     <string name="data_saver_mode_summary">Muqovalar va boshqa rasmlarni o‘tkazib yuborish</string>
     <string name="search_history_summary">Qidiruvlarni eslab qolish</string>
@@ -321,9 +321,8 @@
     <string name="rewind">Orqaga surish</string>
     <string name="forward">Oldinga surish</string>
     <string name="alternative_pip_controls">Muqobil PiP (Parcha oynasi) boshqaruvlari</string>
-    <string name="alternative_pip_controls_summary">Faqat audio-ni ko‘rsatish va PiP-da oldinga/ortga surish o‘rniga boshqaruvlarni o‘tkazib yuborish</string>
     <string name="audio_only_mode">Faqat audio rejimi</string>
-    <string name="audio_only_mode_summary">LibreTube’ni musiqa pleyeriga aylantirish</string>
+    <string name="audio_only_mode_summary">Watube’ni musiqa pleyeriga aylantirish</string>
     <string name="sleep_timer">Uyqu taymeri</string>
     <string name="skip_silence">Sukunatni o‘tkazib yuborish</string>
     <string name="help">Yordam</string>
@@ -402,7 +401,7 @@
     <string name="export_playlists_to">Pleylistlarni eksport qilish manzili</string>
     <string name="import_format_list_of_urls">URL manzillari yoki video ID’lar ro‘yxati</string>
     <string name="home_tab_content">Bosh sahifa yorlig‘i mazmuni</string>
-    <string name="show_search_suggestions">Qidiruv takliflarini ko‘rsatish</string>
+    <string name="show_search_suggestions">Qidiruv takliflarini ko‘rsatish (online)</string>
     <string name="unknown_audio_language">Noma’lum audio tili</string>
     <string name="unknown_audio_track_type">Noma’lum audio trek turi</string>
     <string name="original_or_main_audio_track">Asl yoki asosiy</string>
@@ -434,7 +433,7 @@
     <string name="change">O‘zgartirish</string>
     <string name="gestures">Imo-ishoralar</string>
     <string name="external_download_provider">Tashqi yuklab olish provayderi</string>
-    <string name="external_download_provider_summary">Video yuklab olish uchun foydalanmoqchi bo‘lgan ilovaning paket nomini kiriting. LibreTube’ning ichki yuklab oluvchisidan foydalanish uchun bo‘sh qoldiring.</string>
+    <string name="external_download_provider_summary">Video yuklab olish uchun foydalanmoqchi bo‘lgan ilovaning paket nomini kiriting. Watube’ning ichki yuklab oluvchisidan foydalanish uchun bo‘sh qoldiring.</string>
     <string name="local_stream_extraction">Mahalliy strimni ajratib olish</string>
     <string name="local_stream_extraction_summary">Piped’dan foydalanmasdan, video ijrosi haqidagi ma’lumotlarni to‘g‘ridan-to‘g‘ri YouTube’dan olish.</string>
     <string name="local_ryd">Mahalliy Return YouTube Dislike ajratib oluvchisi</string>

@@ -50,7 +50,7 @@
     <string name="login_register">登入/註冊</string>
     <string name="server_error">Server 似乎有啲問題. 試下另一個\?</string>
     <string name="emptyList">呢度乜都冇.</string>
-    <string name="empty">你已經打左帳號或者密碼.</string>
+    <string name="empty">請輸入用戶名同密碼。</string>
     <string name="deletePlaylist">刪條 Playlist</string>
     <string name="areYouSure">你確定要刪左條 Playlist\?</string>
     <string name="emptyPlaylistName">Playlist 嘅名唔可以空白喎</string>
@@ -108,8 +108,8 @@
     <string name="require_restart">需要重開隻 Apps</string>
     <string name="live">直播</string>
     <string name="autoRotatePlayer_summary">會喺你部機著返嘅時候開始 Fullscreen 播返</string>
-    <string name="pure_theme_summary">純白 / 黑色主題</string>
-    <string name="pure_theme">純白主題</string>
+    <string name="pure_theme_summary">喺 OLED 螢幕上慳電</string>
+    <string name="pure_theme">純黑（OLED）</string>
     <string name="always">成日</string>
     <string name="mark_as_watched">Mark 低做已經睇咗</string>
     <string name="play_latest_videos">播最後一條片</string>
@@ -131,7 +131,7 @@
     <string name="export_playlists">匯出 Playlists</string>
     <string name="backup_restore_summary">匯入 &amp; 匯出你嘅訂閱，Playlists, …</string>
     <string name="remove_bookmark">喺拉把度刪</string>
-    <string name="audio_only_mode_summary">將 LibreTube 轉做一個音樂 Player</string>
+    <string name="audio_only_mode_summary">將 Watube 轉做一個音樂 Player</string>
     <string name="help">幫助</string>
     <string name="autoplay_countdown">自動倒數</string>
     <string name="autoplay_countdown_summary">倒數五秒之後自動播下一條片</string>

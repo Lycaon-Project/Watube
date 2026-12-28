@@ -179,8 +179,8 @@
     <string name="auto_rotation">Rotație automată</string>
     <string name="portrait">Portret</string>
     <string name="turnInternetOn">Activați Wi-Fi sau date mobile pentru a vă conecta la internet.</string>
-    <string name="pure_theme">Tema pură</string>
-    <string name="pure_theme_summary">Alb pur/temă neagră</string>
+    <string name="pure_theme">Negru profund (OLED)</string>
+    <string name="pure_theme_summary">Economisește bateria pe ecranele OLED</string>
     <string name="reset_watch_positions">Resetați</string>
     <string name="preferences">Preferințe</string>
     <string name="worst_quality">Cel mai slab</string>
@@ -274,7 +274,7 @@
     <string name="add_to_bookmarks">Adăugați la marcaje</string>
     <string name="forward">Înainte</string>
     <string name="audio_only_mode">Modul numai audio</string>
-    <string name="audio_only_mode_summary">Transformă LibreTube într-un player audio</string>
+    <string name="audio_only_mode_summary">Transformă Watube într-un player audio</string>
     <string name="help">Ajutor</string>
     <string name="mark_as_watched">Marcați ca urmărit</string>
     <string name="download_channel_description">Afișați o notificare la descărcarea conținutului media.</string>
@@ -291,7 +291,7 @@
     <string name="playback_pitch">Înălțime</string>
     <string name="autoplay_countdown">Numărătoarea inversă pentru redarea automată</string>
     <string name="video_id">ID video</string>
-    <string name="landscape">Peisaj</string>
+    <string name="landscape">Orizontal</string>
     <string name="resize_mode_fit">Potrivire</string>
     <string name="local_playlists">Liste de redare locale</string>
     <string name="import_playlists">Importați liste de redare</string>
@@ -338,7 +338,7 @@
     <string name="invalid_color">A fost introdusă o valoare de culoare nevalidă!</string>
     <string name="emptyPlaylistDescription">Descrierea playlistului nu poate fi goală</string>
     <string name="playlist_description">Descrierea playlist-ului</string>
-    <string name="show_search_suggestions">Afișați sugestii de căutare</string>
+    <string name="show_search_suggestions">Afișați sugestii de căutare (online)</string>
     <string name="dearrow">Activați DeArrow</string>
     <string name="unknown_audio_language">Limbă audio necunoscută</string>
     <string name="unknown_audio_track_type">Tip de pistă audio necunoscut</string>
@@ -430,7 +430,7 @@
     <string name="import_temp_playlist">Importați un playlist temporar?</string>
     <string name="import_temp_playlist_summary">Doriți să creați un nou playlist numit „%1$s”? Playlist-ul va conține %2$d (de) videoclipuri.</string>
     <string name="contribute_to_dearrow">Contribuie la DeArrow</string>
-    <string name="external_download_provider_summary">Introduceți numele aplicației pe care vrei să o folosești pentru a descărca videoclipuri. Lăsați spațiul gol pentru a folosi descărcătorul integrat din LibreTube.</string>
+    <string name="external_download_provider_summary">Introduceți numele aplicației pe care vrei să o folosești pentru a descărca videoclipuri. Lăsați spațiul gol pentru a folosi descărcătorul integrat din Watube.</string>
     <string name="screenshot">Captură de ecran</string>
     <string name="createNewPlaylist">Creează un playlist nou</string>
     <string name="category_exclusive_access">Acces exclusiv</string>
@@ -494,7 +494,7 @@
         <item quantity="other">%d minute</item>
     </plurals>
     <string name="long_press_fast_forward_summary">Redă videoclipul la o viteză dublă atunci când atingi și ții apăsat pe ecran.</string>
-    <string name="show_updates_summary">Verifică pentru actualizări automat de fiecare dată când aplicația este deschisă.</string>
+    <string name="show_updates_summary">Caută o versiune nouă la pornirea aplicației, cu frecvența aleasă.</string>
     <string name="long_press_fast_forward">Atinge pe lung pentru a derula repede</string>
     <string name="courses">Cursuri</string>
     <string name="resume_all">Continuă descărcările</string>

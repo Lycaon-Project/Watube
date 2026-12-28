@@ -139,7 +139,7 @@
     <string name="required_network">Wymagane połączenie</string>
     <string name="network_all">Każdy typ sieci</string>
     <string name="watch_positions">Zapamiętaj pozycję</string>
-    <string name="landscape">Wymuś tryb poziomy</string>
+    <string name="landscape">Poziomo</string>
     <string name="add_to_queue">Dodaj do kolejki</string>
     <string name="misc">Różne</string>
     <string name="shapedIcon">Głupawy stos</string>
@@ -161,7 +161,7 @@
     <string name="fullscreen_orientation">Wyświetlanie pełnoekranowe</string>
     <string name="portrait">Wymuś tryb pionowy</string>
     <string name="chapters">Rozdziały</string>
-    <string name="pure_theme_summary">Czysty biały/czarny motyw</string>
+    <string name="pure_theme_summary">Oszczędza baterię na ekranach OLED</string>
     <string name="data_saver_mode">Tryb oszczędzania danych</string>
     <string name="data_saver_mode_summary">Pomiń miniatury i inne obrazy</string>
     <string name="search_history_summary">Zapamiętaj wyszukiwania</string>
@@ -196,7 +196,7 @@
     <string name="never">Nigdy</string>
     <string name="autoRotatePlayer">Automatyczny pełny ekran</string>
     <string name="autoRotatePlayer_summary">Obróć urządzenie, aby odtwarzać na pełnym ekranie</string>
-    <string name="pure_theme">Czysty motyw</string>
+    <string name="pure_theme">Głęboka czerń (OLED)</string>
     <string name="seek_increment">Wielkość skoku przewijania</string>
     <string name="delete">Usuń z pobranych</string>
     <string name="playerAudioQuality">Jakość dźwięku</string>
@@ -253,7 +253,7 @@
     <string name="no_comments_available">Nie skomentowano jeszcze tego materiału.</string>
     <string name="comments_disabled">Komentarze zostały wyłączone przez twórcę.</string>
     <string name="captions_size">Rozmiar napisów</string>
-    <string name="double_tap_seek">Gest przewijania</string>
+    <string name="double_tap_seek">Podwójne dotknięcie, aby przewinąć</string>
     <string name="all_caught_up">To już jest koniec</string>
     <string name="double_tap_seek_summary">Stuknij dwukrotnie po lewej lub prawej, aby przewinąć materiał do tyłu lub do przodu</string>
     <string name="all_caught_up_summary">Obejrzano wszystkie nowe materiały</string>
@@ -285,7 +285,7 @@
     <string name="unknown">Nieznane</string>
     <string name="resume">Wznów</string>
     <string name="no_subtitle">Bez napisów</string>
-    <string name="audio_only_mode_summary">Zmień LibreTube w odtwarzacz muzyczny</string>
+    <string name="audio_only_mode_summary">Zmień Watube w odtwarzacz muzyczny</string>
     <string name="audio_only_mode">Tryb „tylko dźwięk”</string>
     <string name="sleep_timer">Wyłącz po czasie</string>
     <string name="skip_silence">Pomiń cisze</string>
@@ -345,7 +345,7 @@
     <string name="playlist_description">Opis playlisty</string>
     <string name="home_tab_content">Zawartość strony głównej</string>
     <string name="category_highlight_summary">Może to być reklamowany tytuł, miniatura lub najciekawsza część filmu. Możesz przejść do niego, dotykając go w sekcji rozdziałów</string>
-    <string name="show_search_suggestions">Pokaż sugestie wyszukiwania</string>
+    <string name="show_search_suggestions">Pokaż sugestie wyszukiwania (online)</string>
     <string name="stop">Zatrzymaj</string>
     <string name="screen_orientation">Orientacja ekranu</string>
     <string name="chapters_videoHighlight">Wyróżnienie Filmu</string>
@@ -437,9 +437,9 @@
     <string name="title">Tytuł</string>
     <string name="contribute_to_dearrow">Przyczyń się do DeArrow</string>
     <string name="best_quality">Najwyższy</string>
-    <string name="thumbnail_time">Pokaż czas na miniaturze</string>
+    <string name="thumbnail_time">Moment miniatury</string>
     <string name="external_download_provider">Zewnętrzny dostawca pobierania</string>
-    <string name="external_download_provider_summary">Wpisz nazwę pakietu aplikacji której chcesz używać do pobierania wideo. Pozostaw puste aby używać wbudowanego narzędzia LibreTube.</string>
+    <string name="external_download_provider_summary">Wpisz nazwę pakietu aplikacji której chcesz używać do pobierania wideo. Pozostaw puste aby używać wbudowanego narzędzia Watube.</string>
     <string name="pip">OwO</string>
     <string name="screenshot">Zrzut ekranu</string>
     <string name="local_stream_extraction">Lokalna ekstrakcja strumieniowa</string>

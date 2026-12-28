@@ -720,7 +720,8 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
      * If a video ID is explicitly given, it is played next,
      * otherwise a queued video (which includes playlists) is chosen.
      *
-     * If no video is queued and autoplay is enabled, the queue gives the related video it keeps.
+     * If no video is queued, the queue gives the related video it keeps. With autoplay off, playback
+     * stops at the end of the video, even inside a playlist.
      *
      * @param countdownOver the player screen, which took autoplay over to count down to the next
      * video first, is done counting: the next video is played this time.
@@ -731,7 +732,7 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
             return
         }
 
-        if (!shouldHandleAutoplay && !countdownOver) {
+        if (!countdownOver && (!shouldHandleAutoplay || !PlayingQueue.playsNextOnItsOwn())) {
             return
         }
 

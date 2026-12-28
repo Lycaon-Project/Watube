@@ -230,7 +230,7 @@
     <string name="rewind">กรอกลับ</string>
     <string name="forward">กรอข้าม</string>
     <string name="audio_only_mode">โหมดเสียงเท่านั้น</string>
-    <string name="audio_only_mode_summary">เปลี่ยน LibreTube ให้เป็นเครื่องเล่นเพลง</string>
+    <string name="audio_only_mode_summary">เปลี่ยน Watube ให้เป็นเครื่องเล่นเพลง</string>
     <string name="sleep_timer">ตั้งเวลาปิด</string>
     <string name="skip_silence">ข้ามส่วนที่เงียบ</string>
     <string name="category">หมวดหมู่</string>
@@ -284,7 +284,7 @@
     <string name="export_playlists_to">ส่งเพลย์ลิสต์ออกสู่</string>
     <string name="import_format_list_of_urls">รายการ URL หรือวิดีโอ ID</string>
     <string name="home_tab_content">เนื้อหาหน้าต่างแรก</string>
-    <string name="show_search_suggestions">แสดงการค้นหาที่แนะนำ</string>
+    <string name="show_search_suggestions">แสดงการค้นหาที่แนะนำ (ออนไลน์)</string>
     <string name="unknown_audio_language">ภาษาเสียงที่ไม่ทราบ</string>
     <string name="unknown_audio_track_type">ประเภทช่องเสียงที่ไม่ทราบ</string>
     <string name="original_or_main_audio_track">ต้นฉบับ</string>
@@ -313,7 +313,7 @@
     <string name="change">เปลี่ยน</string>
     <string name="gestures">ท่าทาง</string>
     <string name="external_download_provider">ผู้ให้ดาวน์โหลดจากภายนอก</string>
-    <string name="external_download_provider_summary">ใส่ชื่อแพ็คเกจของแอปที่คุณจะใช้ในการดาวน์โหลดวิดีโอ ปล่อยเว้นว้างเอาไว้เพื่อใช้ตัวดาวน์โหลดของ LibreTube</string>
+    <string name="external_download_provider_summary">ใส่ชื่อแพ็คเกจของแอปที่คุณจะใช้ในการดาวน์โหลดวิดีโอ ปล่อยเว้นว้างเอาไว้เพื่อใช้ตัวดาวน์โหลดของ Watube</string>
     <string name="local_stream_extraction_summary">โหลดข้อมูลวิดีโอจาก YouTube โดยตรงโดยไม่ต้องผ่าน Piped</string>
     <string name="local_ryd">ใช้ตัวดึงข้อมูล Return Youtube Dislike โดยตรง</string>
     <string name="local_ryd_summary">ดึงข้อมูลไม่ถูกใจวิดีโอผ่านทาง https://returnyoutubedislikeapi.com โดยตรง</string>
@@ -382,8 +382,8 @@
     <string name="never">ปิดตลอดเวลา</string>
     <string name="autoRotatePlayer">เต็มหน้าจออัตโนมัติ</string>
     <string name="autoRotatePlayer_summary">เต็มหน้าจอเมื่อหมุนหน้าจอ</string>
-    <string name="pure_theme">ธีมสีพรวน</string>
-    <string name="pure_theme_summary">ธีมขาว/ดำพรวนทั้งหมด</string>
+    <string name="pure_theme">ดำสนิท (OLED)</string>
+    <string name="pure_theme_summary">ประหยัดแบตเตอรี่บนหน้าจอ OLED</string>
     <string name="appearance_summary">ปรับแอปให้เข้ากับคุณ</string>
     <string name="update_available">มีอัปเดตใหม่</string>
     <string name="watch_history_summary">จดจำวิดีโอที่ดูแล้วเอาไว้ในระบบ</string>
@@ -489,7 +489,7 @@
     <string name="tooltip_fullscreen">เต็มหน้าจอ</string>
     <string name="sort_channel">ชื่อช่อง</string>
     <string name="sort_size">ขนาด</string>
-    <string name="show_updates_summary">ตรวจสอบการอัปเดตโดยอัตโนมัติทุกครั้งเมื่อแอปทำงาน</string>
+    <string name="show_updates_summary">ค้นหาเวอร์ชันใหม่เมื่อเปิดแอป ตามความถี่ที่เลือก</string>
     <string name="ungrouped_channels">ไม่ได้จัดกลุ่ม</string>
     <string name="ungrouped_channels_with_count">ไม่ได้จัดกลุ่ม (%1$d)</string>
     <string name="long_press_fast_forward">เร่งความเร็ววิดีโอเมื่อกดข้าง</string>

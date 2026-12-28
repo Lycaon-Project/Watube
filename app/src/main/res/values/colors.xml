@@ -123,4 +123,7 @@
     <color name="watube_chart_2">#2A78D6</color>
     <color name="watube_chart_3">#EB6834</color>
     <color name="watube_chart_other">#8A929C</color>
+    <!-- Live streams: the dot, the label and the progress bar of the players -->
+    <color name="watube_live">#FF4D4D</color>
+    <color name="watube_live_behind">#B3FFFFFF</color>
 </resources>

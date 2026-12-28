@@ -60,7 +60,7 @@
     <string name="startpage">Domov</string>
     <string name="subscriptions">Odbery</string>
     <string name="download">Stiahnuť</string>
-    <string name="about">O LibreTube</string>
+    <string name="about">O Watube</string>
     <string name="unsubscribe">Zrušiť odber</string>
     <string name="share">Zdieľať</string>
     <string name="error">Niečo sa pokazilo.</string>
@@ -174,13 +174,13 @@
     <string name="no_video">Bez videa</string>
     <string name="audio">Zvuk</string>
     <string name="player_autoplay">Automatické prehrávanie</string>
-    <string name="pure_theme_summary">Čistá biela/čierna téma</string>
+    <string name="pure_theme_summary">Šetrí batériu na displejoch OLED</string>
     <string name="require_restart">Potrebný reštart aplikácie</string>
     <string name="always">Vždy</string>
     <string name="never">Nikdy</string>
     <string name="autoRotatePlayer">Automaticky na celú obrazovku</string>
     <string name="autoRotatePlayer_summary">Prehrávanie na celú obrazovku po otočení zariadenia</string>
-    <string name="pure_theme">Čistá téma</string>
+    <string name="pure_theme">Hlboká čierna (OLED)</string>
     <string name="data_saver_mode">Režim šetrenia dát</string>
     <string name="data_saver_mode_summary">Vynechá miniatúry a iné obrázky</string>
     <string name="search_history_summary">Zapamätá si vyhľadávanie</string>
@@ -230,7 +230,7 @@
     <string name="remove_bookmark">Odstrániť záložku</string>
     <string name="remove_watched_videos">Odstrániť odsledované videá</string>
     <string name="pause">Pozastaviť</string>
-    <string name="double_tap_seek">Hľadať dvojitým ťuknutím</string>
+    <string name="double_tap_seek">Dvojité ťuknutie na pretáčanie</string>
     <string name="backup_customInstances">Vlastné inštancie</string>
     <string name="exportsuccess">Exportované.</string>
     <string name="proceed">Pokračovať</string>
@@ -319,7 +319,7 @@
     <string name="rich_caption_rendering">Lepšie vykreslenie titulkov</string>
     <string name="channel_groups">Skupiny kanálov</string>
     <string name="double_tap_seek_summary">Ťuknutím dvakrát naľavo alebo napravo posuniete pozíciu prehrávača dozadu alebo dopredu</string>
-    <string name="alternative_pip_controls_summary">V PiP zobrazí iba zvuk a ovládače preskočenia namiesto prvkov posunu dopredu a dozadu</string>
+    <string name="alternative_pip_controls_summary">V PiP zobraziť tlačidlá „iba zvuk“ a preskočenia namiesto posunu dopredu a dozadu</string>
     <string name="push_channel_description">Zobrazí upozornenie, keď sú k dispozícii nové streamy.</string>
     <string name="copied_to_clipboard">Skopírované do schránky</string>
     <string name="open_copied">Otvoriť</string>
@@ -352,7 +352,7 @@
     <string name="nothing_selected">Nič nie je vybrané!</string>
     <string name="playlistUrl">Adresa URL zoznamu skladieb</string>
     <string name="shuffle">Náhodný výber</string>
-    <string name="audio_only_mode_summary">Premení LibreTube na prehrávač hudby</string>
+    <string name="audio_only_mode_summary">Premení Watube na prehrávač hudby</string>
     <string name="skip_silence">Vynechať ticho</string>
     <string name="help">Pomoc</string>
     <string name="category">Kategória</string>
@@ -374,7 +374,7 @@
     <string name="dearrow_summary">Zobrazí presnejšie a menej senzačné názvy a miniatúry. Zvyšuje čas načítania</string>
     <string name="off">Zavrieť</string>
     <string name="manual">Ručne</string>
-    <string name="show_search_suggestions">Zobraziť návrhy vyhľadávania</string>
+    <string name="show_search_suggestions">Zobraziť návrhy vyhľadávania (online)</string>
     <string name="stop">Zastaviť</string>
     <string name="sb_custom_colors">Používané farby segmentov</string>
     <string name="registration_disabled">Registrácia bola zakázaná</string>
@@ -440,7 +440,7 @@
     <string name="thumbnail_time">Čas miniatúry</string>
     <string name="best_quality">Najlepšia</string>
     <string name="external_download_provider">Externý poskytovateľ sťahovania</string>
-    <string name="external_download_provider_summary">Zadajte názov aplikácie, ktorú chcete používať na sťahovanie videí. Ak chcete použiť vstavaný sťahovač LibreTube, nechajte prázdne miesto.</string>
+    <string name="external_download_provider_summary">Zadajte názov aplikácie, ktorú chcete používať na sťahovanie videí. Ak chcete použiť vstavaný sťahovač Watube, nechajte prázdne miesto.</string>
     <string name="screenshot">Snímka obrazovky</string>
     <string name="local_stream_extraction">Lokálna extrakcia streamu</string>
     <string name="local_stream_extraction_summary">Priamo načíta informácie o prehrávaní videa z YouTube bez použitia Piped.</string>
@@ -503,7 +503,7 @@
     </plurals>
     <string name="sort_channel">Názov kanálu</string>
     <string name="sort_size">Veľkosť</string>
-    <string name="show_updates_summary">Automaticky kontrolovať aktualizácie pri každom spustení aplikácie.</string>
+    <string name="show_updates_summary">Pri spustení aplikácie hľadá novú verziu, podľa zvolenej frekvencie.</string>
     <string name="ungrouped_channels">Nezoskupené</string>
     <string name="ungrouped_channels_with_count">Nezoskupené (%1$d)</string>
     <string name="long_press_fast_forward">Dlhé stlačenie rychlého posunu dopredu</string>

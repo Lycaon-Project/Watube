@@ -41,7 +41,7 @@
     <string name="videos">ڤیدیۆکان</string>
     <string name="unknown_error">هەڵەیەک هەیە لە ئینتەرنێتدا.</string>
     <string name="empty">پێویستە ناوی بەکارهێنەر و تێپەڕە ووشە بنوسیت.</string>
-    <string name="notgmail">ئەم هەژمارە تایبەتە بە بەرنامەکە</string>
+    <string name="notgmail">ئەمە بۆ هەژماری Piped ـە</string>
     <string name="createPlaylist">دروستکردنی لیستی لێدان</string>
     <string name="playlistName">ناوی لیستی لێدان</string>
     <string name="import_from_yt_summary">لە ڕێی یوتوب یان NewPipe</string>
@@ -52,7 +52,6 @@
     <string name="lightTheme">ڕووناک</string>
     <string name="darkTheme">تاریک</string>
     <string name="subscribers">%1$sهاوبەشەکان</string>
-    <string name="pure_theme_summary">ڕووکاری سادەی سپی/ڕەش</string>
     <string name="channels">کەناڵەکان</string>
     <string name="all">هەمووی</string>
     <string name="playlists">لیستی لێدانەکان</string>
@@ -149,7 +148,7 @@
     <string name="buffering_goal">ماوەی چاوەڕوانی</string>
     <string name="download_completed">داگرتن تەواوبوو</string>
     <string name="player_autoplay">لێدانی خۆکاری</string>
-    <string name="pure_theme">ڕووکاری سادە</string>
+    <string name="pure_theme">ڕەشی تۆخ (OLED)</string>
     <string name="behavior">فرمانەکان</string>
     <string name="quality">کوالێتی</string>
     <string name="seek_increment">ماوەی پێشخستن</string>
@@ -319,7 +318,6 @@
     <string name="pinch_control">ئاماژەی بچووککردنەوە</string>
     <string name="pinch_control_summary">بەکارهێنانی ئاماژەی بچووککردنەوە بۆ هێنانەپێش/دوورخستنەوە</string>
     <string name="alternative_pip_controls">دوگمە جێگرەوەکانی PiP</string>
-    <string name="alternative_pip_controls_summary">تەنها پیشاندانی دوگمەکانی دەنگ و فەرامۆشکردنی دوگمەکانی PiP لەجیاتی پێشخستن و دواخستن</string>
     <string name="skip_silence">پەڕاندنی بێدەنگەکان</string>
     <string name="autoplay_countdown_summary">پیشاندانی ژماردنی ٥ چرکە پێش لێدانی ڤێدیۆیی دواتر</string>
     <string name="download_channel_description">پیشاندانی ئاگادارکردنەوە لەکاتی داگرتنی فایلەکان.</string>
@@ -338,7 +336,7 @@
     <string name="export_playlists_to">ناردنی لیستی لێدان بۆ</string>
     <string name="import_subscriptions_from">هێنانی هاوبەشییەکان لە</string>
     <string name="export_subscriptions_to">ناردنی هابەشییەکان بۆ</string>
-    <string name="show_search_suggestions">پیشاندانی پێشنیارەکانی گەڕان</string>
+    <string name="show_search_suggestions">پیشاندانی پێشنیارەکانی گەڕان (ئۆنلاین)</string>
     <string name="sb_custom_colors">ڕەنگی تایبەتی نیشانەکردن</string>
     <string name="manual">دەستی</string>
     <string name="sb_custom_colors_summary">پیشاندانی ڕەنگی تایبەت بۆ بەشە پەڕێنراوەکانی سپۆنسەر</string>
@@ -398,7 +396,6 @@
     <string name="sb_invalid_segment">سەرەتا و کۆتایی بەش نادروستە</string>
     <string name="contribute_to_sponsorblock">بەشداربوون لە SponsorBlock</string>
     <string name="sponsorblock_user_id">زانیاری بەکارهێنەری SponsorBlock</string>
-    <string name="no_fullscreen_resolution">قەبارەی پڕ بەشاشە بەردەست نیە</string>
     <string name="repeat_mode_all">دووبارەکردنەوەی هەمووی</string>
     <string name="finished">تەواوبوو</string>
     <string name="music_artists">هونەرمەندی YT Music</string>
@@ -444,7 +441,7 @@
     <string name="time_in_minutes">ماوە بە خولەک</string>
     <string name="no_segments_found">هیچ نیشانەکراوێک بەردەست نیە بۆ ئەم ڤیدیۆییە.</string>
     <string name="external_download_provider">دابینکەری دابەزاندنی دەرەکی</string>
-    <string name="external_download_provider_summary">ناوی پاکێجی ئەو ئەپە بنووسە کە دەتەوێت بۆ دابەزاندنی ڤیدیۆ بەکاری بهێنیت. بۆ بەکارهێنانی دابەزاندنی ناوەکی LibreTube بە بەتاڵی بهێڵەرەوە.</string>
+    <string name="external_download_provider_summary">ناوی پاکێجی ئەو ئەپە بنووسە کە دەتەوێت بۆ دابەزاندنی ڤیدیۆ بەکاری بهێنیت. بۆ بەکارهێنانی دابەزاندنی ناوەکی Watube بە بەتاڵی بهێڵەرەوە.</string>
     <string name="pip">وێنە لە وێنەدا</string>
     <string name="screenshot">گرتەی شاشە</string>
     <string name="local_stream_extraction">ستریمی ناوخۆیی</string>
@@ -473,7 +470,6 @@
     <string name="authentication">ڕێگەپێدان</string>
     <string name="createNewPlaylist">پلەیلیستی نوێ دروست بکە</string>
     <string name="category_hook_summary">بۆ ئەو گرێیە چیرۆکییانەی کە سەرنجی بینەر ڕادەکێشن (زۆرجار وەک یەکەم دیمەن)، لە ڕێگەی ئاماژەدان یان باسکردنی ڕووداوەکانی بەشەکانی دواتری هەمان ڤیدیۆ یان ئەڵقەکانی داهاتووی زنجیرەکە</string>
-    <string name="show_updates_summary">هەر جارێک ئەپەکە دەکرێتەوە، بە شێوەیەکی ئۆتۆماتیکی نوێکاری بپشکنە.</string>
     <string name="checking_frequency_15_minutes">15 خولەک</string>
     <string name="checking_frequency_30_minutes">30 خولەک</string>
     <string name="checking_frequency_60_minutes">60 خولەک</string>
@@ -509,8 +505,8 @@
     <string name="comment_pinned">پین کراوە</string>
     <string name="category_hook">قولاب/سڵاوکردن</string>
     <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">d% خولەک</item>
-        <item quantity="other">d% خولەک</item>
+        <item quantity="one">%d خولەک</item>
+        <item quantity="other">%d خولەک</item>
     </plurals>
 
     <!-- TODO: translate (Watube privacy settings) -->

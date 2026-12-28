@@ -1,13 +1,8 @@
 package com.watube.yard.helpers
 
 import android.content.Context
-import android.webkit.CookieManager
-import android.webkit.WebSettings
-import android.webkit.WebStorage
-import android.webkit.WebView
 import androidx.core.content.edit
 import com.watube.yard.constants.PreferenceKeys
-import com.watube.yard.extensions.ignoreErrors
 import java.security.SecureRandom
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -25,7 +20,6 @@ private const val HOUR_MILLIS = 60L * 60 * 1000
  *  - the neutral region declared for trending (see [NEUTRAL_REGION])
  *  - the reported User-Agent of third party services (SponsorBlock, DeArrow), which is
  *    normalized to a single generic value instead of leaking package name and version
- *  - WebView level information (see [applyWebViewAntiFingerprinting])
  *
  * All measures are purely client side and don't require any additional permission,
  * so they can never break existing functionality.
@@ -217,29 +211,6 @@ object PrivacyHelper {
         }
 
     /**
-     * Applies Mullvad-browser/Tor inspired WebView hardening where the public Android
-     * APIs allow it:
-     *  - disables the DOM cache, a classic persistent fingerprinting vector
-     *  - disables web storage (localStorage): nothing persists from one visit to the next, the
-     *    local pages fall back to the system theme and language. It used to stay on for the
-     *    BotGuard / PoToken challenge, which is gone (see SabrAttestationException).
-     *  - blocks third party cookies for the embedded view
-     */
-    fun applyWebViewAntiFingerprinting(webView: WebView) {
-        if (!isHardeningEnabled()) return
-
-        ignoreErrors {
-            webView.settings.cacheMode = WebSettings.LOAD_NO_CACHE
-            webView.settings.javaScriptCanOpenWindowsAutomatically = false
-            webView.settings.domStorageEnabled = false
-        }
-
-        ignoreErrors {
-            CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false)
-        }
-    }
-
-    /**
      * Drops the current SponsorBlock user id; a fresh random one is generated on the
      * next submission. Used by the "reset identifiers" action in privacy settings.
      */
@@ -248,15 +219,6 @@ object PrivacyHelper {
             remove(PreferenceKeys.SB_USER_ID)
             remove(PreferenceKeys.SB_USER_ID_CYCLE)
         }
-    }
-
-    /**
-     * Clears everything a WebView may have persisted about the user (cookies and web
-     * storage). Called from the manual cache cleanup.
-     */
-    fun clearWebViewData() {
-        ignoreErrors { CookieManager.getInstance().removeAllCookies(null) }
-        ignoreErrors { WebStorage.getInstance().deleteAllData() }
     }
 }
 // endregion

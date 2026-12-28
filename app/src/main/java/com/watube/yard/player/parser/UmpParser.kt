@@ -1,5 +1,6 @@
 package com.watube.yard.player.parser
 
+import okio.Buffer
 import video_streaming.UmpPartId.UMPPartId
 
 // region SABR Streaming
@@ -12,11 +13,14 @@ import video_streaming.UmpPartId.UMPPartId
  * val parser = Parser(bytes)
  * val part = parser.readPart()
  * assert(part.type == UMPPartId.MEDIA_HEADER)
- * assert(part.data == byteArrayOf(42))
+ * assert(part.data.readByteArray() == byteArrayOf(42))
  * ```
+ *
+ * Reading consumes [source]: its memory is given back part after part, and a part takes its bytes
+ * over without a copy, so a response of several megabytes is held once.
  */
-class UmpParser(private var buf: ByteArray) {
-    private var position = 0
+class UmpParser(private val source: Buffer) {
+    constructor(bytes: ByteArray) : this(Buffer().write(bytes))
 
     /**
      * Reads a single byte from the buffer.
@@ -29,8 +33,8 @@ class UmpParser(private var buf: ByteArray) {
      * ```
      */
     private fun readByte(): UByte? {
-        if (position >= buf.size) return null
-        return buf[position++].toUByte()
+        if (source.exhausted()) return null
+        return source.readByte().toUByte()
     }
 
     /**
@@ -40,15 +44,13 @@ class UmpParser(private var buf: ByteArray) {
      * ```
      * val bytes = byteArrayOf(20, 1, 42)
      * val parser = Parser(bytes)
-     * val data = parser.readBytes(2) // returns byteArrayOf(20, 1)
+     * val data = parser.readBytes(2) // holds byteArrayOf(20, 1)
      * ```
      */
-    private fun readBytes(n: Int): ByteArray? {
+    private fun readBytes(n: Int): Buffer? {
         // the size is read from the stream: negative once above 2 GiB
-        if (n < 0 || n > buf.size - position) return null
-        val result = buf.copyOfRange(position, position + n)
-        position += n
-        return result
+        if (n < 0 || n > source.size) return null
+        return Buffer().also { source.readFully(it, n.toLong()) }
     }
 
     /**
@@ -92,7 +94,7 @@ class UmpParser(private var buf: ByteArray) {
     }
 
     /**
-     * Returns the remaining data of the buffer.
+     * Reads the remaining data of the buffer.
      *
      * Example:
      * ```
@@ -102,9 +104,7 @@ class UmpParser(private var buf: ByteArray) {
      * val remaining = parser.data() // returns byteArrayOf(0x01)
      * ```
      */
-    fun data(): ByteArray {
-        return buf.copyOfRange(position, buf.size)
-    }
+    fun data(): ByteArray = source.readByteArray()
 
     /**
      * Read a single [Part].
@@ -119,7 +119,7 @@ class UmpParser(private var buf: ByteArray) {
      * val parser = Parser(bytes)
      * val part = parser.readPart()
      * // part.type == UMPPartId.MEDIA_HEADER
-     * // part.data == byteArrayOf(42)
+     * // part.data.readByteArray() == byteArrayOf(42)
      * ```
      */
     fun readPart(): Part? {
@@ -149,8 +149,8 @@ data class Part(
     /**
      * Associated data of the part.
      *
-     * May be empty.
+     * May be empty. Reading it consumes it.
      */
-    val data: ByteArray
+    val data: Buffer
 )
 // endregion

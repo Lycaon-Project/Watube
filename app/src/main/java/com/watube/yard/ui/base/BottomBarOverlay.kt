@@ -6,7 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AbsListView
 import android.widget.FrameLayout
+import android.widget.RelativeLayout
 import android.widget.ScrollView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.children
 import androidx.core.view.updatePadding
@@ -86,8 +88,7 @@ class BottomBarOverlay(private val navHostId: Int) {
 
             // a loading indicator centred on the screen would sit half the bar too low:
             // centre it on the part of the screen the bar leaves visible
-            view is LoadingIndicator && isCenteredVertically(view) ->
-                view.translationY = -height / 2f
+            view is LoadingIndicator && isCenteredVertically(view) -> applyCenter(view, height)
 
             view is ViewGroup -> view.children.forEach(::fit)
         }
@@ -97,6 +98,13 @@ class BottomBarOverlay(private val navHostId: Int) {
         val gravity = when (val params = view.layoutParams) {
             is FrameLayout.LayoutParams -> params.gravity
             is CoordinatorLayout.LayoutParams -> params.gravity
+            is RelativeLayout.LayoutParams ->
+                return params.getRule(RelativeLayout.CENTER_IN_PARENT) == RelativeLayout.TRUE
+
+            is ConstraintLayout.LayoutParams ->
+                return params.topToTop == ConstraintLayout.LayoutParams.PARENT_ID &&
+                    params.bottomToBottom == ConstraintLayout.LayoutParams.PARENT_ID
+
             else -> return false
         }
         return gravity and Gravity.VERTICAL_GRAVITY_MASK == Gravity.CENTER_VERTICAL
@@ -132,6 +140,21 @@ class BottomBarOverlay(private val navHostId: Int) {
         fun setExtraBottom(list: View, extra: Int) {
             list.setTag(R.id.bottom_bar_extra_padding, extra)
             applyBottom(list, list.getTag(R.id.bottom_bar_overlay_height) as? Int ?: 0)
+        }
+
+        /**
+         * Centres [indicator], a loading indicator centred on a screen that runs on under the
+         * top bar, between that bar, [topBar] pixels tall, and the bottom one.
+         */
+        fun centerBelow(indicator: View, topBar: Int) {
+            indicator.setTag(R.id.top_bar_overlay_height, topBar)
+            applyCenter(indicator, indicator.getTag(R.id.bottom_bar_overlay_height) as? Int ?: 0)
+        }
+
+        private fun applyCenter(indicator: View, barHeight: Int) {
+            val topBar = indicator.getTag(R.id.top_bar_overlay_height) as? Int ?: 0
+            indicator.setTag(R.id.bottom_bar_overlay_height, barHeight)
+            indicator.translationY = (topBar - barHeight) / 2f
         }
 
         private fun applyBottom(list: View, barHeight: Int) {

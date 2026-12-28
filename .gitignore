@@ -31,3 +31,12 @@ google-services.json
 # Android Profiling
 *.hprof
 .DS_Store
+
+# Compiled output
+.kotlin/
+*.aab
+*.apks
+*.idsig
+*.dm
+mapping.txt
+output-metadata.json

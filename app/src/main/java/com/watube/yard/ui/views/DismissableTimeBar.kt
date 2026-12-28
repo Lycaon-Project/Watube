@@ -11,7 +11,10 @@ import androidx.media3.ui.DefaultTimeBar
 import androidx.media3.ui.PlayerControlView
 import androidx.media3.ui.TimeBar
 import androidx.media3.ui.TimeBar.OnScrubListener
+import com.watube.yard.R
 import com.watube.yard.extensions.dpToPx
+import com.watube.yard.helpers.ThemeHelper
+import com.watube.yard.util.liveDelayMs
 import kotlin.math.abs
 
 // region Video Player
@@ -21,6 +24,24 @@ open class DismissableTimeBar(
     attributeSet: AttributeSet? = null
 ): DefaultTimeBar(context, attributeSet) {
     var exoPlayer: Player? = null
+
+    /**
+     * A live stream has no progress: the bar is full, in the live color, as long as playback
+     * follows the live, and only shows a place in the stream once the user went back.
+     */
+    var isLive = false
+        set(value) {
+            if (field == value) return
+            field = value
+            val color = if (value) {
+                context.getColor(R.color.watube_live)
+            } else {
+                ThemeHelper.getThemeColor(context, androidx.appcompat.R.attr.colorPrimary)
+            }
+            setPlayedColor(color)
+            setScrubberColor(color)
+        }
+    private var shownDurationMs = 0L
 
     private val listeners = mutableListOf<OnScrubListener>()
 
@@ -46,9 +67,25 @@ open class DismissableTimeBar(
                 listeners.forEach { it.onScrubStop(timeBar, position, canceled) }
 
                 if (canceled) return
-                if (shouldPlayerSeek) exoPlayer?.seekTo(position)
+                if (!shouldPlayerSeek) return
+                exoPlayer?.let {
+                    it.seekTo(position)
+                    // dropped at the end of the bar: the live itself, not its last second
+                    if (isLive && it.liveDelayMs(position) == 0L) it.seekToDefaultPosition()
+                }
             }
         })
+    }
+
+    override fun setDuration(duration: Long) {
+        // a live one cannot go back in has no duration, and the bar would stay empty
+        shownDurationMs = if (isLive && duration <= 0) 1 else duration
+        super.setDuration(shownDurationMs)
+    }
+
+    override fun setPosition(position: Long) {
+        val followsLive = isLive && exoPlayer?.liveDelayMs() == 0L
+        super.setPosition(if (followsLive) shownDurationMs else position)
     }
 
     @SuppressLint("ClickableViewAccessibility")

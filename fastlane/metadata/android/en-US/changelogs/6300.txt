@@ -1,0 +1,5 @@
+Watube 27.0 fixes videos and downloads that stopped after about a minute, and shows the real Android volume when you swipe, in the video and audio players.
+
+Also: a clear bar for live streams, autoplay off respected in playlists, kids videos and Shorts search back, less memory and battery used.
+
+Safer: no web page or script runs in the app, dangerous links are pointed out, no known vulnerability in the libraries.

@@ -154,8 +154,8 @@
     <string name="never">表示しない</string>
     <string name="autoRotatePlayer">自動で全画面</string>
     <string name="autoRotatePlayer_summary">端末を回転させるとプレーヤーを全画面にします</string>
-    <string name="pure_theme">ピュアテーマ</string>
-    <string name="pure_theme_summary">ピュアホワイト/ピュアブラック</string>
+    <string name="pure_theme">完全な黒（OLED）</string>
+    <string name="pure_theme_summary">OLED 画面でバッテリーを節約します</string>
     <string name="data_saver_mode">データ節約モード</string>
     <string name="search_history_summary">検索履歴を保存</string>
     <string name="watch_history_summary">視聴した動画の履歴を端末に保持</string>
@@ -167,7 +167,7 @@
     <string name="instance_frontend_url">インスタンスのフロントエンドのURL (任意)</string>
     <string name="quality">画質</string>
     <string name="behavior">動作</string>
-    <string name="seek_increment">進む</string>
+    <string name="seek_increment">スキップの秒数</string>
     <string name="pauseOnScreenOff">自動で一時停止</string>
     <string name="clonePlaylist">再生リストを複製</string>
     <string name="downloading">ダウンロード中…</string>
@@ -291,7 +291,7 @@
     <string name="alternative_pip_controls">PiP 制御方法を変更</string>
     <string name="alternative_pip_controls_summary">PiP では、早送りと巻き戻しの代わりに、音声のみモードとスキップを表示</string>
     <string name="audio_only_mode">音声のみモード</string>
-    <string name="audio_only_mode_summary">LibreTube を音楽プレーヤーに変えます</string>
+    <string name="audio_only_mode_summary">Watube を音楽プレーヤーに変えます</string>
     <string name="mark_as_watched">視聴済みにする</string>
     <string name="category">カテゴリー</string>
     <string name="concurrent_downloads_limit_reached">同時ダウンロード数の上限に達しました。</string>
@@ -334,7 +334,7 @@
     <string name="change_playlist_description">再生リストの説明を変更</string>
     <string name="playlist_description">再生リストの説明</string>
     <string name="emptyPlaylistDescription">再生リストの説明は空にできません</string>
-    <string name="show_search_suggestions">検索語句の候補を表示</string>
+    <string name="show_search_suggestions">検索語句の候補を表示（オンライン）</string>
     <string name="off">オフ</string>
     <string name="manual">手動でスキップ</string>
     <string name="automatic">自動でスキップ</string>
@@ -439,7 +439,7 @@
     <string name="import_temp_playlist_summary">次の名前の新しい再生リストを作成しますか？「%1$s」%2$d 本の動画が含まれます。</string>
     <string name="import_temp_playlist">一時的な再生リストをインポートしますか？</string>
     <string name="best_quality">最高</string>
-    <string name="external_download_provider_summary">動画のダウンロードに使うアプリのパッケージ名を入力します。LibreTube 内蔵のダウンローダーを使うには空欄のままにします。</string>
+    <string name="external_download_provider_summary">動画のダウンロードに使うアプリのパッケージ名を入力します。Watube 内蔵のダウンローダーを使うには空欄のままにします。</string>
     <string name="external_download_provider">外部のダウンロード機能を使用</string>
     <string name="screenshot">スクリーンショット</string>
     <string name="local_stream_extraction_summary">Pipedを経由せず、直接 YouTube から動画再生情報を取得。</string>
@@ -482,7 +482,7 @@
     <string name="checking_frequency_6_hours">6時間</string>
     <string name="checking_frequency_12_hours">12時間</string>
     <string name="checking_frequency_1_day">1日</string>
-    <string name="show_updates_summary">アプリを起動するたびに自動的に更新を確認します。</string>
+    <string name="show_updates_summary">選択した頻度で、アプリの起動時に新しいバージョンを確認します。</string>
     <string name="sort_channel">チャンネル名</string>
     <string name="sort_size">サイズ</string>
     <string name="backup_creation_success">バックアップが正常に完了しました</string>

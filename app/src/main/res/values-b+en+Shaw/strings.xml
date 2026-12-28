@@ -280,8 +280,6 @@
     <string name="require_restart_message">𐑮𐑰𐑕𐑑𐑸𐑑 𐑞 𐑨𐑐 𐑑 𐑿𐑟 𐑞 𐑯𐑿 𐑗𐑱𐑯𐑡𐑩𐑟.</string>
     <string name="never">𐑯𐑧𐑝𐑼</string>
     <string name="autoRotatePlayer_summary">𐑓𐑫𐑤𐑕𐑒𐑮𐑰𐑯 𐑐𐑤𐑱𐑚𐑨𐑒 𐑢𐑧𐑯 𐑞 𐑛𐑦𐑝𐑲𐑕 𐑜𐑧𐑑𐑕 𐑑𐑻𐑯𐑛</string>
-    <string name="pure_theme_summary">𐑐𐑘𐑫𐑼 𐑢𐑲𐑑/𐑚𐑤𐑨𐑒 𐑔𐑰𐑥</string>
-    <string name="pure_theme">𐑐𐑘𐑫𐑼 𐑔𐑰𐑥</string>
     <string name="search_history_summary">𐑮𐑦𐑥𐑧𐑥𐑚𐑼 𐑕𐑻𐑗𐑩𐑟</string>
     <string name="watch_history_summary">𐑒𐑰𐑐 𐑑𐑮𐑨𐑒 𐑝 𐑢𐑪𐑗𐑑 𐑝𐑦𐑛𐑦𐑴𐑟 𐑤𐑴𐑒𐑩𐑤𐑦</string>
     <string name="watch_positions_title">𐑮𐑦𐑥𐑧𐑥𐑚𐑼𐑛 𐑐𐑤𐑱𐑚𐑨𐑒 𐑐𐑩𐑟𐑦𐑖𐑩𐑯𐑟</string>
@@ -404,7 +402,7 @@
     <string name="import_subscriptions_from">𐑦𐑥𐑐𐑹𐑑 𐑕𐑩𐑚𐑕𐑒𐑮𐑦𐑐𐑖𐑩𐑯𐑟 𐑓𐑮𐑪𐑥</string>
     <string name="import_playlists_from">𐑦𐑥𐑐𐑹𐑑 𐑐𐑤𐑱𐑤𐑦𐑕𐑑𐑕 𐑓𐑮𐑪𐑥</string>
     <string name="home_tab_content">𐑣𐑴𐑥 𐑑𐑨𐑚 𐑒𐑩𐑯𐑑𐑧𐑯𐑑</string>
-    <string name="show_search_suggestions">𐑖𐑴 𐑕𐑻𐑗 𐑕𐑩𐑡𐑧𐑕𐑗𐑩𐑯𐑟</string>
+    <string name="show_search_suggestions">𐑖𐑴 𐑕𐑻𐑗 𐑕𐑩𐑡𐑧𐑕𐑗𐑩𐑯𐑟 (𐑪𐑯𐑤𐑲𐑯)</string>
     <string name="audio_track_format">%1$s – %2$s</string>
     <string name="unknown_audio_language">𐑳𐑯𐑯𐑴𐑯 𐑷𐑛𐑦𐑴 𐑤𐑨𐑙𐑜𐑢𐑦𐑡</string>
     <string name="unknown_audio_track_type">𐑳𐑯𐑯𐑴𐑯 𐑷𐑛𐑦𐑴 𐑑𐑮𐑨𐑒 𐑑𐑲𐑐</string>

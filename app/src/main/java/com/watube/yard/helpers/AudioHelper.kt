@@ -2,34 +2,30 @@ package com.watube.yard.helpers
 
 import android.content.Context
 import android.media.AudioManager
+import android.util.Log
 import androidx.core.content.getSystemService
-import androidx.media3.common.C
-import androidx.media3.common.audio.AudioManagerCompat
-import androidx.media3.common.util.UnstableApi
+import com.watube.yard.extensions.TAG
 
 // region Player Gestures
-@UnstableApi
+/** The media volume of the device, in the steps Android itself counts in. */
 class AudioHelper(context: Context) {
-    private val audioManager = context.getSystemService<AudioManager>()!!
-    private val minimumVolumeIndex = AudioManagerCompat
-        .getStreamMinVolume(audioManager, C.STREAM_TYPE_MUSIC)
-    private val maximumVolumeIndex = AudioManagerCompat
-        .getStreamMaxVolume(audioManager, C.STREAM_TYPE_MUSIC)
-    private val volumeRange = maximumVolumeIndex - minimumVolumeIndex
+    private val audioManager = checkNotNull(context.getSystemService<AudioManager>())
 
-    var deviceVolume: Float
-        get() = run {
-            val volume =
-                audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) - minimumVolumeIndex
-            volume.toFloat() / volumeRange
-        }
+    val volumeSteps = audioManager.getStreamMinVolume(AudioManager.STREAM_MUSIC)..
+        audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+
+    /**
+     * Android may refuse a change (fixed volume, hearing protection, Do Not Disturb): read the
+     * step again after setting it to know the one in force.
+     */
+    var volumeStep: Int
+        get() = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
         set(value) {
-            val vol = (value * volumeRange + minimumVolumeIndex).toInt()
-            audioManager.setStreamVolume(
-                AudioManager.STREAM_MUSIC,
-                vol.coerceIn(minimumVolumeIndex, maximumVolumeIndex),
-                0
-            )
+            try {
+                audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, value, 0)
+            } catch (e: SecurityException) {
+                Log.w(TAG(), "Volume change refused by Do Not Disturb", e)
+            }
         }
 }
 // endregion

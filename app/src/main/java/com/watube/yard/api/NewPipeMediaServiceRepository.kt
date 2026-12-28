@@ -329,7 +329,7 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
             title = resp.name,
             description = resp.description.content,
             uploader = resp.uploaderName,
-            uploaderAvatar = resp.uploaderAvatars.maxBy { it.height }.url,
+            uploaderAvatar = resp.uploaderAvatars.maxByOrNull { it.height }?.url,
             uploaderUrl = resp.uploaderUrl.toID(),
             uploaderVerified = resp.isUploaderVerified,
             uploaderSubscriberCount = resp.uploaderSubscriberCount,
@@ -364,7 +364,7 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
             // No upload date (e.g. some live streams): leave both unset instead of crashing
             uploadTimestamp = resp.uploadDate?.offsetDateTime()?.toInstant()?.toKotlinInstant(),
             uploaded = resp.uploadDate?.offsetDateTime()?.toEpochSecond()?.times(1000),
-            thumbnailUrl = resp.thumbnails.maxBy { it.height }.url,
+            thumbnailUrl = resp.thumbnails.maxByOrNull { it.height }?.url.orEmpty(),
             relatedStreams = resp.relatedItems
                 .filterIsInstance<StreamInfoItem>()
                 .map { item -> item.toStreamItem() },

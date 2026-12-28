@@ -11,6 +11,10 @@ class CompositeBuffer(
     private val data: List<ByteArray>,
 ) {
     private var position: Int = 0
+
+    /** Chunk being read, and where in it: a read resumes there instead of going over the list. */
+    private var chunkIndex = 0
+    private var chunkOffset = 0
     private val length = data.sumOf { it.size }
 
     /**
@@ -33,33 +37,18 @@ class CompositeBuffer(
         }
 
         var bytesTransferred = 0
-        var globalOffset = 0
-        var writeOffset = offset
-
-        for (chunk in data) {
-            if (position >= globalOffset + chunk.size) {
-                globalOffset += chunk.size
-                continue
-            }
-
-            val chunkOffset = position - globalOffset
-            val available = chunk.size - chunkOffset
-            val remaining = length - bytesTransferred
-            val toCopy = min(available, remaining)
-
-            chunk.copyInto(
-                destination,
-                writeOffset,
-                chunkOffset,
-                chunkOffset + toCopy
-            )
+        while (bytesTransferred < length && chunkIndex < data.size) {
+            val chunk = data[chunkIndex]
+            val toCopy = min(chunk.size - chunkOffset, length - bytesTransferred)
+            chunk.copyInto(destination, offset + bytesTransferred, chunkOffset, chunkOffset + toCopy)
 
             position += toCopy
-            writeOffset += toCopy
             bytesTransferred += toCopy
-
-            if (bytesTransferred == length) break
-            globalOffset += chunk.size
+            chunkOffset += toCopy
+            if (chunkOffset == chunk.size) {
+                chunkIndex++
+                chunkOffset = 0
+            }
         }
     }
 }

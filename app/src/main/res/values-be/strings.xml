@@ -24,7 +24,7 @@
     <string name="grid">Стоўбцы (ў вертыкальным рэжыме)</string>
     <string name="emptyList">Нічога тут.</string>
     <string name="success">Гатова.</string>
-    <string name="about">Аб LibreTube</string>
+    <string name="about">Аб Watube</string>
     <string name="subscribers">%1$s падпісчыкаў</string>
     <string name="settings">Налады</string>
     <string name="instance">Сервер</string>
@@ -108,8 +108,8 @@
     <string name="never">Ніколі</string>
     <string name="autoRotatePlayer">Аўтаматычны поўнаэкранны рэжым</string>
     <string name="autoRotatePlayer_summary">Поўнаэкраннае прайграванне пры павароце прылады</string>
-    <string name="pure_theme">Чыстая тэма</string>
-    <string name="pure_theme_summary">Чыста белая/чорная тэма</string>
+    <string name="pure_theme">Глыбокі чорны (OLED)</string>
+    <string name="pure_theme_summary">Эканоміць зарад акумулятара на экранах OLED</string>
     <string name="data_saver_mode">Рэжым эканоміі трафіку</string>
     <string name="data_saver_mode_summary">Прапусціць мініяцюры і іншыя выявы</string>
     <string name="search_history_summary">Запомніце пошукавыя запыты</string>
@@ -180,7 +180,7 @@
     <string name="watch_positions_title">Запомненыя пазіцыі прайгравання</string>
     <string name="system_caption_style">Сістэмны стыль субтытраў</string>
     <string name="instance_frontend_url">Спасылка на сервер (неабавязкова)</string>
-    <string name="seek_increment">Шукаць прырост</string>
+    <string name="seek_increment">Крок перамоткі</string>
     <string name="landscape">Альбомная</string>
     <string name="portrait">Партрэтная</string>
     <string name="notify_new_streams">Апавяшчэнні аб новых стрымах</string>
@@ -268,7 +268,7 @@
     <string name="rewind">Перамотка назад</string>
     <string name="add_to_bookmarks">Дадаць у закладкі</string>
     <string name="audio_only_mode">Рэжым толькі аўдыя</string>
-    <string name="audio_only_mode_summary">Ператварыце LibreTube у музычны прайгравальнік</string>
+    <string name="audio_only_mode_summary">Ператварыце Watube у музычны прайгравальнік</string>
     <string name="sleep_timer">Таймер сну</string>
     <string name="skip_silence">Прапусціць цішыню</string>
     <string name="help">Даведка</string>
@@ -290,7 +290,7 @@
     <string name="forward">Перамотка наперад</string>
     <string name="mark_as_watched">Пазначыць як прагледжанае</string>
     <string name="alternative_pip_controls">Альтэрнатыўныя элементы кіравання PiP</string>
-    <string name="alternative_pip_controls_summary">Паказваць толькі аўдыя і прапускаць элементы кіравання ў PiP замест перамоткі наперад і назад</string>
+    <string name="alternative_pip_controls_summary">Паказваць у PiP кнопкі «толькі аўдыя» і пераходу замест перамоткі наперад і назад</string>
     <string name="uploaderAndVideoCount">%1$s • %2$d відэа</string>
     <string name="new_videos_badge_summary">Паказаць значок з колькасцю новых відэа, калі яны ёсць</string>
     <string name="change_region">«Трэнды» недаступныя для бягучага рэгіёну. Калі ласка, абярыце іншы ў наладах.</string>
@@ -301,8 +301,8 @@
     <string name="pinch_control_summary">Выкарыстоўвайце жэст шчыпка для павелічэння/памяншэння</string>
     <string name="download_channel_name">Служба запампоўкі</string>
     <string name="live">Прамы эфір</string>
-    <string name="playback_pitch">Хуткасць</string>
-    <string name="double_tap_seek">Падвойны націск для пошуку</string>
+    <string name="playback_pitch">Вышыня тону</string>
+    <string name="double_tap_seek">Падвойны націск для перамоткі</string>
     <string name="all_caught_up">Усё прагледжана</string>
     <string name="all_caught_up_summary">Вы бачылі ўсе новыя відэа</string>
     <string name="shuffle">Змяшаць</string>
@@ -337,7 +337,7 @@
     <string name="change_playlist_description">Змяніць апісанне плэйліста</string>
     <string name="playlist_description">Апісанне плэйліста</string>
     <string name="emptyPlaylistDescription">Апісанне плэйліста не можа быць пустым</string>
-    <string name="show_search_suggestions">Паказаць прапановы пошуку</string>
+    <string name="show_search_suggestions">Паказаць прапановы пошуку (онлайн)</string>
     <string name="unknown_audio_language">Невядомая мова гуку</string>
     <string name="category_highlight_summary">Гэта можа быць рэкламуемая назва, мініяцюра або самая цікавая частка відэа. Вы можаце перайсці да яго, націснуўшы на яго ў раздзеле раздзелаў</string>
     <string name="unknown_audio_track_type">Невядомы тып гукавой дарожкі</string>
@@ -440,9 +440,9 @@
     <string name="import_temp_playlist">Імпартаваць часовы плэйліст?</string>
     <string name="contribute_to_dearrow">Унесці паляпшэнне ў DeArrow</string>
     <string name="title">Загаловак</string>
-    <string name="thumbnail_time">Паказваць час на мініяцюры</string>
+    <string name="thumbnail_time">Час мініяцюры</string>
     <string name="best_quality">Найлепшая</string>
-    <string name="external_download_provider_summary">Назва пакета праграмы, якое будзе выкарыстоўвацца для спампоўкі відэа. Пакіньце пустым, каб спампоўваць праз LibreTube.</string>
+    <string name="external_download_provider_summary">Назва пакета праграмы, якое будзе выкарыстоўвацца для спампоўкі відэа. Пакіньце пустым, каб спампоўваць праз Watube.</string>
     <string name="external_download_provider">Знешні запамповальнік</string>
     <string name="pip">КўК</string>
     <string name="screenshot">Скрыншот</string>
@@ -493,7 +493,7 @@
     <string name="include_timestamp_in_filename">Уключаючы метку часу ў назве файла</string>
     <string name="did_you_mean">Вы мелі на ўвазе:</string>
     <string name="showing_results_for">Паказаць вынікі для:</string>
-    <string name="show_updates_summary">Правяраць наяўнасць абнаўленняў кожны раз пры запуску праграмы.</string>
+    <string name="show_updates_summary">Шукаць новую версію пры запуску праграмы з выбранай частатой.</string>
     <string name="sort_channel">Назва канала</string>
     <string name="sort_size">Памер</string>
     <plurals name="minutes_left">

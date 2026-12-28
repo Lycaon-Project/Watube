@@ -197,8 +197,8 @@
     <string name="never">کبھی نہیں</string>
     <string name="autoRotatePlayer">خودکار فل سکرین</string>
     <string name="autoRotatePlayer_summary">جب آلہ موڑ جاتا ہے تو پوری اسکرین پلے بیک</string>
-    <string name="pure_theme">خالص تھیم</string>
-    <string name="pure_theme_summary">خالص سفید/سیاہ تھیم</string>
+    <string name="pure_theme">گہرا سیاہ (OLED)</string>
+    <string name="pure_theme_summary">OLED اسکرین پر بیٹری بچاتا ہے</string>
     <string name="data_saver_mode">ڈیٹا سیور موڈ</string>
     <string name="data_saver_mode_summary">تھمب نیلز اور دیگر تصاویر کو چھوڑ دیں</string>
     <string name="search_history_summary">تلاشیں یاد رکھیں</string>

@@ -37,6 +37,7 @@ import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
+import androidx.media3.common.Timeline
 import androidx.media3.common.VideoSize
 import androidx.media3.common.text.Cue
 import androidx.media3.session.MediaController
@@ -90,7 +91,11 @@ import com.watube.yard.ui.sheets.PlaybackOptionsSheet
 import com.watube.yard.ui.sheets.PlayingQueueSheet
 import com.watube.yard.ui.sheets.StatsSheet
 import com.watube.yard.ui.sheets.TranslationSheet
+import com.watube.yard.ui.sheets.UndimmedBottomSheet
+import androidx.fragment.app.DialogFragment
 import com.watube.yard.util.PlayingQueue
+import com.watube.yard.util.liveDelayMs
+import com.watube.yard.util.returnToLive
 import java.util.Locale
 import kotlin.math.ceil
 
@@ -109,7 +114,15 @@ class CustomExoPlayerView(
     // region Player Gestures
     private var playerGestureController: PlayerGestureController
     private var brightnessHelper: BrightnessHelper
-    private var audioHelper: AudioHelper
+    private val volumeControl by lazy {
+        VolumeControl(
+            AudioHelper(context),
+            gestureViewBinding.volumeControlView,
+            gestureViewBinding.volumeProgressBar,
+            gestureViewBinding.volumeImageView,
+            gestureViewBinding.volumeTextView
+        )
+    }
     // endregion
 
     // region Fullscreen
@@ -125,6 +138,7 @@ class CustomExoPlayerView(
 
     /** last values shown in the position labels, used to skip redundant text layouts */
     private var lastPositionText: String? = null
+    private var lastLiveState: Pair<Boolean, Boolean>? = null
     private var lastTimeLeftText: String? = null
 
     /**
@@ -249,9 +263,6 @@ class CustomExoPlayerView(
         gestureViewBinding.brightnessProgressBar.let { bar ->
             bar.progress = (brightnessHelper.savedWindowBrightness * bar.max).toInt().coerceIn(0, bar.max)
         }
-        gestureViewBinding.volumeProgressBar.let { bar ->
-            bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
-        }
     }
 
     private fun updateBrightness(distance: Float) {
@@ -274,31 +285,6 @@ class CustomExoPlayerView(
         bar.incrementProgressBy(distance.toInt())
         gestureViewBinding.brightnessTextView.text = "${bar.progress.normalize(0, bar.max, 0, 100)}"
         brightnessHelper.windowBrightness = bar.progress.toFloat() / bar.max
-    }
-
-    private fun updateVolume(distance: Float) {
-        val bar = gestureViewBinding.volumeProgressBar
-        gestureViewBinding.volumeControlView.apply {
-            if (isGone) {
-                isVisible = true
-                // Volume could be changed using other mediums, sync progress
-                // bar with new value.
-                bar.progress = (audioHelper.deviceVolume * bar.max).toInt().coerceIn(0, bar.max)
-            }
-        }
-
-        if (bar.progress == 0) {
-            gestureViewBinding.volumeImageView.setImageResource(
-                when {
-                    distance > 0 -> R.drawable.ic_volume_up
-                    else -> R.drawable.ic_volume_off
-                }
-            )
-        }
-        bar.incrementProgressBy(distance.toInt())
-        audioHelper.deviceVolume = bar.progress.toFloat() / bar.max
-
-        gestureViewBinding.volumeTextView.text = "${bar.progress.normalize(0, bar.max, 0, 100)}"
     }
 
     override fun onSingleTap(areControlsLocked: Boolean) {
@@ -341,7 +327,7 @@ class CustomExoPlayerView(
         }
 
         if (isControllerFullyVisible) hideController()
-        updateVolume(distanceY)
+        volumeControl.move(distanceY / gestureViewBinding.volumeProgressBar.max)
     }
 
     override fun onSwipeCenterScreen(distanceY: Float, positionY: Float) {
@@ -352,7 +338,7 @@ class CustomExoPlayerView(
     override fun onSwipeEnd() {
         fullscreenGestureAnimationController.onSwipeEnd()
         gestureViewBinding.brightnessControlView.isGone = true
-        gestureViewBinding.volumeControlView.isGone = true
+        volumeControl.hide()
     }
 
     override fun onZoom() {
@@ -943,7 +929,6 @@ class CustomExoPlayerView(
     init {
         brightnessHelper = BrightnessHelper(activity)
         playerGestureController = PlayerGestureController(activity, this)
-        audioHelper = AudioHelper(context)
         fullscreenGestureAnimationController = FullscreenGestureAnimationController(
             playerView = this,
             videoFrameView = backgroundBinding.exoContentFrame,
@@ -1062,10 +1047,11 @@ class CustomExoPlayerView(
             updateDisplayedDurationType(true)
         }
         binding.timeLeft.setOnClickListener {
-            updateDisplayedDurationType(false)
+            if (playerCallback.isVideoLive()) player.returnToLive()
+            else updateDisplayedDurationType(false)
         }
         binding.position.setOnClickListener {
-            if (playerCallback.isVideoLive()) player.let { it.seekTo(it.duration) }
+            if (playerCallback.isVideoLive()) player.returnToLive()
         }
 
         activity.supportFragmentManager.setFragmentResultListener(
@@ -1174,6 +1160,11 @@ class CustomExoPlayerView(
 
             override fun onVideoSizeChanged(videoSize: VideoSize) =
                 fixSurfaceSize(videoSize.width, videoSize.height)
+
+            override fun onTimelineChanged(timeline: Timeline, reason: Int) {
+                // paused, a live moves away while nothing else happens
+                if (playerCallback.isVideoLive()) updateCurrentPosition()
+            }
 
             override fun onPositionDiscontinuity(
                 oldPosition: Player.PositionInfo,
@@ -1294,8 +1285,15 @@ class CustomExoPlayerView(
             AccessibilityManager.FLAG_CONTENT_CONTROLS or AccessibilityManager.FLAG_CONTENT_ICONS
         )?.toLong() ?: AUTO_HIDE_CONTROLLER_DELAY
         runnableHandler.postDelayed(delay, HIDE_CONTROLLER_TOKEN) {
-            hideController()
+            // hidden under a sheet, the controls take the system bars with them once it closes
+            // or gives way to the next one (options, then quality): they wait for the last one
+            if (isUnderDialog()) enqueueHideControllerTask() else hideController()
         }
+    }
+
+    /** Whether a dialog covers the fullscreen video; comments and chapters leave it in use. */
+    private fun isUnderDialog() = isFullscreen() && supportFragmentManager.fragments.any {
+        it is DialogFragment && it !is UndimmedBottomSheet && it.dialog?.isShowing == true
     }
 
     private fun cancelHideControllerTask() {
@@ -1375,6 +1373,26 @@ class CustomExoPlayerView(
     }
 
     /**
+     * The mark of a live stream: a dot before the label, red at the live, faded with the label
+     * once the user went back. A tap on either label returns to the live.
+     */
+    private fun showLiveState(isLive: Boolean, isBehind: Boolean) {
+        val state = isLive to isBehind
+        if (state == lastLiveState) return
+        lastLiveState = state
+
+        binding.exoProgress.isLive = isLive
+        val dot = if (isLive) context.getDrawable(R.drawable.watube_live_dot)?.mutate() else null
+        if (isBehind) dot?.setTint(context.getColor(R.color.watube_live_behind))
+        binding.position.compoundDrawablePadding = LIVE_DOT_GAP_DP.dpToPx()
+        binding.position.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null)
+        binding.position.setTextColor(
+            context.getColor(if (isBehind) R.color.watube_live_behind else android.R.color.white)
+        )
+        updateDisplayedDurationType()
+    }
+
+    /**
      * Set the current position text (e.g. "10:00 - 17:37"). This does not set the timebar
      * progress, ExoPlayer handles that automatically.
      *
@@ -1391,14 +1409,18 @@ class CustomExoPlayerView(
 
         val position = player?.currentPosition?.div(1000) ?: 0
         val duration = player?.duration?.takeIf { it != C.TIME_UNSET }?.div(1000) ?: 0
-        val timeLeft = duration - position
+        val isLive = playerCallback.isVideoLive()
+        val liveDelay = if (isLive) player?.liveDelayMs()?.div(1000) ?: 0 else 0
+        val timeLeft = if (isLive) liveDelay else duration - position
+        showLiveState(isLive, isBehind = liveDelay > 0)
 
-        val positionText = if (playerCallback.isVideoLive()) {
+        val positionText = if (isLive) {
             context.getString(R.string.live)
         } else {
             DateUtils.formatElapsedTime(position)
         }
-        val timeLeftText = "-${DateUtils.formatElapsedTime(timeLeft)}"
+        // at the live there is no time to show: the dot and the label say it all
+        val timeLeftText = if (isLive && liveDelay == 0L) "" else "-${DateUtils.formatElapsedTime(timeLeft)}"
 
         if (positionText != lastPositionText) {
             lastPositionText = positionText
@@ -1722,6 +1744,7 @@ class CustomExoPlayerView(
 
         private const val UPDATE_POSITION_TOKEN = "updatePosition"
         private const val MIN_POSITION_TICK_MS = 50L
+        private const val LIVE_DOT_GAP_DP = 4f
 
         private const val ANIMATION_DURATION = 100L
         private const val AUTO_HIDE_CONTROLLER_DELAY = 2000L

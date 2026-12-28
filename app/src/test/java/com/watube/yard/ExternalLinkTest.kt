@@ -1,6 +1,7 @@
 package com.watube.yard
 
 import com.watube.yard.util.ExternalLink
+import com.watube.yard.util.UnsafeSites
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -50,6 +51,29 @@ class ExternalLinkTest {
         val link = ExternalLink.parse("https://example.org/a?utm_source=yt&id=1&fbclid=abc")!!
         assertEquals("https://example.org/a?id=1", link.url)
         assertEquals(listOf("utm_source", "fbclid"), link.removedParameters)
+    }
+
+    @Test
+    fun adNetworkTrackersAreTakenOutToo() {
+        val link = ExternalLink.parse("https://example.org/a?GAD_source=1&id=1&hsa_acc=2#pk_cid=3")!!
+        assertEquals("https://example.org/a?id=1#pk_cid=3", link.url)
+        assertEquals(listOf("GAD_source", "hsa_acc"), link.removedParameters)
+        assertEquals("https://example.org/a", ExternalLink.parse("https://example.org/a?at_medium=x")!!.url)
+    }
+
+    @Test
+    fun archivedAddressesStayWhole() {
+        val archived = "https://web.archive.org/web/2020/https://example.org/a?pk_cid=3"
+        assertEquals(archived, ExternalLink.parse(archived)!!.url)
+    }
+
+    @Test
+    fun aDangerousSiteIsFoundWithItsSubdomainsOnly() {
+        val sites = listOf("# comment", "bad.example")
+        assertTrue(UnsafeSites.isListed(sites.asSequence(), "bad.example"))
+        assertTrue(UnsafeSites.isListed(sites.asSequence(), "www.bad.example"))
+        assertFalse(UnsafeSites.isListed(sites.asSequence(), "notbad.example"))
+        assertFalse(UnsafeSites.isListed(sites.asSequence(), "example"))
     }
 
     @Test

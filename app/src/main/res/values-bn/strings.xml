@@ -88,7 +88,6 @@
     <string name="instance_frontend_url">ইনস্ট্যান্স ফ্রন্টইন্ডের লিংক ( অপশনাল )</string>
     <string name="quality">মান</string>
     <string name="behavior">গতিবিধি</string>
-    <string name="seek_increment">সন্ধান দ্রুতি</string>
     <string name="pauseOnScreenOff">অটোপজ</string>
     <string name="videos">ভিডিওগুলো</string>
     <string name="pauseOnScreenOff_summary">স্ক্রিন বন্ধ হওয়ার পর স্বয়ংক্রিয়ভাবে প্লেয়ার বন্ধ করুন</string>
@@ -159,8 +158,8 @@
     <string name="fullscreen_orientation">ফুলস্ক্রিন অরিয়েন্টেশন</string>
     <string name="aspect_ratio">ভিডিওর আনুমানিক অনুপাত</string>
     <string name="autoRotatePlayer">অটো-ফুলস্ক্রিন</string>
-    <string name="pure_theme">পিওর থিম</string>
-    <string name="pure_theme_summary">পিওর সাদা/কালো থিম</string>
+    <string name="pure_theme">গাঢ় কালো (OLED)</string>
+    <string name="pure_theme_summary">OLED স্ক্রিনে ব্যাটারি সাশ্রয় করে</string>
     <string name="data_saver_mode">ডেটা-সেভার মোড</string>
     <string name="data_saver_mode_summary">থাম্বনেইল ও অনান্য ছবি লোড করবেন না</string>
     <string name="search_history_summary">সার্চগুলো মনে রাখুন</string>
@@ -335,7 +334,7 @@
     <string name="tooltip_filter">ফিল্টার</string>
     <string name="tooltip_edit_groups">এডিট গ্রুপ</string>
     <string name="tooltip_create_playlist">প্লেলিস্ট তৈরি করুন</string>
-    <string name="tooltip_scroll_to_top">"উপরে  স্ক্রল  করুন"</string>
+    <string name="tooltip_scroll_to_top">উপরে স্ক্রল করুন</string>
     <string name="also_clear_watch_positions">দেখার অবস্থান পরিষ্কার করুন</string>
     <string name="import_temp_playlist">অস্থায়ী প্লেলিস্ট আমদানি করবেন?</string>
     <string name="swipe_controls">সোয়াইপ নিয়ন্ত্রণ</string>

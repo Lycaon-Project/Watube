@@ -14,7 +14,8 @@ import java.util.Locale
 // region Captions
 /**
  * "Traduction" of the player options: the audio channel and the subtitles in one sheet, one tab
- * each. A tap applies the choice right away and moves the highlight, so both can be set in one go.
+ * each. A tap applies the choice, moves the highlight and closes the sheet, like every other list
+ * of the player options, so the video is back in view with the language just chosen.
  */
 class TranslationSheet : ExpandedBottomSheet(R.layout.translation_sheet) {
 
@@ -73,6 +74,7 @@ class TranslationSheet : ExpandedBottomSheet(R.layout.translation_sheet) {
                 choice.onSelect()
                 // one choice per group
                 rows.forEach { it.isSelected = it === row }
+                dismiss()
             }
         }
     }

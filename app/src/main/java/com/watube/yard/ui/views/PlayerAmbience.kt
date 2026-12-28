@@ -14,6 +14,7 @@ import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.view.PixelCopy
 import android.view.SurfaceView
 import android.view.View
@@ -21,8 +22,11 @@ import androidx.annotation.ColorInt
 import androidx.constraintlayout.motion.widget.MotionLayout
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
+import androidx.core.content.getSystemService
 import androidx.core.graphics.withClip
 import com.watube.yard.R
+import com.watube.yard.ui.extensions.preferDefaultFrameRate
+import com.watube.yard.ui.extensions.preferLowFrameRate
 import com.watube.yard.util.ReflectedFrame
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -101,10 +105,14 @@ class PlayerAmbience(
      * Keeps the reflection up with the video: a tiny copy of [playing] (the surface, while its
      * picture moves) every half second, reached in small steps. Each step
      * redraws the page, hence their small number; a still picture costs nothing.
+     *
+     * Battery: a picture that stopped changing, or the battery saver, spaces the copies out, and
+     * the steps leave a 90 / 120 Hz display at a low rate ([onPageMoved] gives it back).
      */
     suspend fun follow(playing: () -> SurfaceView?) {
         val copy = createBitmap(ReflectedFrame.WIDTH, ReflectedFrame.HEIGHT)
         val pixels = IntArray(ReflectedFrame.WIDTH * ReflectedFrame.HEIGHT)
+        val power = player.context.getSystemService<PowerManager>()
         while (true) {
             if (player.progress == 0f && player.isShown) {
                 val surface = playing()
@@ -114,20 +122,30 @@ class PlayerAmbience(
                         ReflectedFrame.of(pixels)
                     }
                 }
+                player.preferLowFrameRate()
+                var moved = false
                 repeat(STEPS_PER_COPY) {
-                    step()
+                    if (step()) moved = true
                     delay(STEP_MS)
                 }
+                if (!moved || power?.isPowerSaveMode == true) delay(REST_MS)
             } else {
                 delay(STEP_MS * STEPS_PER_COPY)
             }
         }
     }
 
-    private fun step() {
-        val to = target ?: return
+    /** The page starts to collapse or to open: it moves at the full rate of the display. */
+    fun onPageMoved() {
+        player.preferDefaultFrameRate()
+        invalidateSelf()
+    }
+
+    /** Whether the reflection visibly changed. */
+    private fun step(): Boolean {
+        val to = target ?: return false
         val from = shown ?: IntArray(to.size) { glass }
-        val next = ReflectedFrame.step(from, to, STEP_SHARE) ?: return
+        val next = ReflectedFrame.step(from, to, STEP_SHARE) ?: return false
         shown = next
         turn = 1 - turn
         val bitmap = bitmaps[turn]
@@ -135,6 +153,7 @@ class PlayerAmbience(
         shader = BitmapShader(bitmap, Shader.TileMode.MIRROR, Shader.TileMode.MIRROR)
         invalidateSelf()
         sheet?.invalidateSelf()
+        return true
     }
 
     private suspend fun SurfaceView.copyTo(bitmap: Bitmap): Boolean {
@@ -264,6 +283,9 @@ class PlayerAmbience(
         const val STEP_MS = 250L
         const val STEPS_PER_COPY = 2
         const val STEP_SHARE = 0.4f
+
+        /** Added between two copies while nothing changes. */
+        const val REST_MS = 500L
         const val OPAQUE = 255
 
         /** The zone above the video is uncovered over the first quarter of the collapse. */

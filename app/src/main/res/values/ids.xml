@@ -7,6 +7,7 @@
     <item name="bottom_bar_base_padding" type="id" />
     <item name="bottom_bar_extra_padding" type="id" />
     <item name="bottom_bar_overlay_height" type="id" />
+    <item name="top_bar_overlay_height" type="id" />
     <!-- View tag holding the beat of an upcoming pill (UpcomingBadgeMotion). -->
     <item name="upcoming_badge_motion" type="id" />
     <!-- View tag holding whether a header was last given Efecto's glass (Efecto). -->

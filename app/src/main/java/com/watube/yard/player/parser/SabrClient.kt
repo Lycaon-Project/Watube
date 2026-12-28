@@ -25,6 +25,9 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okio.Buffer
+import org.schabi.newpipe.extractor.NewPipe
+import org.schabi.newpipe.extractor.services.youtube.InnertubeClientRequestInfo
 import org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper
 import video_streaming.BufferedRangeOuterClass.BufferedRange
 import video_streaming.ClientAbrStateOuterClass.ClientAbrState
@@ -177,6 +180,8 @@ class SabrClient private constructor(
     var url: String,
     /** UStreamer configuration data. */
     private val ustreamerConfig: ByteString,
+    /** Duration of the video in milliseconds, 0 or less when unknown. */
+    private val durationMs: Long,
 ) {
 
     init {
@@ -198,7 +203,8 @@ class SabrClient private constructor(
     constructor(manifest: SabrManifest) : this(
         manifest.videoId,
         manifest.serverAbrStreamingUri.toString(),
-        ByteString.copyFrom(manifest.videoPlaybackUstreamerConfig)
+        ByteString.copyFrom(manifest.videoPlaybackUstreamerConfig),
+        manifest.durationMs
     )
 
     /**
@@ -376,7 +382,7 @@ class SabrClient private constructor(
         playbackRequest: PlaybackRequest,
         audioFormat: Representation?,
         videoFormat: Representation?,
-    ): ByteArray {
+    ): Buffer {
         backoffTime?.let { backoff ->
             Log.i(TAG, "fetchStreamData: Waiting for ${backoff}ms before making a request")
             delay(backoff.toLong().coerceIn(0L, MAX_BACKOFF_MS))
@@ -431,16 +437,7 @@ class SabrClient private constructor(
             .addAllBufferedRanges(initializedFormats.values.flatMap { it.buildBufferedRanges() })
             .setStreamerContext(
                 StreamerContext.newBuilder()
-                    .setClientInfo(
-                        StreamerContext.ClientInfo.newBuilder()
-                            .setClientName(101)
-                            .setClientVersion("1.02")
-                            .setDeviceMake("Apple")
-                            .setDeviceModel("RealityDevice14,1")
-                            .setOsName("visionOS")
-                            .setOsVersion("25.6.0.23O471")
-                            .build()
-                    )
+                    .setClientInfo(CLIENT_INFO)
                     .addAllSabrContexts(activeSabrContexts.mapNotNull { sabrContexts[it] })
                     .addAllUnsentSabrContexts(
                         sabrContexts.keys.filter { it !in activeSabrContexts })
@@ -467,7 +464,8 @@ class SabrClient private constructor(
 
             val source = response.body.source()
             if (source.request(MAX_RESPONSE_BYTES + 1)) throw IOException("SABR response too large")
-            source.buffer.readByteArray()
+            // closing the response clears its buffer: its segments move to this one, not copied
+            Buffer().also { source.readAll(it) }
         }
     }
 
@@ -479,7 +477,7 @@ class SabrClient private constructor(
     private fun processPart(part: Part) {
         when (part.type) {
             UMPPartId.MEDIA_HEADER -> {
-                val header = MediaHeader.parseFrom(part.data)
+                val header = MediaHeader.parseFrom(part.data.readByteArray())
                 val videoId = header.videoId
                 val headerId = header.headerId
                 val sequenceNumber = header.sequenceNumber
@@ -545,13 +543,13 @@ class SabrClient private constructor(
             }
 
             UMPPartId.NEXT_REQUEST_POLICY -> {
-                val policy = NextRequestPolicy.parseFrom(part.data)
+                val policy = NextRequestPolicy.parseFrom(part.data.readByteArray())
                 backoffTime = policy.backoffTimeMs
                 playbackCookie = policy.playbackCookie
             }
 
             UMPPartId.FORMAT_INITIALIZATION_METADATA -> {
-                val metadata = FormatInitializationMetadata.parseFrom(part.data)
+                val metadata = FormatInitializationMetadata.parseFrom(part.data.readByteArray())
 
                 val duration = metadata.endTimeMs
                 val endSegmentNumber = metadata.endSegmentNumber
@@ -572,7 +570,7 @@ class SabrClient private constructor(
             }
 
             UMPPartId.SABR_REDIRECT -> {
-                val redirect = SabrRedirect.parseFrom(part.data)
+                val redirect = SabrRedirect.parseFrom(part.data.readByteArray())
                 // The next request carries the playback cookie: only follow a
                 // redirect that stays on https and inside the YouTube/Google host family,
                 // otherwise the credentials would be sent to an arbitrary host.
@@ -589,7 +587,7 @@ class SabrClient private constructor(
             }
 
             UMPPartId.SABR_CONTEXT_UPDATE -> {
-                val contextUpdate = SabrContextUpdate.parseFrom(part.data)
+                val contextUpdate = SabrContextUpdate.parseFrom(part.data.readByteArray())
 
                 if (contextUpdate.writePolicy == SabrContextWritePolicy.KEEP_EXISTING &&
                     sabrContexts.containsKey(contextUpdate.type)) {
@@ -606,7 +604,7 @@ class SabrClient private constructor(
             }
 
             UMPPartId.SABR_CONTEXT_SENDING_POLICY -> {
-                val policy = SabrContextSendingPolicy.parseFrom(part.data)
+                val policy = SabrContextSendingPolicy.parseFrom(part.data.readByteArray())
 
                 policy.startPolicyList.forEach { startPolicy ->
                     if (!activeSabrContexts.contains(startPolicy)) {
@@ -639,7 +637,7 @@ class SabrClient private constructor(
             }
 
             UMPPartId.STREAM_PROTECTION_STATUS -> {
-                val status = StreamProtectionStatus.parseFrom(part.data)
+                val status = StreamProtectionStatus.parseFrom(part.data.readByteArray())
                 // https://github.com/coletdjnz/yt-dlp-dev/blob/5c0c2963396009a92101bc6e038b61844368409d/yt_dlp/extractor/youtube/_streaming/sabr/part.py
                 when (status.status) {
                     1 -> Log.i(TAG, "processPart: [StreamProtectionStatus] OK")
@@ -647,7 +645,9 @@ class SabrClient private constructor(
                         Log.i(TAG, "processPart: [StreamProtectionStatus] Attestation pending.")
                         // a flagged session stops after about a minute: the player opens a new one
                         // right away, before downloading media it could not keep playing
-                        if (SabrSessionRenewals.canRenew(videoId)) throw SabrAttestationException()
+                        if (SabrSessionRenewals.shouldRenewFlagged(videoId, durationMs)) {
+                            throw SabrAttestationException()
+                        }
                     }
                     3 -> throw SabrAttestationException()
                     else -> Log.e(TAG, "processPart: Unknown StreamProtectionStatus (${status.status})")
@@ -655,7 +655,7 @@ class SabrClient private constructor(
             }
 
             UMPPartId.SABR_ERROR -> {
-                val error = SabrError.parseFrom(part.data)
+                val error = SabrError.parseFrom(part.data.readByteArray())
                 Log.e(TAG, "processPart: Received SABR error: ${error.type} (${error.code})")
                 fatalError = error
                 throw Exception("SABR error: ${error.type}")
@@ -673,7 +673,22 @@ class SabrClient private constructor(
         private const val CONTENT_TYPE = "application/x-protobuf"
         private const val ENCODING = "identity"
         private const val ACCEPT = "application/vnd.yt-ump"
-        private const val USER_AGENT = "com.google.visionos.youtube/1.02(RealityDevice14,1; U; CPU visionOS 25_6_0 like Mac OS X; GB)";
+
+        /**
+         * The client the extractor opened the session as. Read from it rather than written here
+         * again: the two had drifted apart, so one session was seen as two different devices.
+         */
+        private val CLIENT_INFO: StreamerContext.ClientInfo =
+            InnertubeClientRequestInfo.ofVisionOsClient().run {
+                StreamerContext.ClientInfo.newBuilder()
+                    .setClientName(clientInfo.clientId.toInt())
+                    .setClientVersion(clientInfo.clientVersion)
+                    .setDeviceMake(deviceInfo.deviceMake.orEmpty())
+                    .setDeviceModel(deviceInfo.deviceModel.orEmpty())
+                    .setOsName(deviceInfo.osName.orEmpty())
+                    .setOsVersion(deviceInfo.osVersion.orEmpty())
+                    .build()
+            }
 
         /** HTTP client of every stream (one per app, it used to be built for each video). */
         private val client: OkHttpClient = SharedHttpClient.base.newBuilder()
@@ -684,7 +699,10 @@ class SabrClient private constructor(
                     .addHeader("Accept", ACCEPT)
                     .addHeader("Origin", ShareDialog.YOUTUBE_FRONTEND_URL)
                     .addHeader("Referer", "${ShareDialog.YOUTUBE_FRONTEND_URL}/")
-                    .addHeader("User-Agent", USER_AGENT)
+                    .addHeader(
+                        "User-Agent",
+                        YoutubeParsingHelper.getVisionOsUserAgent(NewPipe.getPreferredLocalization())
+                    )
                     .build()
                 chain.proceed(request)
             }

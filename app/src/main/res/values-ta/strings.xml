@@ -28,7 +28,7 @@
     <string name="app_theme">கருப்பொருள்</string>
     <string name="server_error">தேர்ந்தெடுக்கப்பட்ட சேவையகத்தில் சிக்கல் இருப்பதாகத் தெரிகிறது. மற்றொரு நிகழ்வை முயற்சிக்கவும்.</string>
     <string name="unknown_error">பிணைய பிழை.</string>
-    <string name="notgmail">இது ஒரு குழாய் கணக்குக்கானது</string>
+    <string name="notgmail">இது ஒரு Piped கணக்குக்கானது</string>
     <string name="defres">வீடியோ தீர்மானம்</string>
     <string name="grid">கட்டம் நெடுவரிசைகள் (உருவப்படம்)</string>
     <string name="about">பற்றி</string>
@@ -133,7 +133,7 @@
     <string name="watch_positions">நிலையை நினைவில் கொள்க</string>
     <string name="auth_instances">அங்கீகார நிகழ்வைத் தேர்வுசெய்க</string>
     <string name="fullscreen_orientation">முழுத்திரை நோக்குநிலை</string>
-    <string name="pure_theme_summary">தூய வெள்ளை/கருப்பு கருப்பொருள்</string>
+    <string name="pure_theme_summary">OLED திரைகளில் பேட்டரியைச் சேமிக்கிறது</string>
     <string name="reset_watch_positions">மீட்டமை</string>
     <string name="system_caption_style">கணினி தலைப்பு பாணி</string>
     <string name="rich_caption_rendering_summary">மிகவும் பணக்கார மற்றும் தனிப்பயனாக்கப்பட்ட அனுபவத்திற்கு வலை தலைப்புகளை வழங்கவும்</string>
@@ -207,7 +207,6 @@
     <string name="swipe_controls">கட்டுப்பாடுகள் ச்வைப்</string>
     <string name="import_watch_history">கண்காணிப்பு வரலாற்றை இறக்குமதி செய்யுங்கள்</string>
     <string name="add_to_bookmarks">புக்மார்க்குகளில் சேர்க்கவும்</string>
-    <string name="alternative_pip_controls_summary">ஆடியோவை மட்டும் காண்பி, முன்னோக்கி மற்றும் முன்னாடி வைப்பதற்கு பதிலாக பிப் இல் கட்டுப்பாடுகளைத் தவிர்க்கவும்</string>
     <string name="add_to_queue">வரிசையில் சேர்க்கவும்</string>
     <string name="open_copied">திற</string>
     <string name="device_info">சாதனத் செய்தி</string>
@@ -243,7 +242,7 @@
     <string name="captions_size">தலைப்புகளின் அளவு</string>
     <string name="export_playlists">பிளேலிச்ட்கள் ஏற்றுமதி</string>
     <string name="app_backup">பயன்பாட்டு காப்புப்பிரதி</string>
-    <string name="thumbnail_time">சிறு நேரம்</string>
+    <string name="thumbnail_time">சிறுபடத்தின் நேரம்</string>
     <string name="visibility">விழிமை</string>
     <string name="sort_by">வரிசைப்படுத்தவும்</string>
     <string name="comments_count">கருத்துகள் (%1$s)</string>
@@ -264,7 +263,6 @@
     <string name="buffering_goal">முன்பே ஏற்றுதல்</string>
     <string name="quality">தகுதி</string>
     <string name="behavior">நடத்தை</string>
-    <string name="seek_increment">அதிகரிப்பு தேடுங்கள்</string>
     <string name="pauseOnScreenOff_summary">திரை அணைக்கப்படும்போது பின்னணி இடைநிறுத்து</string>
     <string name="clonePlaylist">நகலி பிளேலிச்ட்</string>
     <string name="aspect_ratio">வீடியோ விகித விகிதம்</string>
@@ -298,7 +296,7 @@
     <string name="show_updates">புதுப்பிப்புகளை தானாக சரிபார்க்கவும்</string>
     <string name="deleteAccount">கணக்கை நீக்கு</string>
     <string name="restore">மீட்டெடு</string>
-    <string name="landscape">நிலப்பரப்பு</string>
+    <string name="landscape">கிடைமட்டம்</string>
     <string name="portrait">உருவப்படம்</string>
     <string name="turnInternetOn">இணையத்துடன் இணைக்க வைஃபை அல்லது மொபைல் தரவை இயக்கவும்.</string>
     <string name="require_restart">பயன்பாட்டு மறுதொடக்கம் தேவை</string>
@@ -314,7 +312,6 @@
     <string name="sb_custom_colors">தனிப்பயன் பிரிவு வண்ணங்கள்</string>
     <string name="invalid_color">தவறான வண்ண மதிப்பு நுழைந்தது!</string>
     <string name="end_time">இறுதி நேரம்</string>
-    <string name="double_tap_seek">தேட இரட்டை தட்டு</string>
     <string name="double_tap_seek_summary">பிளேயர் நிலையை முன்னாடி அல்லது அனுப்ப இடது அல்லது வலதுபுறத்தில் இரண்டு முறை தட்டவும்</string>
     <string name="all_caught_up_summary">எல்லா புதிய வீடியோக்களையும் நீங்கள் பார்த்தீர்கள்</string>
     <string name="backup_restore_summary">இறக்குமதி மற்றும் ஏற்றுமதி சந்தாக்கள், பிளேலிச்ட்கள, …</string>
@@ -334,7 +331,7 @@
     <string name="external_player">வெளிப்புற பிளேயர்</string>
     <string name="import_playlists_from">இருந்து பிளேலிச்ட்களை இறக்குமதி செய்யுங்கள்</string>
     <string name="home_tab_content">முகப்பு தாவல் உள்ளடக்கம்</string>
-    <string name="show_search_suggestions">தேடல் பரிந்துரைகளைக் காட்டு</string>
+    <string name="show_search_suggestions">தேடல் பரிந்துரைகளைக் காட்டு (ஆன்லைன்)</string>
     <string name="unknown_audio_language">தெரியாத ஆடியோ மொழி</string>
     <string name="unknown_audio_track_type">அறியப்படாத ஆடியோ டிராக் வகை</string>
     <string name="original_or_main_audio_track">அசல் அல்லது முதன்மையான</string>
@@ -394,7 +391,7 @@
     <string name="download_completed">பதிவிறக்கம் முடிந்தது</string>
     <string name="unknown">தெரியவில்லை</string>
     <string name="autoRotatePlayer_summary">சாதனம் திரும்பும்போது முழுத்திரை பின்னணி</string>
-    <string name="pure_theme">தூய கருப்பொருள்</string>
+    <string name="pure_theme">ஆழ்ந்த கருப்பு (OLED)</string>
     <string name="start_sleep_timer">தூக்க டைமரைத் தொடங்குங்கள்</string>
     <string name="player">வீரர்</string>
     <string name="tooltip_play">விளையாடுங்கள்</string>
@@ -407,7 +404,6 @@
     <string name="downloads">பதிவிறக்கங்கள்</string>
     <string name="least_recent">பழமையானது</string>
     <string name="wifi">இல்</string>
-    <string name="no_fullscreen_resolution">முழு திரை தீர்மானம் இல்லை</string>
     <string name="export_playlist">ஏற்றுமதி பிளேலிச்ட்</string>
     <string name="proceed">தொடரவும்</string>
     <string name="play_latest_videos">அண்மைக் கால வீடியோக்களை இயக்கவும்</string>
@@ -466,7 +462,7 @@
     <string name="full_local_mode">முழு உள்ளக பயன்முறை</string>
     <string name="authentication">ஏற்பு</string>
     <string name="never_show_again">இதை மீண்டும் காட்ட வேண்டாம்</string>
-    <string name="update_information">தகவலைப் புதுப்பிக்கவும்</string>
+    <string name="update_information">புதுப்பிப்புத் தகவல்</string>
     <string name="updating_feed">ஊட்டத்தைப் புதுப்பித்தல்…</string>
     <string name="mode_of_operation">செயல்பாட்டு முறை</string>
     <string name="full_local_mode_desc">குழாய் பயன்படுத்தாமல், யூடியூப்பிலிருந்து எல்லாவற்றையும் நேரடியாகப் பெறுங்கள்.</string>
@@ -479,7 +475,6 @@
     <string name="playback_pitch_semitone_error_input">மதிப்பு -%1$.1f மற்றும் %1$.1f க்கு இடையில் இருக்க வேண்டும்</string>
     <string name="category_hook">ஊக்/வாழ்த்துக்கள்</string>
     <string name="category_hook_summary">ஒரு தொடரின் அதே வீடியோ அல்லது எதிர்கால எபிசோட்களில் நடக்கும் நிகழ்வுகளை கிண்டல் செய்வதன் மூலம் அல்லது விவரிப்பதன் மூலம் பார்வையாளரின் கவனத்தை (பெரும்பாலும் முதல் காட்சியாக) ஈர்க்கும் கதை கொக்கிகளுக்காக</string>
-    <string name="show_updates_summary">ஆப்ச் தொடங்கும் ஒவ்வொரு முறையும் தானாகவே புதுப்பிப்புகளைச் சரிபார்க்கவும்.</string>
     <string name="checking_frequency_15_minutes">15 நிமிடங்கள்</string>
     <string name="checking_frequency_30_minutes">30 நிமிடங்கள்</string>
     <string name="checking_frequency_60_minutes">60 நிமிடங்கள்</string>
@@ -499,7 +494,7 @@
         <item quantity="other">%d மணித்துளி மீதமுள்ளன</item>
     </plurals>
     <plurals name="sleep_timer_chip_minutes">
-        <item quantity="one">தூக்க_டைமர்_சிப்_நிமிடங்கள்</item>
+        <item quantity="one">%d நிமி</item>
         <item quantity="other">%dmin</item>
     </plurals>
     <string name="include_timestamp_in_filename">கோப்பு பெயரில் நேர முத்திரையைச் சேர்க்கவும்</string>
