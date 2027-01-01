@@ -29,8 +29,12 @@ jobs:
         include:
         - language: actions
           build-mode: none
-        - language: java-kotlin
-          build-mode: manual
+        # Paused: CodeQL (2.27.7) reads Kotlin up to 2.4.2x and its extractor stops the build of
+        # this Kotlin 2.5.0 project. Support is merged in github/codeql (versions.bzl) but not
+        # released: with the first release that has it, update the pinned action below and
+        # restore these two lines. The manual build steps are kept for that.
+        # - language: java-kotlin
+        #   build-mode: manual
     steps:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
