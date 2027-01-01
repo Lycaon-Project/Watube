@@ -40,3 +40,6 @@ google-services.json
 *.dm
 mapping.txt
 output-metadata.json
+
+# Python (CI scripts)
+__pycache__/
