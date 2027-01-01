@@ -1,0 +1,32 @@
+# Permissions and exposed components of Watube, approved by the maintainer.
+# Checked by privacy_guard.py: any other entry fails the CI.
+exported androidx.media3.session.BluetoothValidationActivity guarded by android.permission.BLUETOOTH_PRIVILEGED
+exported androidx.profileinstaller.ProfileInstallReceiver guarded by android.permission.DUMP
+exported androidx.work.impl.background.systemjob.SystemJobService guarded by android.permission.BIND_JOB_SERVICE
+exported androidx.work.impl.diagnostics.DiagnosticsReceiver guarded by android.permission.DUMP
+exported com.watube.yard.Default guarded by nothing
+exported com.watube.yard.DefaultLight guarded by nothing
+exported com.watube.yard.IconBird guarded by nothing
+exported com.watube.yard.IconFire guarded by nothing
+exported com.watube.yard.IconFlame guarded by nothing
+exported com.watube.yard.IconGradient guarded by nothing
+exported com.watube.yard.IconLegacy guarded by nothing
+exported com.watube.yard.IconShaped guarded by nothing
+exported com.watube.yard.IconTorch guarded by nothing
+exported com.watube.yard.ui.activities.AddToPlaylistActivity guarded by nothing
+exported com.watube.yard.ui.activities.AddToQueueActivity guarded by nothing
+exported com.watube.yard.ui.activities.DownloadActivity guarded by nothing
+exported com.watube.yard.ui.activities.MainActivity guarded by nothing
+exported com.watube.yard.ui.activities.RouterActivity guarded by nothing
+permission ${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+permission android.permission.ACCESS_LOCAL_NETWORK
+permission android.permission.ACCESS_NETWORK_STATE
+permission android.permission.FOREGROUND_SERVICE
+permission android.permission.FOREGROUND_SERVICE_DATA_SYNC
+permission android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+permission android.permission.INTERNET
+permission android.permission.POST_NOTIFICATIONS
+permission android.permission.RECEIVE_BOOT_COMPLETED
+permission android.permission.USE_BIOMETRIC
+permission android.permission.USE_FINGERPRINT
+permission android.permission.WAKE_LOCK

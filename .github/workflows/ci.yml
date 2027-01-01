@@ -42,6 +42,10 @@ jobs:
       - name: Compile and run the unit tests
         run: ./gradlew assembleDebug testDebugUnitTest
 
+      # no update, Dependabot's included, may add a permission, an exposed component or a tracker
+      - name: Check that privacy is not lowered
+        run: python3 -I .github/scripts/privacy_guard.py
+
       # The debug build is debuggable and trusts user installed CAs: it keeps the debug key the
       # build gives it and is never signed with the release key (a public artifact signed by
       # that key would carry the release identity).

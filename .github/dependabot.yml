@@ -1,0 +1,32 @@
+# Safety net: Dependabot opens a pull request on the default branch as soon as a library or an
+# action Watube uses has a published vulnerability, in case nobody here noticed it. Nothing is
+# merged by itself: the CI runs first, then the maintainer reads and merges.
+#
+# It never lowers the protection of the app: only security updates, no private registry, no
+# secret given to Dependabot, a read-only token for the CI of its pull requests, and
+# .github/scripts/privacy_guard.py refuses a new permission, exposed component or tracker.
+# A fixed version may be less than 7 days old: check its source before merging.
+#
+# Also needs "Dependabot alerts" and "Dependabot security updates" in the repository settings
+# (Settings > Advanced Security).
+version: 2
+updates:
+  # app and build libraries (gradle/libs.versions.toml, build scripts)
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # 0: no routine version update, security updates have their own limit. No target-branch
+    # either: with one, these settings would no longer apply to security updates.
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "fix(deps)"
+
+  # actions of the workflows, pinned by commit
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "fix(deps)"
