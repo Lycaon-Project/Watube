@@ -13,6 +13,7 @@ import com.watube.yard.db.DatabaseHolder.Database
 import com.watube.yard.db.DatabaseHelper
 import com.watube.yard.extensions.toastFromMainDispatcher
 import com.watube.yard.helpers.AppLock
+import com.watube.yard.helpers.AppLockKey
 import com.watube.yard.helpers.ImageHelper
 import com.watube.yard.helpers.LocaleHelper
 import com.watube.yard.helpers.PreferenceHelper
@@ -64,6 +65,11 @@ class PrivacySettings : InstanceSettings() {
                 if (enable != true) return@setOnPreferenceChangeListener true
                 if (!AppLock.canLock(requireContext())) {
                     Toast.makeText(context, R.string.app_lock_unavailable, Toast.LENGTH_LONG).show()
+                    return@setOnPreferenceChangeListener false
+                }
+                // never turn on a lock that the Keystore could not open again
+                if (AppLockKey.newCipher() == null) {
+                    Toast.makeText(context, R.string.app_lock_key_error, Toast.LENGTH_LONG).show()
                     return@setOnPreferenceChangeListener false
                 }
                 AppLock.onEnabled()

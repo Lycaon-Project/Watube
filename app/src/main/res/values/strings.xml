@@ -872,6 +872,7 @@
     <string name="app_lock_locked_summary">Unlock to see your videos.</string>
     <string name="app_lock_unlock">Unlock</string>
     <string name="app_lock_unavailable">Set a screen lock on your phone first.</string>
+    <string name="app_lock_key_error">The secure storage of your phone is not responding. Restart the phone, then try again.</string>
     <string name="backup_protect_title">Protect the backup</string>
     <string name="backup_protect_message">The backup is always encrypted. Choose what will open it.</string>
     <string name="backup_protect_password_summary">You choose it.</string>

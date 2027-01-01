@@ -817,6 +817,7 @@
     <string name="app_lock_locked_summary">Déverrouillez pour voir vos vidéos.</string>
     <string name="app_lock_unlock">Déverrouiller</string>
     <string name="app_lock_unavailable">Configurez d’abord un verrouillage de l’écran sur votre téléphone.</string>
+    <string name="app_lock_key_error">Le stockage sécurisé du téléphone ne répond pas. Redémarrez le téléphone, puis réessayez.</string>
     <string name="backup_protect_title">Protéger la sauvegarde</string>
     <string name="backup_protect_message">La sauvegarde est toujours chiffrée. Choisissez ce qui permettra de l’ouvrir.</string>
     <string name="backup_protect_password_summary">Vous le choisissez.</string>

@@ -13,13 +13,14 @@ import com.watube.yard.ui.activities.AppLockActivity
 import java.util.Collections
 import java.util.WeakHashMap
 import java.util.concurrent.TimeUnit
+import javax.crypto.Cipher
 
 // region Privacy
 /**
  * Optional app lock: once the app has been in the background for the chosen delay, the
  * [AppLockActivity] covers it until the user unlocks with a biometric or the device credential
- * (PIN, pattern, password). Nothing is stored: the system checks the user, the app only learns
- * success.
+ * (PIN, pattern, password). Nothing about the user is stored: the system checks the user, and
+ * the app only opens once the Keystore confirms it through [AppLockKey].
  */
 object AppLock {
     const val AUTHENTICATORS = BIOMETRIC_STRONG or DEVICE_CREDENTIAL
@@ -60,9 +61,15 @@ object AppLock {
         isLocked = false
     }
 
-    fun onUnlocked() {
+    /**
+     * Opens the app only if [cipher], returned by the biometric prompt, really works: a success
+     * reported without the Keystore having seen the user leaves the app locked.
+     */
+    fun unlock(cipher: Cipher?): Boolean {
+        if (cipher == null || !AppLockKey.isUnlocked(cipher)) return false
         unlockedOnce = true
         isLocked = false
+        return true
     }
 
     /** Called by every screen of the app when it becomes visible. */
@@ -108,9 +115,14 @@ object AppLock {
         }
     }
 
-    /** The lock screen counts as a visible screen, without checking the lock itself. */
+    /**
+     * The lock screen counts as a visible screen, without checking the lock itself. Restored
+     * first after Android killed the app in the background, it must stay: nobody has unlocked
+     * this process yet, and closing it would show the screen below unchecked.
+     */
     fun onLockScreenStarted(activity: Activity) {
         visibleScreens += activity
+        if (!unlockedOnce && isEnabled && canLock(activity)) isLocked = true
     }
 
     fun onLockScreenStopped(activity: Activity) = onStop(activity)

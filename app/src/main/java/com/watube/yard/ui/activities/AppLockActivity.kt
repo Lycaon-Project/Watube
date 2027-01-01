@@ -2,6 +2,7 @@ package com.watube.yard.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.biometric.BiometricPrompt
@@ -10,6 +11,7 @@ import androidx.lifecycle.Lifecycle
 import com.watube.yard.R
 import com.watube.yard.databinding.ViewAppLockBinding
 import com.watube.yard.helpers.AppLock
+import com.watube.yard.helpers.AppLockKey
 import com.watube.yard.helpers.ScreenPrivacy
 import com.watube.yard.helpers.ThemeHelper
 
@@ -86,8 +88,7 @@ class AppLockActivity : AppCompatActivity() {
     private val callback = object : BiometricPrompt.AuthenticationCallback() {
         override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
             prompting = false
-            AppLock.onUnlocked()
-            finishUnlocked()
+            if (AppLock.unlock(result.cryptoObject?.cipher)) finishUnlocked() else showKeyError()
         }
 
         // cancelled or failed for good: the lock screen stays, its button asks again
@@ -98,14 +99,21 @@ class AppLockActivity : AppCompatActivity() {
 
     private fun authenticate() {
         if (prompting) return
+        val cipher = AppLockKey.newCipher() ?: return showKeyError()
         prompting = true
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()
                 .setTitle(getString(R.string.app_lock_prompt_title))
                 .setSubtitle(getString(R.string.app_lock_prompt_subtitle))
                 .setAllowedAuthenticators(AppLock.AUTHENTICATORS)
-                .build()
+                .build(),
+            BiometricPrompt.CryptoObject(cipher)
         )
+    }
+
+    /** The app stays locked: without the Keystore nothing proves who is asking. */
+    private fun showKeyError() {
+        Toast.makeText(this, R.string.app_lock_key_error, Toast.LENGTH_LONG).show()
     }
 
     private fun finishUnlocked() {
